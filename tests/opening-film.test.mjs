@@ -245,11 +245,11 @@ test('opens the homepage with one play-once email-to-beach story', () => {
   const careHub = html.indexOf('id="care-hub-showcase"');
   const openingFigure = html.slice(opening, html.indexOf('</figure>', opening));
   assert.ok(opening > 0 && opening < tuesday && tuesday < careHub);
-  assert.match(html, /mote-ops-opening-v3-1080\.mp4/);
-  assert.match(html, /mote-ops-opening-v3-720\.mp4/);
-  assert.match(html, /mote-ops-opening-v3-1080\.mp4\?v=opening-v3-final-20260723/);
-  assert.match(html, /mote-ops-opening-v3-720\.mp4\?v=opening-v3-final-20260723/);
-  assert.match(html, /mote-ops-opening-v3-poster\.jpg/);
+  assert.match(html, /mote-ops-opening-v4-1080\.mp4/);
+  assert.match(html, /mote-ops-opening-v4-720\.mp4/);
+  assert.match(html, /mote-ops-opening-v4-1080\.mp4\?v=screen-realism-20261005/);
+  assert.match(html, /mote-ops-opening-v4-720\.mp4\?v=screen-realism-20261005/);
+  assert.match(html, /mote-ops-opening-v4-poster\.jpg/);
   assert.match(html, /autoplay muted playsinline/);
   assert.doesNotMatch(openingFigure, /\sloop(?:\s|>)/);
   assert.match(html, /data-replay-story[^>]*hidden/);
@@ -278,58 +278,38 @@ test('makes the final opening-film consultation action a real accessible link', 
   assert.match(css, /\[data-opening-consultation\]\[data-active="false"\][\s\S]*pointer-events:\s*none/);
 });
 
-test('lands the consultation hit target on the button painted into the film', () => {
+test('keeps readable booking and replay controls separate on phones and desktop', () => {
   const css = read('opening-film.css');
-  const rule = css.slice(
-    css.indexOf('.opening-story [data-opening-consultation] {'),
-    css.indexOf('}', css.indexOf('.opening-story [data-opening-consultation] {')),
-  );
-  const pct = (property) => {
-    const match = rule.match(new RegExp(`${property}:\\s*([\\d.]+)%`));
-    assert.ok(match, `${property} is declared as a percentage of the film frame`);
-    return Number(match[1]);
-  };
-
-  // Measured from assets/cinematic/mote-ops-opening-v3-1080.mp4 (1920x1080) at
-  // t=47.0s..49.9s: the moteops.tech button holds x 1290..1702, y 696..782.
-  const button = { left: 67.19, right: 88.65, top: 64.44, bottom: 72.41 };
-
-  // The rule is centre-anchored so the 44px floor expands symmetrically.
-  assert.match(rule, /transform:\s*translateY\(-50%\)/);
-  const centreY = pct('top');
-  const height = pct('height');
-  const left = pct('left');
-  const width = pct('width');
-
-  const buttonCentreY = (button.top + button.bottom) / 2;
-  assert.ok(
-    Math.abs(centreY - buttonCentreY) <= 0.5,
-    `hit target centre ${centreY}% sits on the button centre ${buttonCentreY.toFixed(2)}%`,
-  );
-
-  const targetTop = centreY - height / 2;
-  const targetBottom = centreY + height / 2;
-  assert.ok(targetTop >= button.top - 0.6, `hit target top ${targetTop.toFixed(2)}% stays on the button`);
-  assert.ok(targetBottom <= button.bottom + 0.6, `hit target bottom ${targetBottom.toFixed(2)}% stays on the button`);
-  assert.ok(left >= button.left - 0.6, `hit target left ${left}% stays on the button`);
-  assert.ok(left + width <= button.right + 0.6, `hit target right ${(left + width).toFixed(2)}% stays on the button`);
-
-  // Regression guard: the shipped rule was top 56% / height 10%, which overlapped
-  // the painted button by ~16px of its 84px and left the rest dead.
-  assert.ok(targetTop > 60, 'hit target no longer floats above the button');
+  const start = css.indexOf('.opening-story [data-opening-consultation] {');
+  const rule = css.slice(start, css.indexOf('}', start));
+  const pct = (name) => Number(rule.match(new RegExp(`${name}:\\s*([\\d.]+)%`))[1]);
+  assert.doesNotMatch(rule, /color:\s*transparent|text-indent/);
+  assert.match(rule, /display:\s*flex/);
+  for (const width of [288, 340, 390, 1040]) {
+    const height = width * 9 / 16;
+    const targetHeight = Math.max(44, height * pct('height') / 100);
+    const centre = height * pct('top') / 100;
+    assert.ok(centre + targetHeight / 2 <= height, 'booking stays inside the frame');
+    assert.ok(centre - targetHeight / 2 > 64, 'booking clears the top replay control');
+    assert.ok(width * pct('width') / 100 >= 140, 'booking label has room');
+  }
+  const replayStart = css.indexOf('.opening-story [data-replay-story] {');
+  const replay = css.slice(replayStart, css.indexOf('}', replayStart));
+  assert.match(replay, /top:\s*20px/);
+  assert.doesNotMatch(replay, /bottom:/);
 });
 
-test('activates the consultation overlay only once the button is painted', () => {
+test('activates the consultation button after the final card fade', () => {
   const js = read('motion-system.js');
   const match = js.match(/consultationStartSeconds\s*=\s*([\d.]+)/);
   assert.ok(match, 'the activation threshold is declared');
   const start = Number(match[1]);
-  // The button is absent at t=46.6s and fully painted by t=47.0s.
-  assert.ok(start >= 46.9, `activation at ${start}s waits for the painted button`);
-  assert.ok(start < 50, `activation at ${start}s happens before the film ends`);
+  // The new card begins at 28.75s and its fade completes at 29s.
+  assert.ok(start >= 29, `activation at ${start}s waits for the painted button`);
+  assert.ok(start < 33, `activation at ${start}s happens before the film ends`);
 });
 
-test('keeps the visible replay control above the invisible consultation target', () => {
+test('keeps replay above the consultation action', () => {
   const css = read('opening-film.css');
   const zIndex = (selector) => {
     const start = css.indexOf(selector);

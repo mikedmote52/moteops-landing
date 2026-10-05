@@ -42,25 +42,27 @@
   width: 100%;
 }
 
-/* Invisible hit target laid over the moteops.tech button painted into the
-   closing frame of the opening film. Geometry is measured from the film
-   master (1920x1080): the button occupies x 1291..1698, y 697..781, i.e.
-   left 67.2%, width 21.3%, height 7.8%, vertical centre 68.4%.
-   Anchored on its centre so the 44px minimum touch target grows
-   symmetrically instead of sliding off the bottom of the button on narrow
-   frames. Pinned by tests/opening-film.test.mjs — remeasure the film before
-   changing these numbers. */
+/* A real, readable booking button overlays the closing invitation after 29s.
+   Its centered 44px phone target stays inside the 16:9 frame. */
 .opening-story [data-opening-consultation] {
-  color: transparent;
-  height: 7.8%;
-  left: 67.2%;
+  align-items: center;
+  background: #f5f0df;
+  border: 1px solid #f5f0df;
+  border-radius: 4px;
+  color: #123d32;
+  display: flex;
+  font: 700 clamp(.72rem, 1.4vw, 1.1rem)/1.15 Arial, sans-serif;
+  height: 12%;
+  justify-content: center;
+  left: 6.25%;
   min-height: 44px;
-  overflow: hidden;
+  padding: 4px 8px;
   position: absolute;
-  text-indent: -9999px;
-  top: 68.4%;
+  text-align: center;
+  text-decoration: none;
+  top: 84%;
   transform: translateY(-50%);
-  width: 21.3%;
+  width: 52%;
   z-index: 3;
 }
 
@@ -69,8 +71,7 @@
   visibility: hidden;
 }
 
-/* The target is invisible, so hover and focus are the only signals that the
-   painted button is live. Both draw the same ring. */
+/* Hover and keyboard focus clearly identify the live booking action. */
 .opening-story [data-opening-consultation]:hover,
 .opening-story [data-opening-consultation]:focus-visible {
   border-radius: 2px;
@@ -81,7 +82,7 @@
 .opening-story [data-replay-story] {
   background: #f5f1e8;
   border: 2px solid #181a16;
-  bottom: 28px;
+  top: 20px;
   box-shadow: 4px 4px 0 #a45530;
   color: #181a16;
   cursor: pointer;
@@ -157,13 +158,10 @@ html[data-motion="off"] .opening-story video {
     display: none;
   }
 
-  /* On narrow frames the film's closing button and the 44px consultation
-     target reach down into the bottom-right corner, so replay moves to the
-     opposite corner rather than sitting on top of the call to action. */
+  /* Replay stays clear of the booking action in the lower left. */
   .opening-story [data-replay-story] {
-    bottom: 14px;
-    left: 14px;
-    right: auto;
+    top: 14px;
+    right: 14px;
   }
 
   .workbench-hero > .hero-copy {

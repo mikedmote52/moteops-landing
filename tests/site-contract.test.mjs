@@ -94,8 +94,8 @@ test('keeps the hero film without the retired owner-story sequence', () => {
   const hero = elementById('top', 'section').source;
   assert.doesNotMatch(hero, /hero-system-plate|hero-inputs|hero-core|hero-outputs/i);
   assert.match(hero, /data-opening-story/i);
-  assert.match(hero, /mote-ops-opening-v3-1080\.mp4/i);
-  assert.match(hero, /mote-ops-opening-v3-720\.mp4/i);
+  assert.match(hero, /mote-ops-opening-v4-1080\.mp4/i);
+  assert.match(hero, /mote-ops-opening-v4-720\.mp4/i);
   assert.doesNotMatch(hero, /<figcaption/i);
   assert.doesNotMatch(hero, /data-owner-story/i, 'owner story was retired: the Tuesday walkthrough replaced it');
   assert.doesNotMatch(html, /owner-story\.(?:css|js)/i, 'index must not load retired owner-story assets');

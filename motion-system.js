@@ -4,9 +4,9 @@ const studioFilms = [
   ...document.querySelectorAll('[data-studio-film]'),
   ...document.querySelectorAll('[data-cinematic-film]'),
 ];
-// The moteops.tech button finishes painting into the film at ~46.9s. Activating
-// the overlay before then would leave an invisible live link over blank canvas.
-const consultationStartSeconds = 47;
+// The 33-second film fades into its closing card at 28.75s.
+// Reveal the booking action after that quarter-second fade is complete.
+const consultationStartSeconds = 29;
 const playRequests = new WeakMap();
 let motionEnabled = !motionPreference.matches;
 

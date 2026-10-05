@@ -295,15 +295,14 @@ test('reveals the consultation action only during the final card and keeps it th
   await settle();
   const film = harness.cinematicFilms[0];
 
-  // The moteops.tech button is absent from the film at 46.6s and fully painted
-  // by 47.0s, so the overlay stays inert until 47.0s.
-  film.currentTime = 46.99;
+  // The final card fades in at 28.75s; the booking action stays inert until 29s.
+  film.currentTime = 28.99;
   film.emit('timeupdate');
   assert.equal(film.consultation.dataset.active, 'false');
   assert.equal(film.consultation.hidden, true);
   assert.equal(film.consultation.tabIndex, -1);
 
-  film.currentTime = 47;
+  film.currentTime = 29;
   film.emit('timeupdate');
   assert.equal(film.consultation.dataset.active, 'true');
   assert.equal(film.consultation.hidden, false);
@@ -324,7 +323,7 @@ test('replay hides the final consultation action before restarting the film', as
   await settle();
   const film = harness.cinematicFilms[0];
 
-  film.currentTime = 50;
+  film.currentTime = 33;
   film.emit('timeupdate');
   film.emit('ended');
   film.replay.click();

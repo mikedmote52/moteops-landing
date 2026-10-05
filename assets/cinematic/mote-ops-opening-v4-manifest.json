@@ -1,0 +1,37 @@
+{
+  "schema": "mote-ops-opening/v4",
+  "status": "approved-for-publication",
+  "title": "Mote Ops \u2014 realistic-screen opening",
+  "durationSeconds": 33,
+  "audio": false,
+  "disclosure": "AI-generated film \u00b7 fictional business scenario featuring Mike Mote.",
+  "sourceMasterSHA256": "13438ee4c7ee83135377d849d668c7936480c9e521fe61e99493543f8aa11b34",
+  "creditsSpentOnRevision": 0,
+  "consultationStartSeconds": 29,
+  "endCardStartSeconds": 28.75,
+  "outputs": {
+    "master1080": {
+      "path": "assets/cinematic/mote-ops-opening-v4-1080.mp4",
+      "width": 1920,
+      "height": 1080,
+      "durationSeconds": 33,
+      "frameRate": 24,
+      "sizeBytes": 10563769,
+      "sha256": "930a4448e7fdb4a33fe52db014c6c739d6c839b51376dde9e5b925747b5b34c3"
+    },
+    "master720": {
+      "path": "assets/cinematic/mote-ops-opening-v4-720.mp4",
+      "width": 1280,
+      "height": 720,
+      "durationSeconds": 33,
+      "frameRate": 24,
+      "sizeBytes": 3836746,
+      "sha256": "92143821238a7dabab5e824f50823f8c9f0ec6f6c206da2cfd938b84b46b459c"
+    },
+    "poster": {
+      "path": "assets/cinematic/mote-ops-opening-v4-poster.jpg",
+      "sha256": "36d5172a9702b8325387455a8f0de46b2da261ad2bced877e7f548a69f4e7af2"
+    }
+  },
+  "approval": "Mike approved publication on 2026-10-05: update the site."
+}
