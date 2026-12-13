@@ -47,7 +47,30 @@ function zoned(parts,tz){const guess=Date.UTC(...[parts[0],parts[1]-1,...parts.s
  const asUtc=x=>Date.UTC(x[0],x[1]-1,...x.slice(2)); const result=new Set();
  const offsets=[-DAY,0,DAY].map(d=>asUtc(arr(guess+d))-(guess+d));for(const n of offsets){const candidate=guess-n;if(arr(candidate).join()===parts.join())result.add(candidate);}if(result.size!==1)throw Error('ambiguous or unsupported event time');return [...result][0];}
 function icsTime(prop,tz){if(!prop)throw Error('missing event date');const m=/^(\d{4})(\d{2})(\d{2})(?:T(\d{2})(\d{2})(\d{2})(Z)?)?$/.exec(prop.v);if(!m)throw Error('unsupported event date');const [,y,mo,d,h,mi,s,z]=m;const date=`${y}-${mo}-${d}`;if(!validDate(date))throw Error('invalid event date');if(h===undefined)return {date,instant:null,floating:false};if(+h>23||+mi>59||+s>59)throw Error('invalid event time');const parts=[+y,+mo,+d,+h,+mi,+s];const key=/;TZID=(?:"([^"]+)"|([^;]+))/i.exec(prop.key);if(z&&key)throw Error('conflicting time zones');return {date,instant:z?Date.UTC(+y,+mo-1,+d,+h,+mi,+s):zoned(parts,key?.[1]??key?.[2]??tz),floating:!z&&!key};}
-function ics(raw,tz=Intl.DateTimeFormat().resolvedOptions().timeZone){const s=String(raw).replace(/^\ufeff/,'').replace(/\r\n?/g,'\n').replace(/\n[ \t]/g,'');if(!/^BEGIN:VCALENDAR\s*$/mi.test(s)||!/^END:VCALENDAR\s*$/mi.test(s))throw Error('Choose an unzipped .ics calendar file.');if(/^METHOD:CANCEL\s*$/mi.test(s))throw Error('This file is a calendar cancellation notice. Import a fresh calendar snapshot instead.');const lines=s.split('\n'),seen=new Map(),warnings=[];let e=null, n=0,skip=0,floating=0;const emit=()=>{
+// Canvas publishes dated coursework as VEVENT. Identify the calendar and the
+// assignment together; equal start/end and assignment-like words are not signals.
+function canvasDeadline(e,id,title,marked){
+ const uid=/^event-(assignment|assignment-override|sub-assignment)-(\d+)$/.exec(id);
+ if(!marked||!uid)return null;
+ let url;try{url=new URL(unescapeICS(e.URL?.v??''));}catch{return null;}
+ const course=url.searchParams.get('include_contexts')??'';
+ const assignment=/^#assignment_(\d+)$/.exec(url.hash);
+ if(url.protocol!=='https:'||!/^\/calendar\/?$/.test(url.pathname)||!/^course_\d+$/.test(course)||!assignment||(uid[1]==='assignment'&&assignment[1]!==uid[2]))return null;
+ const label=/\s+\[([^\[\]]{1,140})\]$/.exec(title);
+ return {courseHint:label?.[1]?.trim()||null,reviewTitle:label?title.slice(0,label.index):title,override:uid[1]==='assignment-override'};
+}
+const reviewKey=s=>String(s??'').trim().replace(/\s+/g,' ').toLowerCase();
+function possibleCanvasCoursework(e,items,courses){
+ if(!e.canvas)return [];
+ const names=new Set([reviewKey(e.canvas.reviewTitle)]);
+ if(e.canvas.override)names.add(reviewKey(e.canvas.reviewTitle.replace(/\s+\([^()]+\)$/,'')));
+ names.delete('');
+ const lookup=reviewKey(e.canvas.courseHint);
+ if(!lookup)return [];
+ const sameCourse=new Set(courses.filter(c=>reviewKey(c.id)===lookup||reviewKey(c.title)===lookup).map(c=>c.id));
+ return items.filter(i=>sameCourse.has(i.course)&&names.has(reviewKey(i.title)));
+}
+function ics(raw,tz=Intl.DateTimeFormat().resolvedOptions().timeZone){const s=String(raw).replace(/^\ufeff/,'').replace(/\r\n?/g,'\n').replace(/\n[ \t]/g,'');if(!/^BEGIN:VCALENDAR\s*$/mi.test(s)||!/^END:VCALENDAR\s*$/mi.test(s))throw Error('Choose an unzipped .ics calendar file.');if(/^METHOD:CANCEL\s*$/mi.test(s))throw Error('This file is a calendar cancellation notice. Import a fresh calendar snapshot instead.');const lines=s.split('\n'),seen=new Map(),warnings=[];const components=[];let e=null, calendar=null, n=0,skip=0,floating=0;const emit=(e,canvas)=>{
  ++n;if(n>1000)throw Error('This demo supports up to 1,000 calendar events per file.');
  const id=e.UID?.v||'';if(!id||id.length>500){skip++;return;}
  const seq=/^\d{1,9}$/.test(e.SEQUENCE?.v??'')?+e.SEQUENCE.v:0;
@@ -59,11 +82,26 @@ function ics(raw,tz=Intl.DateTimeFormat().resolvedOptions().timeZone){const s=St
   if(e.DURATION&&!end)warnings.push(`Event ${n}: duration was not imported; no end time is shown.`);
   const title=unescapeICS(e.SUMMARY?.v??'').replace(/[\u0000-\u001f]/g,' ').slice(0,180)||'Untitled calendar event';const tagged=(e.CATEGORIES?.v??'').toUpperCase().split(',').map(x=>x.trim());
   if(start.floating||end?.floating)floating++;
-  seen.set(id,{seq,entry:{id:`ical:${id}`,type:tagged.includes('EXAM')?'exam':tagged.includes('QUIZ')?'quiz':tagged.includes('ASSIGNMENT')?'assignment':'event',title,start,end}});
+  const known=canvasDeadline(e,id,title,canvas);
+  seen.set(id,{seq,entry:{id:`ical:${id}`,type:tagged.includes('EXAM')?'exam':tagged.includes('QUIZ')?'quiz':tagged.includes('ASSIGNMENT')||known?'assignment':'event',title,start,end,...(known?{canvas:known}:{})}});
  }catch{skip++;seen.set(id,{seq,entry:null});}
  };
- for(const line of lines){const l=line.trimEnd(),u=l.toUpperCase();if(u==='BEGIN:VEVENT'){if(e)throw Error('Malformed calendar event.');e={};continue;}if(u==='END:VEVENT'){if(!e)throw Error('Malformed calendar event.');emit();e=null;continue;}if(!e)continue;const at=l.indexOf(':');if(at<1)continue;const key=l.slice(0,at),name=key.split(';')[0].toUpperCase();if(['UID','SEQUENCE','STATUS','RRULE','RDATE','RECURRENCE-ID','EXDATE','DTSTART','DTEND','DURATION','SUMMARY','CATEGORIES'].includes(name)&&!e[name])e[name]={key,v:l.slice(at+1)};}
- if(e)throw Error('A calendar event is not closed.');if(skip)warnings.unshift(`${skip} recurring, incomplete or unsupported event record${skip===1?' was':'s were'} skipped.`);if(floating)warnings.push(`Events without a time zone use your browser time zone (${tz}).`);const events=[...seen.values()].map(x=>x.entry).filter(Boolean);return {events,warnings:warnings.slice(0,8),seen:n};
+ for(const line of lines){const l=line.trimEnd(),at=l.indexOf(':');if(at<1)continue;const key=l.slice(0,at),name=key.split(';')[0].toUpperCase(),v=l.slice(at+1);
+  if(name==='BEGIN'||name==='END'){const component=v.toUpperCase();if(name==='BEGIN'){
+   if(component==='VCALENDAR'){if(components.length)throw Error('Malformed calendar.');calendar={entries:[],canvasName:false,canvasId:false};}
+   if(component==='VEVENT'){if(e||components.length!==1||components[0]!=='VCALENDAR')throw Error('Malformed calendar event.');e={};}
+   components.push(component);
+  }else{if(components.pop()!==component)throw Error('A calendar component is not closed.');
+   if(component==='VEVENT'){calendar.entries.push(e);e=null;if(n+calendar.entries.length>1000)throw Error('This demo supports up to 1,000 calendar events per file.');}
+   if(component==='VCALENDAR'){const marked=Boolean(calendar.canvasName||calendar.canvasId);for(const entry of calendar.entries)emit(entry,marked);calendar=null;}
+  }continue;}
+  if(components.length===1&&components[0]==='VCALENDAR'){
+   if(name==='X-WR-CALNAME')calendar.canvasName=/(?:^|\s)\(Canvas\)$/i.test(unescapeICS(v));
+   if(name==='PRODID')calendar.canvasId=/\bInstructure\b/i.test(v);
+  }
+  if(e&&components.at(-1)==='VEVENT'&&['UID','SEQUENCE','STATUS','RRULE','RDATE','RECURRENCE-ID','EXDATE','DTSTART','DTEND','DURATION','SUMMARY','CATEGORIES','URL'].includes(name)&&!e[name])e[name]={key,v};
+ }
+ if(components.length)throw Error('A calendar component is not closed.');if(skip)warnings.unshift(`${skip} recurring, incomplete or unsupported event record${skip===1?' was':'s were'} skipped.`);if(floating)warnings.push(`Events without a time zone use your browser time zone (${tz}).`);const events=[...seen.values()].map(x=>x.entry).filter(Boolean);return {events,warnings:warnings.slice(0,8),seen:n};
 }
 function grade(c,all,{confirmed=false,goal=90,examId=null,other=85,exam=85}={}){
  const items=all.filter(i=>i.course===c.id), scored=items.filter(x=>x.points!==null), posted=scored.filter(x=>x.status==='graded'), open=scored.filter(x=>x.status!=='graded');
@@ -87,5 +125,5 @@ function plan(items,budget,done=new Set()){
  const open=items.filter(x=>!done.has(x.id)&&x.status==='open'&&x.date);open.sort((a,b)=>a.date.localeCompare(b.date)||Number(Boolean(b.pin))-Number(Boolean(a.pin))||(a.instant??Number.POSITIVE_INFINITY)-(b.instant??Number.POSITIVE_INFINITY)||Number(b.type==='exam')-Number(a.type==='exam')||a.title.localeCompare(b.title));
  let left=budget;const steps=[];for(const item of open){if(left<5)break;const estimate=item.minutes??15;const n=Math.min(left,estimate);steps.push({item,n,estimate,partial:n<estimate});left-=n;}return {steps,left};
 }
- const lib={HEAD,validDate,addDays,dateLabel,number,bounds,csv,ics,grade,plan};if(typeof module==='object'&&module.exports)module.exports=lib;else root.StudyMath=lib;
+ const lib={HEAD,validDate,addDays,dateLabel,number,bounds,csv,ics,possibleCanvasCoursework,grade,plan};if(typeof module==='object'&&module.exports)module.exports=lib;else root.StudyMath=lib;
 })(typeof self==='object'?self:this);

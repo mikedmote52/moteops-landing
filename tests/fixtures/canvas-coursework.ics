@@ -1,0 +1,46 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//icalendar//NONSGML icalendar 2.0//EN
+METHOD:PUBLISH
+X-WR-CALNAME:Fictional Student Calendar (Canvas)
+X-WR-CALDESC:Calendar events for a fictional student
+BEGIN:VEVENT
+CLASS:PUBLIC
+UID:event-assignment-123
+SEQUENCE:0
+DTSTART;TZID=UTC:20261013T160000
+DTEND;TZID=UTC:20261013T160000
+SUMMARY:Lab report [BIO-101]
+URL;VALUE=URI:https://learn.example.test/calendar?include_contexts=course_17&month=10
+ &year=2026#assignment_123
+END:VEVENT
+BEGIN:VEVENT
+CLASS:PUBLIC
+UID:event-assignment-override-456
+SEQUENCE:0
+DTSTART:20261014T170000Z
+DTEND:20261014T170000Z
+SUMMARY:Lab safety quiz (Section 2) [BIO-101]
+URL:https://learn.example.test/calendar?include_contexts=course_17&month=10&year=2026#assignment_124
+END:VEVENT
+BEGIN:VEVENT
+CLASS:PUBLIC
+UID:event-calendar-event-42
+DTSTART:20261013T153000Z
+DTEND:20261013T160000Z
+SUMMARY:Class meeting [BIO-101]
+URL:https://learn.example.test/calendar?include_contexts=course_17&month=10&year=2026#calendar_event_42
+END:VEVENT
+BEGIN:VEVENT
+UID:event-calendar-event-43
+DTSTART:20261013T173000Z
+DTEND:20261013T173000Z
+SUMMARY:Assignment planning check-in [BIO-101]
+URL:https://learn.example.test/calendar?include_contexts=course_17&month=10&year=2026#calendar_event_43
+BEGIN:VALARM
+TRIGGER:-PT10M
+ACTION:DISPLAY
+DESCRIPTION:Reminder only
+END:VALARM
+END:VEVENT
+END:VCALENDAR
