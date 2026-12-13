@@ -216,7 +216,7 @@ footer a,.portrait a{display:inline-flex;align-items:center;min-height:44px}
 <p>I’m Mike. I’ll help you set up one recurring task in your own tools and teach you to run it yourself.</p>
 <p class="consult"><strong>Free 30-minute consult</strong> · No payment up front. If we both decide to work together, we’ll agree on scope, fee and billing before paid work starts.</p>
 <div class="portrait"><span class="face"><img src="/assets/moteops/mike.jpg" alt="Mike at the beach in his AI-generated site film"></span><div><strong>Mike Mote</strong><a href="#portfolio">Explore projects ↓</a></div></div></div>
-<span id="start"></span><span id="your-business"></span><span id="tuesday"></span><section id="guide" aria-label="Find a task to learn"><noscript>The task guide needs JavaScript. You can still explore the projects below. Online consult booking is temporarily paused.</noscript></section>
+<span id="start"></span><span id="your-business"></span><span id="tuesday"></span><section id="guide" aria-label="Find a task to learn"><noscript>The task guide needs JavaScript. You can still explore the projects below or <a href="https://calendly.com/mikedmote/30min" rel="noopener noreferrer">book a free 30-minute consult</a>.</noscript></section>
 </div>
 <section id="portfolio" tabindex="-1"><div class="wrap"><h2>What I’ve made</h2>
 <div class="proof">
@@ -233,7 +233,7 @@ footer a,.portrait a{display:inline-flex;align-items:center;min-height:44px}
 </div></div></section>
 <section class="wrap contact" aria-labelledby="contact-title" id="consult">
 <h2 id="contact-title">Have a task in mind?</h2>
-<span id="method"></span><div id="general"><p>Online booking is temporarily paused while I update my availability. The initial 30-minute consult is free.</p></div>
+<span id="method"></span><div id="general"><p>The initial 30-minute consult is free.</p><a class="cta" href="https://calendly.com/mikedmote/30min" target="_blank" rel="noopener noreferrer">Book a free 30-minute consult</a></div>
 </section></main>
 <footer class="wrap" id="boundaries"><a href="#top">Back to the guide ↑</a>
 <nav aria-label="Mote Ops policies"><a href="https://moteops.tech/privacy.html">Privacy</a><a href="https://moteops.tech/terms.html">Website terms</a><a href="https://moteops.tech/ai-practices.html">AI &amp; data practices</a></nav><p class="small">Mote Ops is a service of West Coast Medical Legal Consult LLC.</p></footer>
@@ -503,7 +503,11 @@ function contact(kind){
  const general=kind==='general';
  area.append(el('h3',help?'Hourly help':(general?'What happens after the free consult?':'Free 30-minute consult')));
  area.append(p(help?'For returning clients: bring the step that stopped working and we’ll agree on the scope and hourly fee before work starts.':'Bring one task you repeat. If we both decide to work together, we’ll agree on scope, fee and billing before paid work starts.'));
- area.append(p('Online booking is temporarily paused while I update my availability.','small'));
+ const booking=el('a',help?'Talk about hourly help':'Book a free 30-minute consult','cta');
+ booking.href='https://calendly.com/mikedmote/30min';booking.target='_blank';booking.rel='noopener noreferrer';
+ const notice=p('Opens Calendly in a new tab. Leave out private details.','small');
+ notice.id=kind+'-booking-note';booking.setAttribute('aria-describedby',notice.id);
+ area.append(booking,notice);
  return area
 }
 $('#general').replaceChildren();
