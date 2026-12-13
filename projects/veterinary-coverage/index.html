@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="canonical" href="https://moteops.tech/projects/veterinary-coverage/"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'"><title>Veterinary relief coverage | Mote Ops</title><link rel="stylesheet" href="board.css"><style>
+*{box-sizing:border-box}body{margin:0;background:#faf7ef;color:#123e34;font:16px/1.45 -apple-system,BlinkMacSystemFont,Arial,sans-serif}main{max-width:1230px;margin:auto;width:94%;padding:18px 0 56px}button{background:none;border:none;cursor:pointer}h1,h2,h3,h4,p{margin:0}a{color:inherit;text-underline-offset:4px}.back{display:inline-block;padding:12px 0;font-weight:600}.lead{font-size:17px;max-width:720px;margin:8px 0 26px}#heading{font:normal clamp(32px,4vw,49px)/1.05 Georgia,serif;letter-spacing:-.04em;margin:16px 0 12px}button:focus-visible,a:focus-visible{outline:3px solid #ce6a32;outline-offset:2px}[hidden]{display:none!important}.care-showcase{--care-muted:#53615b;--care-coral:#ae442b}.care-showcase button{font-family:inherit}.care-showcase h3,.care-showcase h4{line-height:1.12}.care-queue button{text-align:left}.care-queue button small,.care-queue button strong{display:block}.care-workspace-head h3{letter-spacing:-.04em}.care-workspace{min-width:0}.care-sidebar nav,.care-family-tabs{flex-wrap:wrap}.care-guide{max-height:90vh;overflow:auto}.care-demo-banner{gap:6px}.care-shell{min-width:0}
+@media(max-width:600px){main{padding-top:4px;width:92%}.lead{font-size:16px}#heading{margin-top:8px}.care-workspace{padding:14px}.care-sidebar nav{display:flex;gap:4px;flex-wrap:wrap}.care-sidebar nav button{font-size:14px}.care-workspace-head h3{font-size:25px}.care-card{min-width:0}.care-week{max-width:100%}.care-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.care-metrics button{min-width:0;overflow-wrap:anywhere}.care-family-tabs button{white-space:normal}}
+.care-showcase .care-workspace-head p:last-child,.care-showcase .care-demo-banner span,.care-showcase .care-metrics small,.care-showcase .care-queue button small,.care-showcase .care-forms small{color:#4e6058;font-size:13px}
+.care-showcase .care-family-tabs button,.care-showcase .care-metrics span,.care-showcase .care-queue button strong,.care-showcase .care-forms strong,.care-showcase .care-guide p,.care-showcase .care-workspace-head>button{font-size:14px}
+.care-showcase .care-family-tabs button{min-height:44px}.care-showcase .care-demo-banner strong{font-size:11px}
+@media(max-width:600px){.care-showcase .care-workspace{padding:16px}.care-workspace-head{flex-direction:column}.care-showcase .care-workspace-head>button{max-width:none;min-height:44px}.care-showcase .care-family-tabs button{padding:7px 9px}.care-showcase .care-queue button em{font-size:12px;white-space:normal}.care-showcase .care-card{padding:12px}.care-showcase .care-metrics button{padding:9px}.care-showcase .care-workspace-head h3{font-size:27px}}
+</style><main><a href="/#portfolio" class="back">← All projects</a><h1 id="heading">Veterinary relief coverage</h1><p class="lead">Which shifts still need a vet? Choose Open to isolate the gaps. This new illustration uses fictional shifts to show how the veterinary relief coverage prototype groups work. No shifts can be assigned.</p><div class="board"><h2>Coverage this week</h2>
+<div role="group" aria-label="Filter by status"></div>
+<p id="count" role="status" aria-live="polite"></p>
+<ul id="week"></ul></div><p class="lead">Check each open shift against the staffing calendar before contacting anyone. A cancelled shift is separate from an open one.</p><a class="back" href="/#portfolio">← All projects</a></main>
+<script>
+const sample=[['Monday','8 a.m. – 1 p.m.','Completed'],['Tuesday','1 p.m. – 5 p.m.','Confirmed'],['Wednesday','9 a.m. – 2 p.m.','Open'],['Thursday','8 a.m. – noon','Cancelled'],['Friday','2 p.m. – 6 p.m.','Open']];
+const group=document.querySelector('[role=group]'),week=document.querySelector('#week');
+function draw(filter){
+ const rows=sample.filter(s=>filter==='All'||s[2]===filter);
+ for(const b of group.children)b.setAttribute('aria-pressed',b.textContent===filter);
+ week.replaceChildren();
+ for(const [day,hours,state] of rows){
+  const li=document.createElement('li'),title=document.createElement('strong'),time=document.createElement('span'),label=document.createElement('b');
+  title.textContent=day;time.textContent=hours;label.textContent=state;label.className=state;
+  li.append(title,time,label);week.append(li)
+ }
+ document.querySelector('#count').textContent=filter+' · '+rows.length+(rows.length===1?' shift':' shifts')
+}
+for(const k of ['All','Open','Confirmed','Completed','Cancelled']){
+ const b=document.createElement('button');b.textContent=k;b.onclick=()=>draw(k);group.append(b)
+}
+draw('All')
+</script></html>

@@ -1,458 +1,521 @@
 <!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mote Ops | Your people and tools already do the work. Mote Ops helps them work as one.</title>
-  <meta name="description" content="Your people and tools already do the work. Mote Ops helps them work as one.">
-  <meta name="theme-color" content="#f5f1e8">
-  <meta property="og:title" content="Your people and tools already do the work. Mote Ops helps them work as one.">
-  <meta property="og:description" content="Your people and tools already do the work. Mote Ops helps them work as one.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://moteops.tech/">
-  <meta property="og:image" content="https://moteops.tech/og-image.png">
-  <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="site.css?v=resequence-20260727">
-  <link rel="stylesheet" href="cinematic-shell.css?v=cinematic-20260722">
-  <link rel="stylesheet" href="opening-film.css?v=screen-realism-20261005">
-  <link rel="stylesheet" href="care-hub-showcase.css?v=cinematic-20260722">
-  <link rel="stylesheet" href="business-picker.css?v=biz-picker-20260728b">
-  <link rel="stylesheet" href="studio.css?v=cinematic-20260722">
-  <script src="site.js?v=resequence-20260727" defer></script>
-  <script src="cinematic-shell.js?v=cinematic-20260722" defer></script>
-  <script src="care-hub-showcase.js?v=cinematic-20260722" defer></script>
-</head>
-<body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <button class="motion-toggle" type="button" data-motion-toggle aria-pressed="true"><span aria-hidden="true"></span><b data-motion-label>Motion on</b></button>
-  <header class="site-header">
-    <a class="brand" href="#top" aria-label="Mote Ops, back to top"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>MOTE OPS</span></a>
-    <nav aria-label="Primary navigation">
-      <a href="#top">The story</a><a href="#care-hub-showcase">Working proof</a><a href="#method">The method</a><a href="#boundaries">Boundaries</a><a href="#start">Start here</a>
-    </nav>
-    <a class="button button-small" href="https://calendly.com/mikedmote/30min" target="_blank" rel="noopener noreferrer">Book a fit conversation <span aria-hidden="true">↗</span></a>
-  </header>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:; media-src 'self' data:; form-action 'none'; base-uri 'none'">
+<link rel="canonical" href="https://moteops.tech/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Learn to use AI for a task you repeat. Work with Mike in your own tools and keep instructions you can use on your own.">
+<link rel="icon" href="data:,">
+<title>Mote Ops | Hands-on AI training for small businesses</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#123e34;--paper:#faf7ef;--rule:#c6cec1;--rust:#984925;--serif:Georgia,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.5 -apple-system,BlinkMacSystemFont,Arial,sans-serif}
+.wrap{width:min(84%,1180px);margin:auto}
+header,.row,.tools,.portrait,.logo{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header{height:98px;border-bottom:1px solid var(--rule)}
+.logo{font: bold 26px var(--serif);letter-spacing:-1.3px;gap:10px}
+svg{width:27px;height:27px;flex:none;stroke:currentColor;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.55}
+.logo svg{width:34px;height:34px}
+button,input,textarea{font:inherit;color:inherit}
+button{border:none;background:none;padding:0;text-align:left;cursor:pointer;min-height:44px}
+a{color:inherit;text-underline-offset:4px}
+a:hover,.plain:hover{text-decoration:underline;text-decoration-thickness:2px}
+:focus-visible{outline:3px solid #c96423;outline-offset:4px}
+[tabindex="-1"]:focus{outline:none}
+.skip{position:absolute;top:-200px;padding:10px;background:white}
+.skip:focus{top:10px}
+.plain,.tools,.portrait,footer{font-size:16px;font-weight:500}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:8%;padding:clamp(68px,8vw,126px) 0}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.04;letter-spacing:-.045em}
+h1{font-size:clamp(56px,5.25vw,75px)}
+em{color:var(--rust)}
+.intro p{max-width:485px;margin:26px 0 32px;font-size:clamp(18px,1.46vw,21px);line-height:1.5;color:#344f45}
+.portrait{justify-content:flex-start;gap:20px}
+.portrait img{width:141px;height:104px;object-fit:cover;object-position:85% 0;clip-path:inset(0 0 0 0 round 52%);transform:translateZ(0)}
+.face{display:block;overflow:hidden;border-radius:50%;width:110px;height:110px;position:relative}
+.face img{position:absolute;height:145%;width:auto;left:50%;transform:translateX(-64%);clip-path:none}
+.portrait strong{display:block;font:24px var(--serif);margin-bottom:4px;letter-spacing:-.6px}
+#guide{scroll-margin-top:24px}
+h2{font-size:clamp(31px,2.9vw,44px)}
+#guide .question{margin-bottom:24px}
+.row{width:100%;min-height:86px;border-top:1px solid var(--rule);font-size:clamp(18px,1.46vw,21px);letter-spacing:-.02em;font-weight:500;padding:12px 3px}
+.row:last-child{border-bottom:1px solid var(--rule)}
+.row span{flex:1}
+.row svg:first-child{color:var(--rust)}
+.row:hover,.row:focus-visible{background:#ecf0e6}
+.compact .row{min-height:56px;font-size:18px}
+.tools{margin-bottom:18px;color:#496254}
+#guide p{margin:14px 0}
+.cta{display:inline-flex;align-items:center;gap:23px;border-radius:40px;background:var(--ink);color:white;padding:14px 24px;font-weight:600;margin-top:10px}
+.cta:hover{background:#285e4c}
+.small,small{font-size:15px}
+label{display:block;margin:9px 0;font-weight:500}
+input,textarea{display:block;background:#fffdf8;border:1px solid #819286;padding:9px 12px;width:100%;border-radius:6px;margin-top:4px;font-size:17px}
+textarea{resize:vertical}
+#err{color:#922e12;font-weight:600}
+#portfolio{background:#10392f;color:#fffaf0;padding:74px 0}
+#portfolio h2{font-size:clamp(40px,4vw,68px);margin-bottom:36px}
+video,article img{width:100%;display:block;border-radius:8px;aspect-ratio:16/9;object-fit:cover;background:#071d17}
+figure{display:grid;grid-template-columns:1.65fr 1fr;gap:6%;align-items:center}
+h3{font-size:34px;margin:20px 0 12px}
+#portfolio p{color:#d7e3d8;margin:12px 0}
+.studies{display:grid;grid-template-columns:1fr 1fr;gap:5%;margin-top:62px}
+summary{cursor:pointer;padding:14px 0;text-decoration:underline;text-underline-offset:4px}
+footer{padding:32px 0}
+@media(max-width:940px){
+.wrap{width:89%}.hero{display:block;padding:38px 0 56px}.intro{margin-bottom:40px}.intro p{max-width:570px}.row{min-height:67px}figure,.studies{display:block}article{margin-top:42px}
+}
+@media(max-width:600px){
+body{font-size:17px}header{height:70px;gap:4px}.plain{font-size:14px}.logo{font-size:21px;gap:6px}.logo svg{width:26px}.hero{padding:32px 0 44px}
+h1{font-size:clamp(38px,12vw,58px)}.intro p{font-size:17px;line-height:1.45;margin:16px 0 18px}.portrait{gap:14px}.face{width:71px;height:71px}.portrait strong{font-size:21px}.intro{margin-bottom:34px}
+#guide .question{font-size:29px;margin-bottom:17px}.row,.compact .row{font-size:17px;gap:10px;min-height:62px}.row svg{width:22px}.tools{margin-bottom:10px}#portfolio{padding:42px 0}.studies{margin-top:38px}
+}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.hero.inside{display:block;padding:38px 0 64px}
+.inside .intro{display:none}
+.inside #guide{max-width:710px;margin:auto;overflow-wrap:anywhere}
+.inside #guide.wide{max-width:1080px}
+#guide .tools{margin-bottom:10px;font-size:15px}
+.tools .plain{text-decoration:underline;text-underline-offset:4px}
+#guide .context{color:var(--rust);font-weight:600;font-size:16px;margin:0 0 10px}
+#guide .sub{margin:-10px 0 24px;color:#3d574c;max-width:65ch}
+#guide .question{font-size:clamp(31px,2.9vw,44px);line-height:1.12;text-wrap:balance}
+#guide .question:focus{outline:none}
+#guide .row{line-height:1.32}
+.group{break-inside:avoid;margin:0 0 24px}
+.groups{columns:3;column-gap:40px}
+.group h2{font:600 16px/1.35 -apple-system,BlinkMacSystemFont,Arial,sans-serif;letter-spacing:0;color:var(--rust);margin:0 0 10px}
+.group .row{font-size:17px;min-height:48px;padding:10px 1px;gap:6px}
+.group svg{width:20px}
+#guide .other{text-decoration:underline;text-underline-offset:5px;font-size:17px}
+.result{display:grid;grid-template-columns:1.13fr 1fr;gap:6%;align-items:start}
+.example{background:#fffdf8;padding:24px 28px;border:1px solid #d6d9ca;border-radius:14px}
+#guide .example p{margin:6px 0 14px;white-space:pre-line}
+.example h2,.offer h2{font:600 16px/1.4 -apple-system,BlinkMacSystemFont,Arial,sans-serif;letter-spacing:0;margin:0;color:var(--rust)}
+.example .output{border-top:1px solid var(--rule);padding-top:16px}
+#guide .example .answer{font-size:1.1em;line-height:1.42}
+#guide .example .small{margin:0 0 17px;color:#465b51}
+#guide .example button{min-height:44px;font-weight:500;font-size:16px;text-decoration:underline;text-underline-offset:4px}
+#guide .offer p{margin:6px 0 20px}
+#guide .offer .small{margin:10px 0 0}
+#guide .offer .cta{margin:0}
+#guide details{border-top:1px solid var(--rule);margin-top:26px;max-width:76ch;font-size:17px}
+#guide details p{margin-top:0}
+#guide summary{font-weight:500}
+#guide .sources{padding-left:21px}
+#guide .sources li{margin-bottom:14px}
+#guide .sources span{display:block;color:#425c50;margin-top:5px}
+#guide .request{max-width:520px}
+#guide .request h3{font:600 17px/1.4 -apple-system,BlinkMacSystemFont,Arial,sans-serif;letter-spacing:0;color:var(--rust);margin:24px 0 0}
+#guide .request .keep{margin-top:6px}
+#guide .request .terms{padding-top:16px;border-top:1px solid var(--rule)}
+#guide .request .topic{font-weight:600}
+#guide .request .small{color:#465b51}
+@media(max-width:400px){header{height:auto;min-height:70px;gap:10px}.logo{white-space:nowrap}#returning{text-align:right;text-wrap:balance}}
+@media(min-width:941px) and (max-width:1120px){h1{font-size:5.1vw}}
+@media(max-width:940px){
+ .groups{columns:2;column-gap:28px}
+ .result{display:block}.offer{margin-top:26px}.inside #guide.wide{max-width:710px}
+}
+@media(max-width:600px){
+ .hero.inside{padding:14px 0 42px}
+ #guide .sub{margin:-6px 0 20px;font-size:16px}
+ .tools .plain{font-size:16px}
+ .groups{columns:1}
+ .group .row{min-height:46px}
+ #guide .context{font-size:15px}
+ .example{padding:16px 18px}
+ #guide .example .answer{font-size:18px}
+ #guide .example .small{margin-bottom:10px}
+ #guide .example button{font-size:16px}
+ .group{margin-bottom:18px}
+ #guide .filter{margin:0 0 20px}
+ #guide .filter label{font-size:16px}
+}
+@media(min-width:601px){#guide .filter{max-width:390px;margin-bottom:24px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 
-  <main id="main">
-    <section class="hero workbench-hero" id="top" aria-labelledby="hero-title" data-page-section data-chapter="PRESSURE">
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="signal-lamp"></span> AI FOR SMALL BUSINESS · BUILT AND RUN BY ONE ACCOUNTABLE PERSON</p>
-        <h1 id="hero-title">You've heard AI could help your business. <em>Getting started is the part I do.</em></h1>
-        <p class="hero-lede">I find where your day loses the most time, set up AI to handle it, and teach your team to run it. Answering, scheduling, reminding, organizing, finding. Your tools, your rules, and nothing goes out without your approval.</p>
-        <div class="hero-actions">
-          <a class="button" id="hero-booking" href="https://calendly.com/mikedmote/30min" target="_blank" rel="noopener noreferrer">Book a fit conversation <span aria-hidden="true">↗</span></a>
-          <a class="text-link" href="#tuesday">New to AI? Start with one Tuesday <span aria-hidden="true">↓</span></a>
-        </div>
-        <div class="hero-trust"><span>Built around your existing tools</span><span>Human approval where it matters</span><span>One accountable builder</span></div>
-      </div>
-      <figure class="opening-story" data-opening-story>
-        <div class="opening-story-frame">
-          <video autoplay muted playsinline preload="none"
-            poster="assets/cinematic/mote-ops-opening-v4-poster.jpg"
-            data-cinematic-film data-play-once
-            aria-label="Mote Ops opening film">
-            <source data-src="assets/cinematic/mote-ops-opening-v4-1080.mp4?v=screen-realism-20261005"
-              media="(min-width: 761px)" type="video/mp4">
-            <source data-src="assets/cinematic/mote-ops-opening-v4-720.mp4?v=screen-realism-20261005"
-              type="video/mp4">
-          </video>
-          <a class="opening-consultation"
-            data-opening-consultation data-active="false" tabindex="-1" hidden
-            href="https://calendly.com/mikedmote/30min"
-            target="_blank" rel="noopener noreferrer"
-            aria-label="Book your free 30-minute Mote Ops consultation">
-            Book a free call ↗
-          </a>
-          <button type="button" data-replay-story hidden>Replay story</button>
-        </div>
-      </figure>
-    </section>
+#guide .shortcut{display:block;margin-top:10px;color:var(--rust);font-weight:500}
+#guide .more{margin-top:10px;border:0}
+#guide .more summary{font-size:16px;font-weight:400}
+#guide .more .row{min-height:52px;font-size:17px}
+.intro p{max-width:510px}
+.hero{padding-block:clamp(52px,6.5vw,98px)}
+#guide .tools{gap:16px}
+#guide .group .row{border-bottom:none}
+.group{border-bottom:1px solid var(--rule)}
+#guide .example .small{line-height:1.4}
+#guide .row[aria-pressed=true]{background:#e2ecde}
+#guide .terms{font-size:16px;color:#39584b}
+#guide .next .cta,.next .cta{text-decoration:none;margin-top:6px}
+.next .cta:hover{text-decoration:underline}
+.next .address{user-select:all;font-weight:600}
+#guide .next .small,.next .small{margin:10px 0;max-width:51ch;line-height:1.42;color:#385146}
+#guide .next .warning,.next .warning{color:#863e1c}
+#guide .next p,.contact p{margin:12px 0;max-width:55ch}
+#guide .offer .teaching{margin-bottom:12px}
+#guide .offer .review{margin-bottom:16px}
+#guide .use-tools{font-size:16px;line-height:1.4;color:#39584b}
+#guide .work-note{margin:0 0 18px;color:#39584b}
+#portfolio .film-note{font-size:16px;line-height:1.42;color:#fffaf0}
+.contact{padding-block:58px}
+footer{border-top:1px solid var(--rule);padding:20px 0;align-items:center}
+footer nav{display:flex;flex-wrap:wrap;gap:0 22px}
+footer a,.portrait a{display:inline-flex;align-items:center;min-height:44px}
+.portrait strong{margin-bottom:0}
+:focus-visible{outline:3px solid #a44820;outline-offset:3px}
+#portfolio :focus-visible{outline-color:#ffd495}
+#guide .question:focus-visible{outline:none}
+#guide .example button{text-align:left}
+@media(min-width:1110px){.groups{columns:unset;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;align-items:start}.group .row{font-size:16px}}
+@media(max-width:940px){.hero{padding-block:38px 46px}}
+@media(max-width:600px){.hero{padding-block:28px 34px}.intro{margin-bottom:24px}.contact{padding-block:36px}footer nav{gap:0 14px}footer{font-size:15px}#guide .offer .teaching{font-size:17px}.group .row{min-height:48px}}
+@media(max-width:370px){.logo{font-size:19px}header{gap:6px}.plain{font-size:14px}.intro p{margin-block:12px}#guide .question{font-size:27px}}
+@media(max-width:325px){header{flex-wrap:wrap;padding-block:8px}h1{font-size:35px}.row{overflow-wrap:anywhere}.face{flex:none}}
+#guide .next .first-call{border-top:1px solid var(--rule);padding-top:14px;font-size:17px;margin-bottom:9px}
+#guide .next .small,.contact .next .small{font-size:15px}
+#guide .next .cta,.next .cta{margin-top:2px}
+@media(max-width:600px){#guide .question{font-size:28px}}
+#guide [data-action="new"]{background:var(--ink);color:white;border-radius:12px;padding:14px 18px;margin-bottom:10px;min-height:70px}
+#guide [data-action="new"] svg{color:white}
+#guide [data-action="new"]:hover{background:#285e4c}
+#guide [data-action="ready"]{border-top:0}
+@media(max-width:600px){#guide [data-action="new"]{min-height:60px;padding:12px;margin-bottom:4px}}
+.proof{display:grid;grid-template-columns:1fr 1fr;gap:5%;padding-bottom:46px;margin-bottom:46px;border-bottom:1px solid #557369}
+.proof a{text-decoration:none;display:block;min-width:0}
+.proof img{width:100%;height:auto;display:block;border-radius:8px}
+.proof a:hover h3{text-decoration:underline;text-underline-offset:6px}
+.proof h3{font-size:clamp(26px,2.4vw,36px);line-height:1.15}
+.intro .consult{font-size:17px;line-height:1.45;margin:0 0 24px}
+.intro p{margin:20px 0 14px}
+.consult strong{color:var(--rust)}
+.practice{background:#fffdf8;border:1px solid #cbd4c9;border-radius:12px;padding:22px 24px}
+#guide .practice .scenario{margin:0 0 16px}
+.practice label{display:flex;align-items:center;gap:12px;cursor:pointer;min-height:44px;font-size:17px;margin:2px 0}
+.practice input{appearance:auto;flex:none;accent-color:#155743;width:21px;height:21px;margin:0}
+.practice input:disabled+span{color:#576960}
+.decision{border-top:1px solid #cbd4c9;padding-top:16px;margin-top:14px}
+.decision h2{font:600 20px/1.35 -apple-system,BlinkMacSystemFont,Arial,sans-serif;letter-spacing:-.02em;color:#92421d}
+#guide .decision p{margin:6px 0 0}
+.versions{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.versions button,.demo-change{font-size:16px;border:1px solid #627d70;border-radius:9px;padding:10px 13px}
+.versions button[aria-pressed="true"],.demo-change{background:var(--ink);color:white}
+#guide .lesson{margin-bottom:0}
+#guide .practice~.other,#guide .inline-project{display:inline-block;padding:13px 0}
+#guide .practice~.next{margin-top:12px}
+@media(max-width:650px){.proof{display:block;padding-bottom:24px;margin-bottom:28px}.proof a+a{margin-top:34px}.intro .consult{font-size:16px;margin:0 0 17px}.intro p{margin:14px 0 10px}.practice{padding:16px}.practice label{font-size:16px}.versions button{width:100%}.proof h3{margin-top:14px}#guide .lesson{font-size:16px}}
+</style>
+<a class="skip" href="#portfolio">Skip to projects</a>
+<header class="wrap"><span class="logo"><svg viewBox="0 0 36 36" aria-hidden="true"><path fill="currentColor" stroke="none" d="M1 29V8h5l12 14L30 8h5v21h-6V18L18 31 7 18v11Z"/><circle cx="18" cy="9" r="4" fill="#ae542b" stroke="none"/></svg>Mote Ops</span><button id="returning" hidden class="plain">Returning client? →</button></header>
+<main><div class="sr" role="status" aria-atomic="true" id="status"></div><div class="wrap hero" id="top" tabindex="-1">
+<div class="intro"><h1>Learn to use AI<br><em>in your work.</em></h1>
+<p>I’m Mike. I’ll help you set up one recurring task in your own tools and teach you to run it yourself.</p>
+<p class="consult"><strong>Free 30-minute consult</strong> · No payment up front. If we both decide to work together, we’ll agree on scope, fee and billing before paid work starts.</p>
+<div class="portrait"><span class="face"><img src="/assets/moteops/mike.jpg" alt="Mike at the beach in his AI-generated site film"></span><div><strong>Mike Mote</strong><a href="#portfolio">Explore projects ↓</a></div></div></div>
+<span id="start"></span><span id="your-business"></span><span id="tuesday"></span><section id="guide" aria-label="Find a task to learn"><noscript>The task guide needs JavaScript. You can still explore the projects below. Online consult booking is temporarily paused.</noscript></section>
+</div>
+<section id="portfolio" tabindex="-1"><div class="wrap"><h2>What I’ve made</h2>
+<div class="proof">
+<a id="care-hub-showcase" href="/projects/care-hub/"><img src="/assets/moteops/care.jpg" alt="" loading="lazy" width="720" height="400"><h3>CC’s Care Hub →</h3><p>Try the daycare director’s view. Follow a tour request or see which forms are missing. All families are fictional.</p></a>
+<a href="/projects/veterinary-coverage/"><img src="/assets/moteops/coverage.jpg" alt="" loading="lazy" width="720" height="400"><h3>Veterinary relief coverage →</h3><p>Find the shifts that still need a vet. This fictional example illustrates our staffing prototype.</p></a>
+</div>
+<figure id="film" tabindex="-1"><video controls playsinline preload="none" aria-label="Mike’s original MoteOps opening film, silent" aria-describedby="film-story" src="/assets/moteops/mote-ops-original-1080p.mp4" poster="/assets/moteops/poster.jpg"></video>
+<figcaption><h3>My opening film</h3><p>I made this for Mote Ops. We can work through the same process with your story and material you own.</p><small>33 seconds · Silent · AI-generated footage · Fictional story</small><p class="film-note">The first 30-minute consult is free. Hands-on training is separate.</p>
+<details><summary>Read the film</summary><p id="film-story">Mike juggles a call and paperwork. On his laptop, he can review a reply, spot a calendar conflict and see which calls need attention.</p><p>Mike shuts the laptop, then sees that he’s caught up as he walks down the beach. The last card reads “Get your Tuesday back.”</p></details></figcaption></figure>
+<div class="studies">
+<article id="vessel" tabindex="-1"><video controls playsinline preload="none" aria-label="Vessel Zero launch, silent" src="/assets/moteops/vessel.mp4" poster="/assets/moteops/vessel.jpg"></video><h3>Vessel Zero</h3><p>A fictional vessel emerges from the deep. Watch how a wide view sets up the reveal, a way to sequence images in a gallery.</p><small>8 seconds · Silent · AI design study</small><p><a href="https://moteops.tech/demo/vessel-zero/index.html" target="_blank" rel="noopener noreferrer">Explore Vessel Zero online ↗</a></p></article>
+<article id="halo" tabindex="-1"><img loading="lazy" src="/assets/moteops/halo.jpg" alt="Separated components of the fictional Onde Halo speaker in the interactive study"><h3>Onde Halo</h3><p>I made an interactive page that takes an imaginary speaker apart. This still shows the pieces. The clip shows the moving backdrop.</p>
+<details><summary>View the backdrop film · 12 seconds</summary><video controls playsinline preload="none" aria-label="Onde Halo particle backdrop, silent" src="/assets/moteops/atmosphere.mp4" poster="/assets/moteops/atmosphere.jpg"></video></details><p><a href="https://moteops.tech/demo/onde-halo/index.html" target="_blank" rel="noopener noreferrer">Explore Onde Halo online ↗</a></p></article>
+</div></div></section>
+<section class="wrap contact" aria-labelledby="contact-title" id="consult">
+<h2 id="contact-title">Have a task in mind?</h2>
+<span id="method"></span><div id="general"><p>Online booking is temporarily paused while I update my availability. The initial 30-minute consult is free.</p></div>
+</section></main>
+<footer class="wrap" id="boundaries"><a href="#top">Back to the guide ↑</a>
+<nav aria-label="Mote Ops policies"><a href="https://moteops.tech/privacy.html">Privacy</a><a href="https://moteops.tech/terms.html">Website terms</a><a href="https://moteops.tech/ai-practices.html">AI &amp; data practices</a></nav><p class="small">Mote Ops is a service of West Coast Medical Legal Consult LLC.</p></footer>
+<script id="roles" type="application/json">[{"id":"photo","label":"Photographers \u0026 videographers","group":"Creative \u0026 client work","tasks":[{"id":"shoot-schedule","question":"Still going back and forth just to book a shoot?","before":"\u2018Can we do six portraits at 5 on Saturday? Budget under $300.\u2019 A budget is not your rate, and the calendar hasn\u2019t been checked.","after":"A draft asks where the shoot is and shows only the availability and rate you verify. It doesn\u2019t book the shoot.","deliverable":"A reusable inquiry reply and a two-step check for price and calendar.","check":"Confirm the rate and open time before you agree to either. Never use the customer\u2019s budget as your price.","native":"Try your current booking form or HoneyBook\u2019s editable drafts if the inquiry arrives there.","sources":[{"title":"HoneyBook\u2019s photographer survey","url":"https://www.globenewswire.com/news-release/2026/06/24/3316955/0/en/honeybook-study-finds-photographers-biggest-challenge-is-managing-client-bookings.html","note":"36% of 425 U.S. photographers in this vendor survey named scheduling back-and-forth their biggest workflow problem; not a video-studio or local estimate."},{"title":"HoneyBook editable replies","url":"https://help.honeybook.com/en/articles/11997113-draft-emails-with-honeybook-ai","note":"Documents native editable replies for its own forms and project messages."}],"demo":["\u201cWhere would you like to take the six portraits? I\u2019ll check Saturday at 5 and confirm my rate.\u201d","Saturday at 5 is taken","\u201cSaturday at 5 is booked. What other times could work, and where would you like the portraits taken?\u201d"]},{"id":"gallery-delivery","question":"After a shoot, are delivery steps spread across messages?","before":"The client picked images in a message; the gallery link and check-in date are in different places.","after":"A checklist puts selection, approval, delivery and permissions in order, with gaps marked.","deliverable":"An editable shoot-to-delivery checklist you can use on the next project.","check":"Verify who approved the final files, the deadline and who can view or download the gallery.","native":"Start with your gallery and booking system\u2019s delivery and permissions controls.","sources":[{"title":"HoneyBook photography workflow","url":"https://www.honeybook.com/blog/the-new-honeybook-for-photographers-is-here","note":"Shows native gallery and booking capability. It doesn\u2019t prove a particular studio needs AI."},{"title":"HoneyBook post-shoot survey findings","url":"https://www.globenewswire.com/news-release/2026/07/16/3328683/0/en/HoneyBook-Study-Finds-95-of-Photographers-Still-Managing-Workflows-and-Client-Relationships-Manually.html","note":"Same vendor sample describes tools being bridged manually; not an independent second survey."}],"demo":["\u2713 Picks received\n\u25a1 Confirm final approval\n\u25a1 Verify link and access\n\u25a1 Set a check-in date","The link is public","Hold delivery. Restrict access and test the link as a viewer before sharing any files."]}]},{"id":"creative","label":"Models \u0026 independent creatives","group":"Creative \u0026 client work","tasks":[{"id":"portfolio","question":"Rebuilding your portfolio for every pitch?","before":"You have twelve usable images and a commercial brief that calls for casual outdoor work.","after":"An editable pitch draft picks a short, relevant set and suggests captions based on work you actually did.","deliverable":"A portfolio selection recipe plus a one-page pitch layout.","check":"Check usage rights, credits and current likeness. Don\u2019t invent work or publish without review.","native":"Use a deck or your existing portfolio builder; AI is optional for organizing and captions.","sources":[{"title":"Upwork portfolio guide","url":"https://www.upwork.com/resources/portfolio-guide","note":"Documents tailoring a freelance portfolio to the work; platform guidance, not a pain survey."},{"title":"Behance project basics","url":"https://help.behance.net/hc/en-us/articles/204483644-Guide-Project-Basics","note":"Documents the draft and publish workflow as a native option."}],"demo":["Outdoor pitch \u00b7 Lead with a casual portrait, follow with a full-length shot, then a candid. Use only images that match the brief.","The lead image has no release","Leave the lead image out. Choose a cleared alternative and verify its credit before pitching."]},{"id":"gig-brief","question":"Do casting or client briefs bury the instructions?","before":"A call lists slate details, two file types and a noon deadline without a time zone.","after":"A checklist separates required shots, files and the deadline. The missing time zone is marked \u2018confirm.\u2019","deliverable":"An editable prep checklist for the next brief.","check":"Confirm time zone and submission requirements at the original listing. Don\u2019t enter private measurements or submit automatically.","native":"Use the platform\u2019s own instructions and a saved checklist if that\u2019s enough.","sources":[{"title":"Casting Networks Open Call help","url":"https://support.castingnetworks.com/en/articles/11229121","note":"Documents request-specific instructions and media. Doesn\u2019t rank their difficulty."}],"demo":["\u25a1 Check the slate instructions\n\u25a1 Prepare both file types\n\u25a1 Confirm the time zone for noon","The listing now says noon Pacific","Deadline \u00b7 Noon Pacific. Check the conversion for the submission date and verify both files."]}]},{"id":"consultant","label":"Consultants \u0026 solo professionals","group":"Creative \u0026 client work","tasks":[{"id":"proposal","question":"Writing every proposal from scratch?","before":"You have discovery notes, a house template and an open question about who approves revisions.","after":"A proposal outline sorts deliverables, exclusions and unanswered questions. It leaves fees and dates blank unless approved.","deliverable":"An editable proposal outline you can use with the next client.","check":"Check the scope, approver and terms. Don\u2019t send or make a commitment from a draft.","native":"Start with your existing proposal checklist and template.","sources":[{"title":"SPI professional services benchmark","url":"https://spiresearch.com/professional-services-benchmarks/","note":"Covers project and business practices across participating firms. Not a survey of solo owners\u2019 proposal time."}],"demo":["Scope \u00b7 Copy agreed work from notes\nExclusions \u00b7 Check against template\nOpen \u00b7 Who signs off on revisions?","The client names an approver","Add the named role to the review step. Leave fees and delivery dates open until agreed."]},{"id":"scope","question":"Does \u2018one quick thing\u2019 keep changing the job?","before":"The client asks for an extra round that isn\u2019t in the scope you signed.","after":"A review sheet separates the original scope, requested change, open questions and review decision.","deliverable":"A one-page scope comparison and response draft.","check":"Check the agreed scope and decide whether to quote or decline. No contract changes or acceptance.","native":"Use document comparison or a change-request template first.","sources":[{"title":"SPI 2025 benchmark, scope changes","url":"https://forms.workday.com/content/dam/web/en-us/documents/reports/SPI_2025_Benchmark_Report.pdf?refCamp=7014X000001yvgK#page=185","note":"Table 218 describes contract modifications among participating firms. Not a solo consultant ranking."},{"title":"Compare documents in Google Docs","url":"https://support.google.com/docs/answer/18512262?hl=en","note":"Shows the built-in manual comparison option."}],"demo":["Agreed work \u00b7 Original scope\nExtra request \u00b7 One more round\nDecision \u00b7 Quote separately or decline?","The extra round is already included","Check the remaining revision count. If covered, use the existing review step without adding a new fee."]}]},{"id":"bookkeeper","label":"Bookkeepers","group":"Creative \u0026 client work","tasks":[{"id":"missing-docs","question":"Chasing missing receipts every month?","before":"April close: card statement received; three receipts and the loan statement still missing.","after":"A three-item checklist shows exactly what\u2019s missing, which month it\u2019s for and where to upload it securely.","deliverable":"A reusable missing-doc checklist and follow-up draft.","check":"Check the reporting period and what actually arrived. Don\u2019t paste receipts, credentials or client figures into AI.","native":"Try your accounting portal\u2019s document request before adding AI.","sources":[{"title":"QuickBooks My Accountant requests","url":"https://quickbooks.intuit.com/learn-support/en-us/help-article/accountant-features/use-accountant-page/L323FXOCi_US_en_US?uid=lhf0tjh3","note":"Documents secure requests and due dates. It doesn\u2019t measure how often follow-ups are needed."}],"demo":["April close\n\u2713 Card statement received\n\u25a1 Three receipts missing\n\u25a1 Loan statement missing","Two receipts just arrived","April close \u00b7 Match the two receipts first. If both match, request just one receipt and the loan statement through the usual secure channel."]},{"id":"invoice-followup","question":"Which invoices actually need a reminder?","before":"Three fictional records: one overdue and unpaid, one just paid and one under dispute.","after":"Only the confirmed unpaid invoice gets a draft. The other two are flagged to stop, not chase.","deliverable":"A reminder checklist and a reusable draft for confirmed unpaid balances.","check":"Verify the latest payment status, amount, due date and whether a reminder is already queued. Don\u2019t paste banking data or send anything automatically.","native":"Use your accounting app\u2019s built-in reminders when the rules and source records already work.","sources":[{"title":"Intuit 2026 Late Payments Report","url":"https://quickbooks.intuit.com/r/small-business-data/small-business-late-payments-report-2026/","note":"In this commissioned survey, 59% reported some invoices at least 30 days overdue. It is broad small-business data, not a bookkeeper-only estimate."},{"title":"QuickBooks invoice reminders","url":"https://quickbooks.intuit.com/learn-support/en-us/help-article/invoicing/send-invoice-reminders-automatically-manually/L84cQjpxo_US_en_US","note":"Documents native reminder rules for invoices already emailed and still unpaid."}],"demo":["Unpaid \u00b7 \u201cCould you confirm when you expect to pay this invoice?\u201d\nPaid \u00b7 Skip\nDisputed \u00b7 Review separately","Payment just arrived","Stop the reminder. Match the payment to the invoice and check for a queued reminder. Leave the disputed item for review."]}]},{"id":"trades","label":"Plumbing, HVAC \u0026 home services","group":"Local services \u0026 studios","tasks":[{"id":"intake","question":"Too many callbacks just to get the job details?","before":"\u2018Need a quote to replace an old unit.\u2019 You don\u2019t have the service area, equipment type or a callback window.","after":"A short intake draft asks for the missing details and leaves diagnosis and pricing to the technician.","deliverable":"A reusable request checklist and callback reply.","check":"Verify the service area and the information you actually need. No diagnosis, price or promised arrival.","native":"Start with a request form in Jobber or your scheduling tool.","sources":[{"title":"Jobber request basics","url":"https://help.getjobber.com/en/articles/request-basics/","note":"Documents custom request forms and phone intake; not an estimate of how many callbacks are wasted."}],"demo":["\u201cWhat kind of unit needs replacing? Which area are you in, and when is a good time for a call?\u201d","The area is outside your route","\u201cThanks for checking. We don\u2019t currently cover that area.\u201d Leave out the equipment and callback questions."]},{"id":"estimate","question":"Not sure which estimates still need a follow-up?","before":"Three sample quotes: one pending, one accepted and one already followed up.","after":"A short list flags only the pending quote and drafts one check-in for you to review.","deliverable":"An estimate follow-up checklist and a short draft.","check":"Check the current quote version, status and last contact. No discounts, expirations or duplicate sends.","native":"Try existing quote reminders and filters in your field service software.","sources":[{"title":"Jobber work settings","url":"https://help.getjobber.com/en/articles/work-settings/","note":"Documents built-in reminders and follow-up settings."},{"title":"Jobber home service survey","url":"https://www.getjobber.com/home-service-trends-report/","note":"Vendor research from U.S. owners across trades. It supports investigating workflow friction, not paid demand or this task\u2019s rank in plumbing."}],"demo":["Pending \u00b7 \u201cDo you have any questions about the estimate?\u201d\nAccepted \u00b7 Skip\nAlready contacted \u00b7 Skip","The pending quote was accepted","No follow-up needed. Mark the accepted quote for your usual next step and skip both other records."]}]},{"id":"lessons","label":"Music \u0026 dance lesson studios","group":"Local services \u0026 studios","tasks":[{"id":"makeup","question":"Repeating the same make-up lesson policy all week?","before":"A fictional cancellation came in. The policy requires notice and a verified teacher opening.","after":"A reply uses your policy, notes what still needs checking and avoids promising eligibility.","deliverable":"A make-up lesson reply and policy checklist you can edit.","check":"Check attendance, credit and teacher availability. Don\u2019t issue credits or change charges.","native":"Try your studio system\u2019s make-up credits and shared calendar first.","sources":[{"title":"Costa Mesa New Day Music Studios policies","url":"https://www.newdaymusicstudios.com/our-policy","note":"A local example of eligibility and make-up conditions; actual rules vary."},{"title":"My Music Staff attendance and make-up credits","url":"https://support.mymusicstaff.com/en/articles/1181","note":"Documents credits linked to attendance status."}],"demo":["\u201cI\u2019ll check the notice period and the teacher\u2019s schedule before confirming a make-up lesson.\u201d","No teacher is available","\u201cThere\u2019s no opening on the current schedule. I\u2019ll check what options the policy allows.\u201d"]},{"id":"class-opening","question":"A place opened. Who should hear about it first?","before":"A sample class has one space and an anonymous waitlist.","after":"One draft invitation reflects an actual opening, approved response deadline and correct enrollment link.","deliverable":"A waitlist invitation template and verification checklist.","check":"Verify capacity, order and eligibility before making an offer. No automatic enrollment.","native":"Use the class-specific waitlist in your studio software first.","sources":[{"title":"Tutu School Laguna Niguel","url":"https://tutuschool.com/lagunaniguel/contact/","note":"Local example distinguishes waitlist notification from claiming an opening."},{"title":"Jackrabbit waitlists","url":"https://help.jackrabbitclass.com/help/search-waitlists-report","note":"Documents class-specific review and native parent contact options."}],"demo":["\u201cA place has opened up. Are you still interested?\u201d Check the response deadline and enrollment link before sending.","The place was filled","Hold the invitation. Check the roster before contacting anyone else on the waitlist."]}]},{"id":"fitness","label":"Fitness studios \u0026 personal trainers","group":"Local services \u0026 studios","tasks":[{"id":"intro","question":"People say they\u2019re interested but don\u2019t book an intro?","before":"A beginner asks how to get started. Your coach schedule and first-visit instructions are separate.","after":"A warm reply explains what the first visit is and points to the correct intro calendar.","deliverable":"An intro-visit checklist and reusable welcome reply.","check":"Verify location, coach, session length, cost and existing bookings. Don\u2019t ask for health details.","native":"Try your coach-specific booking page and existing reminders first.","sources":[{"title":"PushPress intro calendar","url":"https://help.pushpress.com/en/articles/13862815-how-to-set-up-your-free-intro-appointment-calendar-in-pushpress-grow","note":"Documents how to use staff-specific intro booking on eligible plans."}],"demo":["\u201cYou can start with an intro visit. Which location works for you? I\u2019ll check the coach\u2019s schedule.\u201d","An intro is already booked","Skip the booking invitation. Check the visit details and share only the verified first-visit instructions."]},{"id":"class-cancel","question":"A class spot opened. Has it already been taken?","before":"Someone canceled. Depending on the waitlist and notice window, a member might already be promoted.","after":"A checklist tells staff when to confirm a promotion and when to draft an opening notice.","deliverable":"A cancellation decision card and staff-note template.","check":"Recheck the live roster before offering a space. Don\u2019t override automatic promotions or double-book.","native":"Use your class app\u2019s waitlist and notice windows first.","sources":[{"title":"PushPress Core waitlist","url":"https://help.pushpress.com/en/articles/2950397-using-the-waitlist-in-core-by-pushpress","note":"Documents automatic promotions and exceptions by notice window."}],"demo":["\u25a1 Refresh the roster\n\u25a1 Check automatic promotions\n\u25a1 Offer the spot only if it\u2019s still open","Someone was promoted","Skip the opening notice. Check that the roster reflects the promotion before doing anything else."]}]},{"id":"salon","label":"Salons \u0026 barbers","group":"Local services \u0026 studios","tasks":[{"id":"gap","question":"Can you fill a 30-minute gap without running late?","before":"A cancellation leaves half an hour. A short cut takes 25 minutes and a longer service takes 45.","after":"A draft offers only a service that fits after you allow for cleanup and prep.","deliverable":"A gap-filling checklist and one availability note.","check":"Check provider, location, setup time and actual availability. Nothing reserves or messages clients.","native":"Try your booking system\u2019s waitlist and availability preferences first.","sources":[{"title":"Square Appointments waitlist","url":"https://squareup.com/help/us/en/article/7923-waitlist-with-square-appointments","note":"Documents availability preferences and optional messaging on eligible plans."},{"title":"Zenoti industry benchmark","url":"https://www.zenoti.com/wp-content/uploads/2025/08/2025_Benchmarking-report.pdf#page=15","note":"Vendor data distinguishes cancellations from no-shows by business type; not a count of refillable gaps."}],"demo":["30 minutes open \u2212 25 for a cut = 5 for setup and cleanup. Hold the offer until you know that\u2019s enough.","Cleanup takes 10 minutes","25 + 10 = 35 minutes. Neither service fits. Leave the gap open."]},{"id":"confirm","question":"Clients don\u2019t know how to confirm or change a visit?","before":"A long appointment reminder doesn\u2019t say how to make a change.","after":"A short transactional template uses the correct appointment details and change path.","deliverable":"A reminder template you can preview and reuse.","check":"Verify that rescheduling is enabled and confirm the right contact path. Don\u2019t add marketing.","native":"Try your booking system\u2019s existing confirmations and reminders before adding AI.","sources":[{"title":"Square Appointments confirmations","url":"https://squareup.com/help/us/en/article/6729-customer-confirmations-with-square-appointments","note":"Documents native confirmation preferences and limitations."}],"demo":["\u201cPlease confirm your visit using the link in your appointment message. Need to change it? Use the reschedule option.\u201d","Self-service changes are off","\u201cPlease confirm your visit using the link in your appointment message. To request a change, contact the salon directly.\u201d"]}]},{"id":"restaurant","label":"Restaurants \u0026 caf\u00e9s","group":"Shops, food \u0026 property","tasks":[{"id":"pickup","question":"Answering the same pickup questions all week?","before":"A customer wants two breakfast sandwiches Saturday at 11. Regular dining hours and pickup hours are different.","after":"A reply points to the right pickup menu and cutoff without claiming the item is in stock.","deliverable":"A pickup FAQ and a short reply template.","check":"Verify current menu, location, cutoff and availability before replying.","native":"Set accurate menu visibility and pickup hours in Square or your ordering system first.","sources":[{"title":"Square pickup settings","url":"https://squareup.com/help/us/en/article/8608-set-up-pickup-options-for-your-online-ordering-profile","note":"Documents separate pickup hours, scheduling and cutoffs."},{"title":"National Restaurant Association consumer survey","url":"https://restaurant.org/research-and-media/research/restaurant-economic-insights/economic-indicators/quarterly-consumer-insights-survey/","note":"Its Q3 2026 survey reports frequent off-premises ordering. It doesn\u2019t count pickup questions."}],"demo":["\u201cI\u2019ll check Saturday\u2019s pickup hours and whether we can make two breakfast sandwiches for 11.\u201d","Pickup ends at 10","\u201cSaturday pickup ends at 10. Would an earlier pickup work? I\u2019ll check the menu before confirming.\u201d"]},{"id":"catering","question":"Catering inquiries arrive without the details you need?","before":"\u2018Coffee and pastries for 20 next Thursday.\u2019 No time, pickup location or dietary needs listed.","after":"An intake draft asks for the missing details before you check capacity or quote.","deliverable":"A short catering intake form and review checklist.","check":"Check kitchen capacity and lead time. Don\u2019t promise allergy safety, quote or book from this draft.","native":"Try your current catering lead form or a simple form before adding AI.","sources":[{"title":"Toast catering inquiry forms","url":"https://support.toasttab.com/en/article/Create-and-Manage-Catering-Events-Leads","note":"Documents intake links and lead management, not the volume of incomplete inquiries."}],"demo":["\u201cFor the 20 guests, what time and pickup location work next Thursday? Any dietary requests for the kitchen to review?\u201d","The pickup location is confirmed","\u201cWhat time would you like to pick up next Thursday? Are there any dietary requests for the kitchen to review?\u201d"]}]},{"id":"shop","label":"Online shops","group":"Shops, food \u0026 property","tasks":[{"id":"order-status","question":"Answering \u201cWhere\u2019s my package?\u201d over and over?","before":"\u2018I ordered last week.\u2019 The tracking record shows a carrier scan, but no verified arrival date.","after":"A reviewable reply gives the customer their order-status route and avoids a made-up delivery date.","deliverable":"A tracking-reply template and a checklist for when to escalate.","check":"Confirm the correct order and latest carrier scan. Don\u2019t paste customer identifiers into AI.","native":"Start with the order-status page and notifications your shop already has.","sources":[{"title":"Shopify order status","url":"https://help.shopify.com/en/manual/fulfillment/setup/order-status-page","note":"Documents tracking through the native order-status page."}],"demo":["\u201cThe carrier has scanned the package. There\u2019s no confirmed arrival date yet. Check the tracking link in your order email for updates.\u201d","The tracking link is missing","\u201cThe carrier has scanned the package. I\u2019ll check how to get you the tracking details.\u201d Leave the delivery date open."]},{"id":"return-questions","question":"Return questions turn into long email threads?","before":"The customer asks for a return, but the policy and exception process live in different places.","after":"A saved reply points to the right request steps and flags exceptions for a person.","deliverable":"A return request template and exception checklist.","check":"Check the order, applicable policy and deadline. The owner decides exceptions. Nothing refunds automatically.","native":"Enable self-serve requests or a saved reply in your existing shop first.","sources":[{"title":"Shopify self-serve returns","url":"https://help.shopify.com/en/manual/fulfillment/managing-orders/returns/self-serve-returns","note":"Documents return requests and the merchant\u2019s approval step."},{"title":"National Retail Federation returns research","url":"https://nrf.com/media-center/press-releases/consumers-expected-to-return-nearly-850-billion-in-merchandise-in-2025","note":"Supports returns as a broad retail workload, not the rate for small individual shops."}],"demo":["\u201cPlease start with the return instructions in your order confirmation. I\u2019ll check whether your item is eligible.\u201d","The customer requests an exception","\u201cI\u2019ll review your request against the policy before confirming what\u2019s possible.\u201d Send no refund instructions yet."]}]},{"id":"realestate","label":"Real estate agents","group":"Shops, food \u0026 property","tasks":[{"id":"showing","question":"Too much back-and-forth to schedule showings?","before":"A client texts \u2018Saturday afternoon.\u2019 The listing has showing instructions and the calendar is separate.","after":"Two possible windows are clearly marked as requests, not confirmed appointments.","deliverable":"A showing-request checklist and reviewable reply.","check":"Verify listing status, instructions and availability. Don\u2019t share access codes or confirm a slot without approval.","native":"Try an MLS-linked scheduling tool such as ShowingTime before adding AI.","sources":[{"title":"California Regional MLS: ShowingTime","url":"https://go.crmls.org/solutions/showingtime/","note":"Documents scheduling and confirmations as a normal MLS workflow."}],"demo":["\u201cWould early or late Saturday afternoon suit you? I\u2019ll check the showing instructions and availability before confirming.\u201d","Saturday is unavailable","\u201cSaturday isn\u2019t available. Would another day work? I\u2019ll check the listing before confirming a time.\u201d"]},{"id":"open-house","question":"Copying open-house details into multiple places?","before":"Date and hours sit in the listing, a calendar and yesterday\u2019s social draft.","after":"A single verified fact sheet becomes a short draft for your chosen channel.","deliverable":"An open-house checklist and reusable announcement draft.","check":"Check address and current date/time in the MLS and get any needed seller approval. Nothing posts by itself.","native":"Keep the MLS record as your source; use a saved template if it already works.","sources":[{"title":"CRMLS open-house records","url":"https://kb.crmls.org/knowledgebase/flex-add-search-open-houses/","note":"Documents how agents maintain active open-house dates and details."},{"title":"NAR guide to marketing a listing","url":"https://www.nar.realtor/the-facts/consumer-guide-marketing-your-home","note":"Recognizes open houses and property marketing workflows, not how often agents retype details."}],"demo":["Listing \u00b7 Verify address\nCalendar \u00b7 Check date and hours\nSocial draft \u00b7 Replace yesterday\u2019s details before review","The calendar and listing disagree","Hold the post. Confirm the current hours with the listing contact and correct both copies before sharing."]}]},{"id":"property","label":"Rental property managers","group":"Shops, food \u0026 property","tasks":[{"id":"repairs","question":"Residents keep asking where a repair stands?","before":"The work order says \u2018technician contacted.\u2019 The resident asks when someone will arrive.","after":"A short status draft reports the verified work-order stage and makes no arrival promise.","deliverable":"A maintenance update template and escalation checklist.","check":"Check the exact request and status in your portal. Don\u2019t send a private address, dispatch or handle emergencies through this demo.","native":"Use the resident portal\u2019s status first; draft only when the status alone doesn\u2019t answer the question.","sources":[{"title":"AppFolio resident maintenance help","url":"https://www.appfolio.com/help/foliospace","note":"Documents distinct work-order stages such as technician contacted and scheduled."},{"title":"Buildium property management research","url":"https://www.buildium.com/resource/2027-property-management-industry-report/","note":"Vendor research identifies maintenance and communication concerns; not a representative claim about status replies."}],"demo":["\u201cWe\u2019ve contacted the technician. We don\u2019t have an arrival time yet. We\u2019ll update you when we hear back.\u201d","The technician supplied a window","Replace the pending line with the verified visit window from the work order. Keep the exact arrival time open."]},{"id":"building-update","question":"Writing the same building update for dozens of residents?","before":"The laundry room is closed. The repair vendor gave a visit window but no reopening date.","after":"A building-only notice gives confirmed facts and tells people when to expect the next update.","deliverable":"A reusable building announcement with a last-checked field.","check":"Verify affected building and dates. Don\u2019t turn this into an entry notice, emergency notice or tenant decision.","native":"Use your portal\u2019s existing building announcements and target groups.","sources":[{"title":"Buildium Resident Center","url":"https://www.buildium.com/features/resident-center/","note":"Documents maintenance and property-specific announcements as native workflows."}],"demo":["\u201cThe laundry room is closed. A repair visit is planned. We\u2019ll update you after the visit. There\u2019s no reopening date yet.\u201d","The repair visit was postponed","\u201cThe laundry room remains closed. The repair visit was postponed. We\u2019ll update you when a new visit is confirmed.\u201d"]}]},{"id":"office","label":"Office \u0026 operations teams","group":"Teams \u0026 community","tasks":[{"id":"meeting","question":"Do decisions disappear after the meeting?","before":"Your notes say \u2018Jordan checks the quote Tuesday; someone should confirm delivery.\u2019","after":"The action list assigns Jordan with the stated due date and leaves the delivery owner blank for review.","deliverable":"A reusable action list with owners, dates and unresolved items.","check":"Check that a suggestion was really a decision. Don\u2019t invent owners or dates or turn on recording by default.","native":"Try your existing meeting notes or shared tasks before adding another tool.","sources":[{"title":"Microsoft Work Trend Index signals","url":"https://www.microsoft.com/en-us/worklab/work-trend-index/breaking-down-infinite-workday/","note":"Microsoft\u2019s aggregate work signals describe meeting and communication pressure; not prevalence in independent offices."},{"title":"Google Meet notes help","url":"https://support.google.com/meet/answer/14754931","note":"Documents built-in notes on eligible plans; visibility and consent still matter."}],"demo":["Check quote \u00b7 Jordan \u00b7 Tuesday\nConfirm delivery \u00b7 Owner and date unknown. Was this agreed?","Jordan also agreed to confirm delivery","Check quote \u00b7 Jordan \u00b7 Tuesday\nConfirm delivery \u00b7 Jordan \u00b7 Ask for the date. Tuesday applies only to the quote."]},{"id":"handoff","question":"Could someone else cover this recurring handoff?","before":"The process lives in an experienced teammate\u2019s notes, including one exception nobody has written down.","after":"A short checklist defines who does what, where to check it and when to ask for help.","deliverable":"A one-page handoff checklist and one practice run.","check":"Walk through an example with the actual operator. Don\u2019t paste staff or customer information into an unapproved tool.","native":"Keep the instructions in a shared doc or your current task tool, owned by the team.","sources":[{"title":"Federal Reserve Small Business Credit Survey","url":"https://www.fedsmallbusiness.org/2026-report-on-employer-firms","note":"AI-using employer firms reported accuracy and adapting tools as common challenges. Not a count of failed handoffs."}],"demo":["\u25a1 Name the person responsible\n\u25a1 Check the usual record\n\u25a1 Pause at the exception and ask the experienced teammate","The exception is now documented","Add the verified exception to the checklist. Have the backup operator try it on a sample before relying on it."]}]},{"id":"childcare","label":"Childcare \u0026 daycare providers","group":"Teams \u0026 community","tasks":[{"id":"enrollment","question":"How do you answer \u201cDo you have a spot?\u201d without promising one?","before":"A fictional family asks about September. The public enrollment page says how to apply but doesn\u2019t confirm openings.","after":"A short draft explains how to apply and what happens next without suggesting enrollment is confirmed.","deliverable":"A reusable reply to questions about openings.","check":"Staff check actual program availability privately. No names, records, list positions or admissions decisions.","native":"Start with your program\u2019s enrollment page or waitlist.","sources":[{"title":"CSULB Child and Family Center applications","url":"https://www.csulb.edu/college-of-health-human-services/child-and-family-center/applications","note":"Local program distinguishes applying from enrollment; not a universal policy."},{"title":"Brightwheel waitlist management","url":"https://help.mybrightwheel.com/en/articles/17446940-manage-your-waitlist-in-brightwheel-crm","note":"Documents program-specific waitlists for eligible accounts."}],"demo":["\u201cOur enrollment page explains how to apply for September. Applying doesn\u2019t reserve a place. Staff can check availability privately.\u201d","Applications are paused","\u201cApplications are currently paused. Check the program\u2019s public page for updates.\u201d Leave out the application invitation."]},{"id":"family-update","question":"Turning scattered calendar notes into family reminders?","before":"Calendar \u00b7 Picture day on October 8. Room note \u00b7 Maple Room. Arrival note \u00b7 9 a.m.","after":"A subject line and three-line classwide reminder put confirmed details together.","deliverable":"A reusable event reminder format and check-before-send list.","check":"Verify dates and audience. Don\u2019t use real children\u2019s names, photos or individual records.","native":"Use your center\u2019s scheduled announcements if that already meets the need.","sources":[{"title":"Brightwheel scheduled messages","url":"https://help.mybrightwheel.com/en/articles/18530597-send-a-scheduled-message","note":"Documents the native announcement workflow and uses picture day as an example."}],"demo":["Picture day reminder\nDate \u00b7 October 8\nRoom \u00b7 Maple Room\nPlease arrive by 9 a.m.","The room changed","Keep October 8 and the 9 a.m. arrival. Remove the old room and confirm the new location with staff before sharing."]}]},{"id":"nonprofit","label":"Small nonprofits","group":"Teams \u0026 community","tasks":[{"id":"volunteers","question":"Still piecing volunteer shifts together from email?","before":"A fictional event has two volunteer blocks, a capacity limit and one uncovered slot.","after":"A roster separates confirmed people from open shifts and drafts the next question for review.","deliverable":"An editable volunteer roster with a gaps checklist.","check":"Verify signups, consent and sharing settings. Practice with sample names; nothing sends.","native":"Start with a restricted form and spreadsheet or existing volunteer tool.","sources":[{"title":"Independent Sector volunteer research","url":"https://independentsector.org/wp-content/uploads/2026/10/Understanding-Volunteers-in-Nonprofit-Work.pdf#page=8","note":"Survey describes volunteer management practices of staffed nonprofits with volunteers, not an estimate of scheduling problems."},{"title":"Google Forms responses","url":"https://support.google.com/docs/answer/2917686","note":"Documents routing a form into Sheets and where to manage the data."}],"demo":["First block \u00b7 Covered\nSecond block \u00b7 One opening\n\u201cCould you help with the second shift?\u201d","A volunteer took the open spot","Remove the invitation. Check the signup against the capacity limit and keep the roster private."]},{"id":"impact-update","question":"Scrambling to put together the next impact update?","before":"Approved event counts and one unverified claim sit in a few separate notes.","after":"A short board-update draft cites each count and separates what happened from any claim about impact.","deliverable":"An editable update format with a source column.","check":"Validate each number. Do not publish names, sensitive stories or unsupported outcomes.","native":"Start with the board or funder\u2019s existing reporting template.","sources":[{"title":"CEP grantee reporting research","url":"https://cep.org/blog/foundation-changes-in-response-to-pandemic-corroborated-in-ceps-grantee-perception-report/","note":"Studies time spent on reporting among participating funders; not a current sector-wide frequency measure."},{"title":"Candid\u2019s metrics guidance","url":"https://learning.candid.org/earn-a-platinum-seal-of-transparency/378977","note":"Describes tracking and sharing nonprofit metrics."}],"demo":["Board update \u00b7 List only verified event counts beside their source. Keep the proposed impact claim in the review notes.","One count has no source","Omit that number and the impact claim. Ask the event lead for the original tally before adding either back."]}]}]</script>
+<script>
+'use strict';
+const $=s=>document.querySelector(s);
+const roles=JSON.parse($('#roles').textContent);
+const fallback={id:'other',label:'Other work',tasks:[
+ {id:'reply',question:'Does scheduling take too many messages?',before:'“Can we meet on Tuesday?” No time or time zone given.',after:'“What time on Tuesday works for you, and in which time zone? I’ll check my calendar before confirming.”',deliverable:'An editable scheduling reply and a list of details to check.',check:'Compare the request with your calendar. A suggested time is not a booking.',native:'Try a saved reply or your calendar’s available times first. AI can help reword an unusual request.',sources:[]},
+ {id:'notes',question:'Do next steps get lost in your notes?',before:'“Lee to send a proof. Due date still open.”',after:'“Lee — send proof. Due date unknown. Ask Lee when it will be ready.”',deliverable:'A reusable table for tasks, owners and dates.',check:'Check the owner against the notes and leave unconfirmed dates blank.',native:'Try a three-column note first. AI may help sort longer notes, but check each row before using it.',sources:[]}
+]};
+const modes=[
+ ['ready','I’m ready to try it','Choose your work to see what we could build together.','We’ll build this in a tool you control, then you’ll run it again with a different example.'],
+ ['new','I don’t know where to start','Pick the closest match. We’ll start with something familiar, one step at a time.','I’ll show you one example. Then you’ll try it yourself with written steps beside you.'],
+ ['careful','I have concerns','We’ll use fictional details and look at what needs your judgment.','We’ll use made-up details and decide what stays private and what you’ll check yourself.']
+];
+const invoiceTask=roles.find(r=>r.id==='bookkeeper')?.tasks.find(t=>t.id==='invoice-followup');
+const aliases={
+ photo:'photography photo shoot scheduling schedule booking gallery delivery',
+ creative:'design artist video model portfolio visual casting brief pitch',
+ trades:'plumber plumbing electrician contractor construction handyman home services quote intake estimate',
+ bookkeeper:'accounting bookkeeper bookkeeping finance invoice billing receipt payment reminder late overdue',
+ consultant:'freelance consulting professional coach proposal scope',
+ office:'assistant coordinator admin office operations manager meeting notes handoff follow up',
+ childcare:'child care daycare day care preschool enrollment family reminder',
+ lessons:'tutor teacher lesson music teaching waitlist makeup',
+ fitness:'gym fitness personal trainer yoga coach intro cancellation',
+ salon:'hair hairdresser hairstylist stylist beauty barber spa appointment confirmation cancellation',
+ realestate:'realtor estate agent broker showing open house',
+ property:'landlord rental property management repair maintenance building update',
+ restaurant:'cafe food dining catering restaurant pickup',
+ shop:'retail store shop ecommerce e-commerce order return tracking',
+ nonprofit:'non profit charity volunteer donation shift impact reporting'
+};
+const roleLabel=r=>r.id==='bookkeeper'?'Bookkeeping & invoices':r.label;
+const words=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().match(/[a-z0-9]+/g)||[];
+function singular(w){
+ if(w.endsWith('ies'))return w.slice(0,-3)+'y';
+ if(/(ches|shes|xes|sses)$/.test(w))return w.slice(0,-2);
+ return w.length>3&&w.endsWith('s')&&!w.endsWith('ss')?w.slice(0,-1):w
+}
+function matches(id,tokens,terms){
+ // Only offer the invoice shortcut in search when the query also identifies photography.
+ const photoMatch=id==='photo'&&invoiceTask&&tokens.some(w=>['photo','photographer','photography','videographer'].includes(singular(w)));
+ return tokens.every(w=>(photoMatch&&['invoice','late','overdue','billing','payment'].includes(singular(w)))||
+   terms.some(term=>term.startsWith(w)||singular(term)===singular(w)));
+}
+const guide=$('#guide');
+let mode,role,task,view,roleOrigin='home';
+function el(tag,txt,cls){
+ const x=document.createElement(tag);
+ if(txt!=null)x.textContent=txt;
+ if(cls)x.className=cls;
+ return x;
+}
+const p=(txt,cls)=>el('p',txt,cls);
+function btn(id,label,fn,cls='plain'){
+ const b=el('button',label,cls);b.type='button';b.dataset.action=id;b.onclick=fn;return b
+}
+const paths=['M5 12l5 5L20 6','M4 12a8 8 0 1 0 16 0 8 8 0 1 0-16 0M8 16l2.5-6L16 8l-2.5 6z','M12 2l8 3v6q0 7-8 11-8-4-8-11V5zM9 12l2 2 4-5','M3 12h17m-7-7 7 7-7 7'];
+function icon(i){
+ const ns='http://www.w3.org/2000/svg',s=document.createElementNS(ns,'svg'),path=document.createElementNS(ns,'path');
+ path.setAttribute('d',paths[i]);s.append(path);s.setAttribute('viewBox','0 0 24 24');s.setAttribute('aria-hidden','true');return s
+}
+function row(id,label,fn,i){
+ const b=btn(id,null,fn,'row');
+ if(i!==undefined)b.append(icon(i));
+ b.append(el('span',label),icon(3));return b
+}
+function show(next,first=false){
+ view=next;
+ guide.replaceChildren();
+ guide.className=['roles','result'].includes(view)?'wide':'';
+ $('#top').classList.toggle('inside',view!=='home');
+ const title=el(view==='home'?'h2':'h1',null,'question');title.tabIndex=-1;title.id='question';
 
-    <section class="biz-section section-pad" id="your-business" aria-labelledby="biz-title" data-page-section data-chapter="YOUR BUSINESS">
-      <div class="section-heading split-heading">
-        <div><p class="kicker">PLUMBER, TEACHER, RESTAURANT, SHOP · THIS PART IS ABOUT YOU</p><h2 id="biz-title">Click your business. See what AI already does for ones like it.</h2></div>
-        <p>Each one opens a short presentation researched for that trade: your week, the tools already working in it, and the sources to check. If your business is not listed, the same patterns still apply.</p>
-      </div>
-      <div class="biz-picker">
-        <a class="biz-door" href="for/plumbers.html">
-          <span class="biz-face" aria-hidden="true">01</span>
-          <span class="biz-name"><strong>Plumbers &amp; home-service trades</strong><small>You're under a sink and the phone is ringing. That ring was a $400 job.</small></span>
-          <span class="biz-go">See your week <span aria-hidden="true">→</span></span>
-        </a>
-        <a class="biz-door" href="for/restaurants.html">
-          <span class="biz-face" aria-hidden="true">02</span>
-          <span class="biz-name"><strong>Restaurants &amp; cafes</strong><small>It's 7:40 on a Friday, every hand is full, and the phone is still ringing.</small></span>
-          <span class="biz-go">See your week <span aria-hidden="true">→</span></span>
-        </a>
-        <a class="biz-door" href="for/tutors.html">
-          <span class="biz-face" aria-hidden="true">03</span>
-          <span class="biz-name"><strong>Tutors &amp; teachers</strong><small>A parent messages at 10pm. By morning they've found another tutor.</small></span>
-          <span class="biz-go">See your week <span aria-hidden="true">→</span></span>
-        </a>
-        <a class="biz-door" href="for/salons.html">
-          <span class="biz-face" aria-hidden="true">04</span>
-          <span class="biz-name"><strong>Salons &amp; barbershops</strong><small>Mid-cut, the phone rings out. That caller is already dialing the next shop.</small></span>
-          <span class="biz-go">See your week <span aria-hidden="true">→</span></span>
-        </a>
-        <a class="biz-door" href="for/landscapers.html">
-          <span class="biz-face" aria-hidden="true">05</span>
-          <span class="biz-name"><strong>Landscapers &amp; lawn care</strong><small>You can't hear the phone over the mower. The estimate books itself anyway.</small></span>
-          <span class="biz-go">See your week <span aria-hidden="true">→</span></span>
-        </a>
-        <a class="biz-door" href="for/retail.html">
-          <span class="biz-face" aria-hidden="true">06</span>
-          <span class="biz-name"><strong>Shops &amp; boutiques</strong><small>"Do you have this in a medium?" It's 9pm and nobody's there to answer.</small></span>
-          <span class="biz-go">See your week <span aria-hidden="true">→</span></span>
-        </a>
-      </div>
-      <p class="biz-footnote">Don't see your business? The same three patterns cover most of them: answer when you can't, keep the calendar full, draft the writing so you only approve it. <a href="email.html">Email me what your week looks like</a> and I'll answer honestly whether AI would help.</p>
-    </section>
+ if(view!=='home'){
+  const tools=el('div',null,'tools');
+  const previous={roles:roleOrigin,ready:'home',careful:'home',gap:'ready',scope:'ready',tasks:'roles',result:'tasks',help:'home'}[view];
+  tools.append(btn('back','← Back',()=>show(previous)));
+  if(previous!=='home')tools.append(btn('reset','Start over',()=>show('home')));
+  guide.append(tools);
+ }
+ if(view==='home'){
+  mode=role=task=null;roleOrigin='home';
+  title.textContent='Where are you with AI?';
+  guide.append(title);
+  for(const i of [1,0,2]){const m=modes[i];guide.append(row(m[0],m[1],()=>{mode=m;show(m[0]==='new'?'roles':m[0])},i))}
+ }else if(view==='ready'){tryMenu(title)
+ }else if(view==='careful'){concerns(title)
+ }else if(view==='gap'){gapDemo(title)
+ }else if(view==='scope'){scopeDemo(title)
+ }else if(view==='roles'){
+  role=task=null;
+  title.textContent='What do you do?';
+  guide.append(title,p(mode[2],'sub'));
+  roleList();
+ }else if(view==='tasks'){
+  task=null;
+  title.textContent='Which sounds familiar?';
+  guide.append(p(roleLabel(role),'context'),title);
+  role.tasks.forEach((t,i)=>guide.append(row('task'+i,t.question,()=>{task=t;show('result')})));
+  if(role.id==='photo'&&invoiceTask){
+   guide.append(btn('photo-invoice','Following up on a late invoice? →',()=>{task=invoiceTask;show('result')},'other shortcut'));
+  }
+  if(role!==fallback){
+   const more=el('details',null,'more');
+   more.append(el('summary','My task isn’t listed'));
+   fallback.tasks.forEach((t,i)=>more.append(row('extra'+i,t.question,()=>{task=t;show('result')})));
+   more.append(btn('different','Try another kind of work',()=>show('roles'),'other'));
+   guide.append(more)
+  }else guide.append(btn('different','Try another kind of work',()=>show('roles'),'other'));
+ }else if(view==='result'){
+  title.textContent=task.question;
+  guide.append(p(roleLabel(role),'context'),title);
+  result();
+ }else if(view==='help'){
+  title.textContent='Hourly help for past clients';
+  guide.append(title,p('Tell me where you got stuck and what you expected. If we decide to work together, we’ll agree on the scope, hourly fee and billing before troubleshooting starts.'),contact('help'));
+ }
+ $('#status').textContent='';
+ if(!first){
+  title.focus({preventScroll:true});
+  if(view==='home')scrollTo(0,0);
+  else guide.scrollIntoView({block:'start'});
+ }
+}
+function roleList(){
+ const filter=el('div',null,'filter'),lbl=el('label','Find your work (optional)'),q=el('input');
+ q.type='search';q.setAttribute('autocorrect','off');q.id='filter';q.autocomplete='off';q.spellcheck=false;q.placeholder='Search by job or task';
+ lbl.append(q);filter.append(lbl);
+ const list=el('div',null,'groups'),none=p('No matches. Try a different word or choose the option below.');
+ const groups=new Map(),buttons=[];
+ for(const r of roles){
+  if(!groups.has(r.group)){
+   const g=el('section',null,'group');g.append(el('h2',r.group));groups.set(r.group,g);list.append(g)
+  }
+  const b=row(r.id,roleLabel(r),()=>{role=r;show('tasks')});
+  buttons.push([b,words([r.label,roleLabel(r),aliases[r.id]].join(' '))]);
+  groups.get(r.group).append(b)
+ }
+ function update(){
+  const tokens=words(q.value);
+  let count=0;
+  for(const [b,terms] of buttons){b.hidden=!matches(b.dataset.action,tokens,terms);if(!b.hidden)count++}
+  groups.forEach(g=>g.hidden=!g.querySelector('button:not([hidden])'));
+  none.hidden=!!count;
+  if(view==='roles')$('#status').textContent=count+' matching choices';
+ }
+ q.oninput=update;
+ q.onkeydown=e=>{if(e.key==='Enter'){const a=list.querySelectorAll('button:not([hidden])');if(a.length===1)a[0].click()}};
+ const other=btn('other','My work isn’t listed →',()=>{role=fallback;show('tasks')},'other');
+ guide.append(filter,list,none,other);update();
+}
+function result(){
+ const section=el('div',null,'result'),demo=el('section',null,'example'),offer=el('section',null,'offer');
+ const [draft,decision,revised]=task.demo||[task.after,'I can’t verify the details',task.check+' Pause until you can confirm the facts.'];
+ const output=el('div',null,'output'),state=el('h2','After'),answer=p(draft,'answer');
+ output.setAttribute('aria-live','polite');output.setAttribute('aria-atomic','true');output.append(state,answer);
+ let hold=false;
+ const toggle=btn('hold','Try a change · '+decision,()=>{
+  hold=!hold;
+  state.textContent=hold?decision:'After';
+  answer.textContent=hold?revised:draft;
 
-    <section class="tuesday-section section-pad" id="tuesday" aria-labelledby="tuesday-title" data-page-section data-chapter="START HERE">
-      <div class="section-heading split-heading"><div><p class="kicker">NEW TO AI? · START WITH ONE TUESDAY</p><h2 id="tuesday-title">You don't need to understand AI. You need your Tuesday back.</h2></div><p>No terms to learn, nothing to install, nothing that acts without you. Pick the moment that sounds like your week.</p></div>
-      <p class="care-showcase-truth"><span>DEMO</span> Sample scenarios using fictional business information.</p>
-      <div class="tuesday-picker" role="group" aria-label="Pick the moment that sounds like your week">
-        <button type="button" class="tuesday-chip is-on" aria-pressed="true" data-tuesday="email">The 9pm email</button>
-        <button type="button" class="tuesday-chip" aria-pressed="false" data-tuesday="call">The missed call</button>
-        <button type="button" class="tuesday-chip" aria-pressed="false" data-tuesday="invoice">The unpaid invoice</button>
-        <button type="button" class="tuesday-chip" aria-pressed="false" data-tuesday="doc">The "where is that?" question</button>
-      </div>
-      <div class="tuesday-beats">
-        <article class="tuesday-beat">
-          <span class="tuesday-num">01</span>
-          <div>
-            <h3 data-tuesday-title>A new customer emails at 9pm.</h3>
-            <p class="tuesday-before"><strong>TODAY</strong> <span data-tuesday-before>It sits in the inbox. You see it Thursday, apologize, and hope they haven't called someone else.</span></p>
-            <p class="tuesday-after"><strong>WITH MOTE OPS</strong> <span data-tuesday-after>By breakfast, a reply is already drafted and waiting. Not sent. Waiting.</span></p>
-          </div>
-        </article>
-        <article class="tuesday-beat">
-          <span class="tuesday-num">02</span>
-          <div>
-            <h3>You stay the boss. Try it.</h3>
-            <p>This is the actual control. Nothing ever sends itself; you approve it, change it, or skip it.</p>
-            <div class="tuesday-draft">
-              <p class="tuesday-from" data-tuesday-from>Drafted reply · to: Dana (new inquiry)</p>
-              <blockquote data-tuesday-quote>"Hi Dana, thanks for reaching out about a spring install. I have Tuesday at 10am or Wednesday at 2pm open for a quick look. Which works better?"</blockquote>
-              <div class="tuesday-actions">
-                <button type="button" data-tuesday-act="approve">Approve</button>
-                <button type="button" class="is-ghost" data-tuesday-act="edit">Edit first</button>
-                <button type="button" class="is-ghost" data-tuesday-act="skip">Skip it</button>
-              </div>
-              <p class="tuesday-status" data-tuesday-status aria-live="polite"></p>
-            </div>
-          </div>
-        </article>
-        <article class="tuesday-beat is-calm">
-          <span class="tuesday-num">03</span>
-          <div>
-            <h3>Same pattern, whole business.</h3>
-            <p>Email was one example. The same waiting-for-your-yes pattern runs missed calls, invoice reminders, scheduling, quotes, and finding answers in your own documents. You bring one workflow; I build it and teach your team to run it.</p>
-          </div>
-        </article>
-      </div>
-    </section>
+  toggle.textContent=hold?'Undo the change':'Try a change · '+decision;
+ });
 
-    <section class="services-section section-pad" id="pains" aria-labelledby="pains-title" data-page-section data-chapter="WHAT IT FIXES">
-      <div class="section-heading split-heading"><div><p class="kicker">START WITH THE PAIN YOU RECOGNIZE</p><h2 id="pains-title">Bring the workflow that keeps following you home.</h2></div><p>Every card links to a working demonstration further down this page.</p></div>
-      <div class="start-frictions">
-        <ol class="symptom-grid">
-          <li><span>01</span><p>Your inbox has become the company task list.</p><small class="symptom-stat">Owners spend about a third of the week on admin. (TAB survey)</small><a href="#demo-gallery" data-open-demo="operator">See a clearer daily view →</a></li>
-          <li><span>02</span><p>Leads and follow ups disappear between people and tools.</p><small class="symptom-stat">Replying in 5 minutes qualifies ~21x more leads than 30. (HBR / InsideSales)</small><a href="#demo-gallery" data-open-demo="leads">See a supervised response →</a></li>
-          <li><span>03</span><p>Staff keep searching for the same documents and answers.</p><a href="#demo-gallery" data-open-demo="documents">See a cited answer →</a></li>
-          <li><span>04</span><p>Important work depends on what the owner remembers.</p><a href="#demo-gallery" data-open-demo="operator">See what needs attention →</a></li>
-          <li><span>05</span><p>Repetitive updates, reports, and data entry consume the day.</p><a href="#capabilities">See what can be simplified →</a></li>
-          <li><span>06</span><p>You want to use AI but do not know where to start.</p><small class="symptom-stat">82% of owners hit a barrier going deeper with AI. (Goldman Sachs)</small><a href="#method">See how I decide →</a></li>
-        </ol>
-      </div>
-    </section>
+ demo.append(p('Fictional example · No live AI or sending','small'),el('h2','Before'),p(task.before,'before'),output,toggle);
+ offer.append(el('h2','What you keep'),p(task.deliverable,'keep'),el('h2','Your check'),p(task.check,'review'),p(mode[3],'teaching'),contact('session'));
+ section.append(demo,offer);guide.append(section);
+ if(role.id==='childcare'){const a=el('a','Explore CC’s Care Hub →','inline-project');a.href='care/index.html';guide.append(a)}
+ const details=el('details');
+ details.append(el('summary',task.sources.length?'Your existing tools & research sources':'Try your existing tools first'),p('If a setting or template already does the job, we’ll start there.'),p(task.native,'native'));
+ if(task.sources.length){
+  if(task===invoiceTask&&role.id==='photo')details.append(p('This survey covers small businesses across industries. It doesn’t measure how often photographers face late payments.','limits'));
+  const ul=el('ul',null,'sources');
+  for(const s of task.sources){
+   const li=el('li'),a=el('a',s.title+' ↗');
+   a.href=s.url;a.target='_blank';a.rel='noopener noreferrer';li.append(a,el('span',s.note));ul.append(li);
+  }
+  details.append(ul);
+ }
+ guide.append(details);
+}
+function guideLink(){
+ return btn('roles','Find a task in my work →',()=>{roleOrigin=view;show('roles')},'other');
+}
+function tryMenu(title){
+ title.textContent='Pick a task to try';
+ guide.append(title,p('Change one fact and see how the decision changes. These examples use made-up information.','sub'),
+ row('gap','Can I offer a cancelled slot?',()=>show('gap')),
+ row('scope','Is the extra work covered?',()=>show('scope')),guideLink());
+}
+function stage(title,heading,copy){
+ title.textContent=heading;
+ const panel=el('div',null,'practice');
+ panel.append(p(copy,'scenario'));
+ const answer=el('div',null,'decision');
+ answer.setAttribute('role','status');answer.setAttribute('aria-atomic','true');
+ guide.append(title,p('Scripted example · Fictional details. Nothing is sent.','sub'),panel);
+ return [panel,answer]
+}
+function setDecision(answer,heading,copy){
+ answer.replaceChildren(el('h2',heading),p(copy))
+}
+function finishPractice(panel,answer,lesson){
+ panel.append(answer);
+ guide.append(p(lesson,'lesson'),guideLink(),contact('session'));
+}
+function checkbox(key,label,on,update){
+ const l=el('label',null,'option'),f=el('input');
+ f.type='checkbox';f.checked=on;f.id=key;f.onchange=update;l.append(f,el('span',label));return l
+}
+function gapDemo(title){
+ const [panel,answer]=stage(title,'Can this visit fit?','A salon has an opening from 2:00 to 2:40. A cut takes 30 minutes, plus cleanup. A customer asked about this time.');
+ const clean=checkbox('extra','Cleanup takes 15 minutes instead of 5',false,changed);
+ const consent=checkbox('permission','The customer opted in to opening alerts',true,changed);
+ const staff=checkbox('verified','Staff rechecked the stylist and chair',false,draw);
+ function changed(){staff.firstChild.checked=false;draw()}
+ function draw(){
+  const extra=clean.firstChild.checked?15:5,limit=extra===15;
+  staff.firstChild.disabled=limit||!consent.firstChild.checked;
+  const calc='30 + '+extra+' = '+(30+extra)+' minutes. ';
+  if(limit)setDecision(answer,'Too long by 5 minutes',calc+'Cleanup would finish at 2:45. Keep the next appointment clear.');
+  else if(!consent.firstChild.checked)setDecision(answer,'No permission to contact',calc+'The visit fits, but skip this customer. Check the next eligible request.');
+  else if(!staff.firstChild.checked)setDecision(answer,'5 minutes to spare',calc+'Check that the stylist and chair are still open before drafting anything.');
+  else setDecision(answer,'Invitation for staff review','“Would you like today’s 2:00 opening for a cut? We’ll confirm separately.” No slot is reserved.');
+ }
+ panel.append(clean,consent,staff);draw();
+ finishPractice(panel,answer,'Keep a three-step check for time, permission and staff availability. Use your calendar for the decision. AI can help with wording afterward.')
+}
+function scopeDemo(title){
+ const [panel,answer]=stage(title,'What did they approve?','A customer writes, “Can you paint the gate too?” The quote says Approved. Compare the two saved versions.');
+ const versions=el('div',null,'versions');versions.setAttribute('role','group');versions.setAttribute('aria-label','Which version did the customer approve?');
+ let selected=1;
+ const v1=btn('v1','Approved v1 · Fence only',()=>draw(1));
+ const v2=btn('v2','Approved v2 · Fence and gate',()=>draw(2));
+ const rush=checkbox('rush','They also ask to move the job to Friday',false,()=>draw(selected));
+ function draw(n){
+  selected=n;v1.setAttribute('aria-pressed',n===1);v2.setAttribute('aria-pressed',n===2);
+  let title=n===1?'Gate needs separate approval':'Gate already included';
+  let body=n===1?'Only the fence is in v1. Ask whether they want a revised quote. Don’t add the gate to the job yet.':'Both items are in v2. Keep the existing scope and avoid quoting the gate twice.';
+  if(rush.firstChild.checked){title+=' · Date unresolved';body+=' Neither version confirms Friday. Check the calendar before agreeing.'}
+  setDecision(answer,title,body)
+ }
+ versions.append(v1,v2);panel.append(versions,rush);draw(1);
+ finishPractice(panel,answer,'Keep a change log with the approved version, requested additions and open questions. AI can compare text. You verify the signed copy and decide what to offer.')
+}
+function concerns(title){
+ const [panel,answer]=stage(title,'What should stay private?','You want a reminder template. A sample file includes names, payment details and a due date. Does AI need the file?');
+ const change=btn('redact','Try removing private details',()=>{safe=!safe;draw()},'demo-change');
+ let safe=false;
+ function draw(){
+  change.textContent=safe?'Show the original risk':'Try removing private details';
+  if(safe)setDecision(answer,'Use placeholders instead','“Hello [name], could you confirm the date for [task]?” Save the template. Fill it in privately and review it yourself.');
+  else setDecision(answer,'Keep the file in your own system','A saved reminder may be enough. For help with tone, use a made-up sentence without names or account details.')
+ }
+ panel.append(change);draw();
+ finishPractice(panel,answer,'You choose what stays private. A person checks the details and decides whether to send anything.')
+}
 
-    <section class="section-pad" id="demo-gallery" aria-labelledby="gallery-title" data-page-section data-chapter="WORKING PROOF">
-      <section class="care-showcase" id="care-hub-showcase" aria-labelledby="gallery-title" data-care-root>
-        <div class="care-showcase-intro">
-          <div><p class="kicker">A WORKING SMALL-BUSINESS ENVIRONMENT</p><h2 id="gallery-title">Here's one we built for a daycare. Yours would look like your business.</h2></div>
-          <p>CC's Learning Center had enrollment scattered across tools and memory. The Care Hub turns it into one clear place for families, tours, forms, follow-up, and director decisions. Click around; it's the real interface.</p>
-        </div>
-        <p class="care-showcase-truth"><span>DEMO</span> Interactive demonstration using fictional family records. The Care Hub workflow and interface are real; client results are still being measured.</p>
+function contact(kind){
+ const area=el('div',null,'next');
+ const help=kind==='help';
+ const general=kind==='general';
+ area.append(el('h3',help?'Hourly help':(general?'What happens after the free consult?':'Free 30-minute consult')));
+ area.append(p(help?'For returning clients: bring the step that stopped working and we’ll agree on the scope and hourly fee before work starts.':'Bring one task you repeat. If we both decide to work together, we’ll agree on scope, fee and billing before paid work starts.'));
+ area.append(p('Online booking is temporarily paused while I update my availability.','small'));
+ return area
+}
+$('#general').replaceChildren();
+$('#consult').hidden=false;
+$('#general').append(contact('general'));
+$('#returning').hidden=false;
+$('#returning').onclick=()=>show('help');
+window.addEventListener('pagehide',()=>{const q=$('#filter');if(q){q.value='';q.oninput()}});
+show('home',true);
 
-        <div class="care-shell">
-          <aside class="care-sidebar">
-            <div class="care-brand"><span>cc</span><div><strong>CC's</strong><small>Care Hub</small></div></div>
-            <p class="care-demo-pill"><i></i> Interactive demonstration</p>
-            <nav aria-label="Care Hub primary navigation">
-              <button class="is-active" type="button" aria-pressed="true" data-care-view="today"><span>⌂</span>Today</button>
-              <button type="button" aria-pressed="false" data-care-view="families"><span>♧</span>Families</button>
-              <button type="button" aria-pressed="false" data-care-view="modules"><span>▦</span>Modules</button>
-              <button type="button" aria-pressed="false" data-care-view="integrations"><span>⌘</span>Integrations</button>
-              <button type="button" aria-pressed="false" data-care-view="discovery"><span>?</span>Discovery</button>
-            </nav>
-            <div class="care-side-note"><b>Built around the director's day</b><p>Important actions stay visible. Messages and consequential changes remain behind approval.</p></div>
-          </aside>
 
-          <div class="care-workspace">
-            <header class="care-workspace-head">
-              <div><p class="care-eyebrow">CC'S CARE HUB · DEMO WORKSPACE</p><h3 data-care-title>Good morning, CC's</h3><p data-care-subtitle>A calm, clear view of what needs attention today.</p></div>
-              <button type="button" data-care-guide>How this demo works</button>
-            </header>
-            <div class="care-demo-banner"><strong>DEMO INFORMATION ONLY</strong><span>No real family records. No external systems connected.</span></div>
-
-            <section data-care-panel="today">
-              <div class="care-metrics">
-                <button type="button" data-care-metric="pipeline"><i class="is-sage">♧</i><span>Enrollment pipeline</span><strong>6 families</strong><small>View the path</small></button>
-                <button type="button" data-care-metric="tours"><i class="is-peach">□</i><span>Tour requests</span><strong class="is-coral">2 open</strong><small>One needs times today</small></button>
-                <button type="button" data-care-metric="required-forms"><i class="is-blue">✓</i><span>Required forms</span><strong class="is-blue-text" data-care-form-count>3 / 5</strong><small>For Taylor's family</small></button>
-                <button type="button" data-care-metric="classroom-placement"><i class="is-yellow">⌂</i><span>Classroom placement</span><strong class="is-gold">1 review</strong><small>Capacity needs a decision</small></button>
-              </div>
-              <div class="care-today-grid">
-                <section class="care-card care-queue">
-                  <div class="care-card-head"><div><p class="care-eyebrow">FOLLOW-UP QUEUE</p><h4>Keep every family moving</h4></div><span><b data-care-open-count>3</b> open</span></div>
-                  <button type="button" aria-pressed="false" data-care-task data-open-label="Mark done" data-complete-label="Complete"><i class="is-high"></i><span><strong>Send Avery three tour options</strong><small>Due today · Director review</small></span><em>Mark done</em></button>
-                  <button type="button" aria-pressed="false" data-care-task data-open-label="Mark done" data-complete-label="Complete"><i class="is-medium"></i><span><strong>Prepare Jordan's tour notes</strong><small>Friday tour · Demo</small></span><em>Mark done</em></button>
-                  <button type="button" aria-pressed="false" data-care-task data-open-label="Mark done" data-complete-label="Complete"><i class="is-low"></i><span><strong>Request Taylor's remaining forms</strong><small>Application · Demo</small></span><em>Mark done</em></button>
-                </section>
-                <section class="care-card care-focus"><p class="care-eyebrow">DIRECTOR FOCUS</p><h4>A personal path to enrollment</h4><p>See each family's next step, prepare follow-up, and protect classroom capacity without losing the warm touch CC's is known for.</p><button type="button" data-care-open-family="overview">Open Families &amp; Enrollment →</button></section>
-              </div>
-              <section class="care-card care-next-tour"><span class="care-date">12</span><div><p class="care-eyebrow">NEXT SCHEDULED DEMO TOUR</p><h4>Jordan Rivera · Sofia</h4><p>Friday at 10:00 AM · Preschool interest · Referred by a current family</p></div><button type="button" data-care-open-family="tours">View tour plan →</button></section>
-            </section>
-
-            <section data-care-panel="families" hidden>
-              <nav class="care-family-tabs" aria-label="Families and enrollment views">
-                <button class="is-active" type="button" aria-pressed="true" data-care-family-tab="overview">Overview</button>
-                <button type="button" aria-pressed="false" data-care-family-tab="pipeline">Pipeline</button>
-                <button type="button" aria-pressed="false" data-care-family-tab="tours">Tours</button>
-                <button type="button" aria-pressed="false" data-care-family-tab="family-profiles">Family profiles</button>
-                <button type="button" aria-pressed="false" data-care-family-tab="required-forms">Required forms</button>
-                <button type="button" aria-pressed="false" data-care-family-tab="classroom-placement">Classroom placement</button>
-              </nav>
-              <section class="care-family-overview" data-care-family-panel="overview">
-                <div><p class="care-eyebrow">ENROLLMENT AT A GLANCE</p><h4>One warm, organized journey from hello to first day.</h4><p>Each family has a visible stage, next action, and human owner.</p><button type="button" data-care-open-family="pipeline">View enrollment pipeline →</button></div>
-                <div class="care-orbit"><strong>6</strong><span>demo families</span><b>2 tours</b></div>
-              </section>
-              <section data-care-family-panel="pipeline" hidden>
-                <div class="care-view-heading"><div><p class="care-eyebrow">ENROLLMENT PIPELINE</p><h4>Every family has a visible next step.</h4></div><span>6 fictional families</span></div>
-                <div class="care-pipeline">
-                  <article><header>NEW LEAD <span>1</span></header><button type="button" data-care-profile="morgan"><i class="is-coral"></i><strong>Leela</strong><small>Morgan Patel</small><b>First response</b></button></article>
-                  <article><header>TOUR REQUESTED <span>1</span></header><button type="button" data-care-profile="avery"><i class="is-coral"></i><strong>Milo</strong><small>Avery Chen</small><b>Offer tour times</b></button></article>
-                  <article><header>TOUR SCHEDULED <span>1</span></header><button type="button" data-care-profile="jordan"><i class="is-blue"></i><strong>Sofia</strong><small>Jordan Rivera</small><b>Fri · 10:00 AM</b></button></article>
-                  <article><header>APPLICATION <span>1</span></header><button type="button" data-care-profile="taylor"><i class="is-gold"></i><strong>Noah</strong><small>Taylor Brooks</small><b>2 forms remaining</b></button></article>
-                  <article><header>ENROLLED <span>1</span></header><button type="button" data-care-profile="casey"><i class="is-sage"></i><strong>Eli</strong><small>Casey Nguyen</small><b>Placement confirmed</b></button></article>
-                  <article><header>WAITLIST <span>1</span></header><button type="button" data-care-profile="riley"><i class="is-gold"></i><strong>Emma</strong><small>Riley Thompson</small><b>Capacity check</b></button></article>
-                </div>
-              </section>
-              <section data-care-family-panel="tours" hidden>
-                <div class="care-view-heading"><div><p class="care-eyebrow">TOUR REQUESTS</p><h4>Turn interest into a clear appointment.</h4></div><span>2 active</span></div>
-                <div class="care-two-column"><div class="care-card care-calendar"><div class="care-week"><span>MON<br>8</span><span>TUE<br>9</span><span>WED<br>10</span><span>THU<br>11</span><span class="has-tour">FRI<br>12<b>10:00<br>Sofia</b></span></div></div><div class="care-card care-tour-list"><article><i class="is-blue">JR</i><span><strong>Jordan &amp; Sofia</strong><small>Friday · 10:00 AM · Confirmed</small></span><button type="button" data-care-task data-open-label="Prep note" data-complete-label="Prepared ✓" aria-pressed="false">Prep note</button></article><article><i class="is-coral">AC</i><span><strong>Avery &amp; Milo</strong><small>Weekday morning · Needs options</small></span><button type="button" data-care-task data-open-label="Prepare times" data-complete-label="Times ready ✓" aria-pressed="false">Prepare times</button></article></div></div>
-              </section>
-              <section data-care-family-panel="family-profiles" hidden>
-                <div class="care-view-heading"><div><p class="care-eyebrow">FAMILY PROFILES</p><h4>Context follows the family.</h4></div><span>Fictional record</span></div>
-                <div class="care-profile"><div class="care-profile-list"><button class="is-active" type="button" data-care-profile="avery">Avery Chen <small>Milo · Toddler</small></button><button type="button" data-care-profile="jordan">Jordan Rivera <small>Sofia · Preschool</small></button><button type="button" data-care-profile="taylor">Taylor Brooks <small>Noah · Infant</small></button></div><article class="care-card"><p class="care-eyebrow">SELECTED FAMILY</p><h4 data-care-profile-name>Avery Chen · Milo</h4><p data-care-profile-detail>Tour requested · Toddler program · Website inquiry</p><dl><div><dt>Next action</dt><dd data-care-profile-next>Offer three weekday tour times</dd></div><div><dt>Owner</dt><dd>Director review</dd></div><div><dt>Privacy</dt><dd>Demo information only</dd></div></dl></article></div>
-              </section>
-              <section data-care-family-panel="required-forms" hidden>
-                <div class="care-two-column"><div class="care-card care-form-summary"><p class="care-eyebrow">TAYLOR · NOAH</p><h4>Required forms</h4><strong data-care-form-count>3 / 5</strong><p>Toggle the checklist to see how a director can track follow-up without searching email.</p></div><div class="care-card care-forms">
-                  <button type="button" aria-pressed="true" data-care-form><i>✓</i><span><strong>Enrollment application</strong><small>Complete</small></span></button>
-                  <button type="button" aria-pressed="true" data-care-form><i>✓</i><span><strong>Emergency contacts</strong><small>Complete</small></span></button>
-                  <button type="button" aria-pressed="true" data-care-form><i>✓</i><span><strong>Authorized pickup</strong><small>Complete</small></span></button>
-                  <button type="button" aria-pressed="false" data-care-form><i></i><span><strong>Health statement</strong><small>Needs follow-up</small></span></button>
-                  <button type="button" aria-pressed="false" data-care-form><i></i><span><strong>Photo permission</strong><small>Needs follow-up</small></span></button>
-                </div></div>
-              </section>
-              <section data-care-family-panel="classroom-placement" hidden>
-                <div class="care-view-heading"><div><p class="care-eyebrow">CLASSROOM PLACEMENT</p><h4>Capacity and judgment stay together.</h4></div><span>1 review due</span></div>
-                <div class="care-rooms"><article class="care-card"><span class="is-peach">⌂</span><h4>Infant Nest</h4><strong>7 / 8</strong><div><i style="width:87.5%"></i></div><button type="button" data-care-task data-open-label="Review opening" data-complete-label="Reviewed ✓" aria-pressed="false">Review opening</button></article><article class="care-card"><span class="is-sage">♧</span><h4>Little Explorers</h4><strong>10 / 10</strong><div><i style="width:100%"></i></div><button type="button" disabled>Waitlist active</button></article><article class="care-card"><span class="is-yellow">✦</span><h4>Sunshine Preschool</h4><strong>13 / 16</strong><div><i style="width:81%"></i></div><button type="button" data-care-task data-open-label="Review openings" data-complete-label="Reviewed ✓" aria-pressed="false">Review openings</button></article></div>
-              </section>
-            </section>
-
-            <section data-care-panel="modules" hidden><div class="care-view-heading"><div><p class="care-eyebrow">CARE HUB MODULES</p><h4>One environment, built in useful pieces.</h4></div><span>Discovery-led</span></div><div class="care-module-grid"><button type="button" data-care-open-family="overview"><i class="is-sage">♧</i><span><strong>Families &amp; Enrollment</strong><small>Live demo module</small></span></button><article><i class="is-peach">♙</i><span><strong>Team &amp; Classrooms</strong><small>Discovery needed</small></span></article><article><i class="is-blue">✉</i><span><strong>Communications</strong><small>Discovery needed</small></span></article><article><i class="is-yellow">$</i><span><strong>Revenue &amp; Finance</strong><small>Discovery needed</small></span></article></div></section>
-            <section data-care-panel="integrations" hidden><div class="care-view-heading"><div><p class="care-eyebrow">INTEGRATION REGISTRY</p><h4>Connect only what the directors approve.</h4></div><span>Inactive in demo</span></div><div class="care-integration-grid"><article><i>✉</i><h4>Business email</h4><p>Inbox summaries, issue detection, and reviewed response drafts.</p><b>Awaiting approved access</b></article><article><i>□</i><h4>Calendar</h4><p>Tour availability, bookings, reminders, and school events.</p><b>Awaiting approved access</b></article><article><i>$</i><h4>Accounting</h4><p>Income, expenses, reconciliation, and accountant exports.</p><b>Awaiting discovery</b></article></div></section>
-            <section data-care-panel="discovery" hidden><div class="care-view-heading"><div><p class="care-eyebrow">DIRECTOR DISCOVERY</p><h4>Replace assumptions with the real workflow.</h4></div><span>Interview guide</span></div><div class="care-discovery"><article><b>01</b><div><h4>Business systems</h4><p>Which email, calendar, childcare, payment, and accounting systems are actually used?</p></div></article><article><b>02</b><div><h4>People and ownership</h4><p>Who owns each workflow and who approves consequential actions?</p></div></article><article><b>03</b><div><h4>Exceptions</h4><p>Which problems consume the most director time or fall through the cracks?</p></div></article><article><b>04</b><div><h4>Success measures</h4><p>Which numbers define a healthy week for this business?</p></div></article></div></section>
-            <p class="care-status" aria-live="polite" data-care-status>Care Hub demonstration ready. Explore the workspace using fictional records.</p>
-          </div>
-        </div>
-
-        <section class="care-adaptation" aria-labelledby="care-adaptation-title">
-          <div><p class="kicker">THE PATTERN TRAVELS</p><h3 id="care-adaptation-title">We build around the way your business actually works.</h3><p>The same approach can organize an insurance office, a home-service company, a clinic, or a professional office without forcing each business into the same software.</p></div>
-          <div class="care-adaptation-grid"><article><span>01</span><h4>Insurance</h4><p>Client profiles, underwriter requests, and reviewed email drafts.</p></article><article><span>02</span><h4>Home services</h4><p>Missed calls, job intake, scheduling, and owner approval.</p></article><article><span>03</span><h4>Clinic</h4><p>Intake, follow-up, records, and supervised next steps.</p></article><article><span>04</span><h4>Professional office</h4><p>Inboxes, documents, deadlines, and daily priorities.</p></article></div>
-          <a class="button" href="https://calendly.com/mikedmote/30min" target="_blank" rel="noopener noreferrer">Show Mike the part of your business that feels scattered. <span aria-hidden="true">↗</span></a>
-        </section>
-
-        <div class="care-guide-backdrop" data-care-guide-dialog aria-hidden="true" hidden>
-          <section class="care-guide" role="dialog" aria-modal="true" aria-labelledby="care-guide-title"><button type="button" aria-label="Close guide" data-care-modal-close>×</button><p class="care-eyebrow">HOW TO EXPLORE</p><h3 id="care-guide-title">This is a working product demonstration.</h3><p>Use the navigation, open the family workflow, mark follow-ups complete, and update the forms checklist. Every name and number is fictional, and nothing connects to a client system.</p><ol><li><span>1</span>Explore the director's day.</li><li><span>2</span>Follow a family through enrollment.</li><li><span>3</span>See where approval and discovery protect the work.</li></ol><button type="button" data-care-modal-close>Start exploring</button></section>
-        </div>
-      </section>
-
-      <details class="more-examples" id="more-examples">
-        <summary>More working examples <span>Phone briefs, document review, and lead intake</span></summary>
-      <div class="gallery-tabs" role="tablist" aria-label="Mote Ops demonstrations">
-        <button id="gallery-tab-operator" type="button" role="tab" aria-controls="gallery-panel-operator" aria-selected="true" tabindex="0" data-gallery-demo="operator">Ask what needs attention from a phone</button>
-        <button id="gallery-tab-documents" type="button" role="tab" aria-controls="gallery-panel-documents" aria-selected="false" tabindex="-1" data-gallery-demo="documents">Find a cited answer inside business information</button>
-        <button id="gallery-tab-leads" type="button" role="tab" aria-controls="gallery-panel-leads" aria-selected="false" tabindex="-1" data-gallery-demo="leads">Move a new lead from message to approved response</button>
-      </div>
-
-      <div id="gallery-panel-operator" role="tabpanel" aria-labelledby="gallery-tab-operator" data-gallery-panel="operator" tabindex="0">
-        <div class="section-heading split-heading"><div><p class="kicker">Mote Ops Operator demonstration</p><h3>Ask what needs attention from wherever the day takes you.</h3></div><p><strong>Customer problem:</strong> The owner carries too many priorities in memory. <strong>What this proves:</strong> A current business brief can be requested from a phone while context and approval boundaries stay attached.</p></div>
-        <div class="demo-label"><span>Working pattern</span> · <span>Synthetic public data</span> · <span>Synthetic demonstration</span> · <span>No live connection to Mike’s Mac</span></div>
-        <div class="product-window operator-workspace">
-          <div class="system-requests" aria-label="Sample owner requests"><button type="button" data-operator-request="attention" aria-pressed="true">What needs my attention today?</button><button type="button" data-operator-request="care" aria-pressed="false">Continue the CC's Care Hub project.</button><button type="button" data-operator-request="private" aria-pressed="false">Review these files privately.</button></div>
-          <dl><div><dt>Request</dt><dd data-operator-request-text>What needs my attention today?</dd></div><div><dt>Attached context</dt><dd data-operator-context>Synthetic project statuses, commitments, and open decisions</dd></div><div><dt>Route</dt><dd data-operator-route>Project/status routing → owner attention brief</dd></div><div><dt>Sample result</dt><dd data-operator-result>Two fictional customer follow-ups and one synthetic project decision need review today.</dd></div><div><dt>Approval requirement</dt><dd data-operator-approval>You approve every customer-facing action; this sample changes nothing.</dd></div></dl>
-          <div class="operator-actions"><button type="button" data-operator-approve aria-pressed="false">Approve sample brief</button><p aria-live="polite" data-operator-status>Sample owner brief ready for review.</p></div>
-        </div>
-      </div>
-
-      <div id="gallery-panel-documents" role="tabpanel" aria-labelledby="gallery-tab-documents" data-gallery-panel="documents" tabindex="0" hidden>
-        <div class="section-heading split-heading"><div><p class="kicker">Private document review demonstration</p><h3>Find a bounded answer without digging through files.</h3></div><p><strong>Customer problem:</strong> Staff keep searching for the same information. <strong>What this proves:</strong> A bounded review can keep every synthetic finding tied to its fictional source.</p></div>
-        <div class="demo-label"><span>Working pattern</span> · <span>Synthetic public data</span> · <span>Synthetic demonstration</span> · <span>No live connection</span></div>
-        <div class="product-window document-workspace">
-          <aside><h4>Fictional source files</h4><ul><li>Northstar Service Policy.pdf</li><li>Q3 Project Notes.docx</li><li>Customer Commitments.csv</li></ul></aside>
-          <div><p><strong>Model demonstration:</strong> Mike's current verified Ollama installation includes qwen3-coder:30b and qwen3:14b. The displayed output is prerecorded and synthetic and makes no live connection.</p><p><strong>Scope:</strong> Only the three listed fictional source files are included in this bounded review.</p><div class="system-requests" aria-label="Bounded document tasks"><button type="button" data-document-task="commitments" aria-pressed="true">Find overdue commitments</button><button type="button" data-document-task="policy" aria-pressed="false">Summarize the service policy</button><button type="button" data-document-task="dates" aria-pressed="false">Compare project dates</button></div><section><h4>Synthetic findings</h4><p data-document-findings>One customer update is overdue [Customer Commitments.csv, row 4]. The service policy requires owner review before after-hours dispatch [Northstar Service Policy.pdf, p. 3].</p><p data-document-source><strong>Model and evidence:</strong> Prerecorded sample review; each finding is limited to the listed fictional sources.</p><p aria-live="polite" data-document-status><strong>Status:</strong> Ready for review</p><button type="button" data-document-reset>Reset</button></section></div>
-        </div>
-      </div>
-
-      <div id="gallery-panel-leads" role="tabpanel" aria-labelledby="gallery-tab-leads" data-gallery-panel="leads" tabindex="0" hidden>
-        <div class="demo-label"><span>Working pattern</span> · <span>Synthetic public data</span> · <span>No live connection</span></div>
-    <section class="demo-section section-pad" id="demo" aria-labelledby="demo-title">
-      <div class="section-heading split-heading">
-        <div><p class="kicker">TRY THE WORKFLOW</p><h2 id="demo-title">One lead. Three moments. You stay in control.</h2></div>
-        <p><strong>Customer problem:</strong> A new inquiry arrived after hours with missing details. <strong>What this proves:</strong> A messy lead can become an owner ready next step without sending or saving anything outside this page.</p>
-      </div>
-
-      <div class="demo-shell">
-        <div class="demo-toolbar">
-          <div class="demo-label"><span class="live-dot"></span> Synthetic demonstration · sample data</div>
-          <div class="demo-steps" aria-label="Demo stages">
-            <button class="is-active" type="button" aria-pressed="true" data-demo-state="0"><span>1</span> Lead arrives</button>
-            <button type="button" aria-pressed="false" data-demo-state="1"><span>2</span> Intake completes</button>
-            <button type="button" aria-pressed="false" data-demo-state="2"><span>3</span> Owner brief</button>
-          </div>
-          <button class="reset-button" type="button" data-demo-reset>Reset demo</button>
-        </div>
-
-        <div class="demo-panels">
-          <section class="demo-panel is-active" data-demo-panel="0" aria-label="Lead arrives">
-            <div class="panel-copy"><span class="step-number">01</span><p class="kicker">LEAD ARRIVES</p><h3>Start with the message as it actually came in.</h3><p>The system reads the messy inquiry, organizes only what is present, and marks what is still unknown.</p><ul><li>Original message stays visible</li><li>Missing details stay missing</li><li>Urgency is explained, not guessed away</li></ul></div>
-            <div class="product-window">
-              <div class="window-head"><span>New lead · Voicemail</span><time>9:42 PM</time></div>
-              <div class="raw-message"><span class="avatar">DR</span><p>Hi, it’s Dana. Our AC stopped working this afternoon, and it’s getting really hot. We have a newborn. Do you handle emergency calls?</p></div>
-              <div class="extract-grid"><div><small>CUSTOMER</small><strong>Dana</strong></div><div><small>REQUEST</small><strong>AC not cooling</strong></div><div class="warning"><small>URGENCY</small><strong>High</strong><em>Heat + infant mentioned</em></div><div class="missing"><small>SERVICE ADDRESS</small><strong>Missing</strong></div><div class="missing"><small>CALLBACK</small><strong>Missing</strong></div><div><small>SOURCE</small><strong>Voicemail</strong></div></div>
-              <details class="reason"><summary>Why flagged?<span aria-hidden="true">+</span></summary><p>The message describes loss of cooling during high heat and mentions an infant. The system raises priority for owner review without requesting medical information or promising emergency service.</p></details>
-            </div>
-          </section>
-
-          <section class="demo-panel" data-demo-panel="1" aria-label="Intake completes" hidden>
-            <div class="panel-copy"><span class="step-number">02</span><p class="kicker">INTAKE COMPLETES</p><h3>Draft the next useful question, not a confident guess.</h3><p>Dana’s address and callback preference are required before dispatch. The system prepares a reply and waits.</p><div class="route-rule"><small>ROUTING DECISION</small><strong>Hold for owner approval</strong><span>High urgency + required details missing</span></div></div>
-            <div class="product-window draft-window">
-              <div class="window-head"><span>Draft response</span><span class="status status-waiting">Waiting for you</span></div>
-              <div class="to-line"><span>TO</span><strong>Dana R.</strong><span>CHANNEL</span><strong>Text</strong></div>
-              <p class="draft-text" data-draft-text>Hi Dana, I’m sorry you’re dealing with this. We may be able to help. What’s the service address, and is text or phone the best way to reach you tonight?</p>
-              <label class="editor-label" for="draft-editor">Edit draft</label>
-              <textarea id="draft-editor" data-draft-editor rows="5">Hi Dana, I’m sorry you’re dealing with this. We may be able to help. What’s the service address, and is text or phone the best way to reach you tonight?</textarea>
-              <div class="draft-actions"><button class="secondary-control" type="button" data-action="edit">Edit</button><button class="primary-control" type="button" data-action="save">Save edit</button></div>
-              <p class="safety-line"><span aria-hidden="true">◉</span> No message is sent in this demonstration.</p>
-            </div>
-          </section>
-
-          <section class="demo-panel" data-demo-panel="2" aria-label="Owner brief" hidden>
-            <div class="panel-copy"><span class="step-number">03</span><p class="kicker">OWNER BRIEF</p><h3>Everything stays visible until a person closes it.</h3><p>Dana joins the same action queue as stalled quotes and routine requests. Open the reasoning, edit the draft, approve it, or skip it.</p><p class="interaction-note">Try the controls. They change the sample queue but never send anything.</p></div>
-            <div class="product-window brief-window">
-              <div class="window-head"><span>Owner brief · 7:00 AM</span><span>3 actions</span></div>
-              <article class="brief-row priority" data-lead="dana"><div class="brief-icon">DR</div><div class="brief-main"><div><strong>Dana R. · AC not cooling</strong><span class="status status-urgent">High</span></div><p>Address and callback preference missing · draft ready</p><details class="why"><summary>Why flagged?</summary><p>After-hours cooling loss, infant mentioned, and two dispatch details missing.</p></details></div><div class="brief-actions"><button type="button" data-action="approve">Approve</button><button type="button" data-action="edit">Edit</button><button type="button" data-action="skip">Skip</button></div></article>
-              <article class="brief-row"><div class="brief-icon">JM</div><div class="brief-main"><div><strong>James M. · Quote follow-up</strong><span class="status">3 days</span></div><p>$4,800 replacement quote opened twice · no response</p></div><div class="brief-actions"><button type="button" data-action="approve">Approve</button><button type="button" data-action="skip">Skip</button></div></article>
-              <article class="brief-row"><div class="brief-icon">SL</div><div class="brief-main"><div><strong>Sam L. · Maintenance request</strong><span class="status status-routine">Routine</span></div><p>Requested fall tune-up · contact details complete</p></div><div class="brief-actions"><button type="button" data-action="approve">Approve</button><button type="button" data-action="skip">Skip</button></div></article>
-            </div>
-          </section>
-        </div>
-        <div class="demo-footer"><p aria-live="polite" data-demo-status>Stage 1 of 3: Lead arrives.</p><button class="button" type="button" data-demo-next>Next: complete intake <span aria-hidden="true">→</span></button></div>
-      </div>
-    </section>
-      </div>
-      </details>
-
-    </section>
-
-    <section class="evidence-section section-pad" id="evidence" aria-labelledby="evidence-title" data-page-section data-chapter="EVIDENCE">
-      <div class="section-heading split-heading"><div><p class="kicker">TRUST BEFORE SALES PRESSURE</p><h2 id="evidence-title">Clear boundaries are part of the product.</h2></div><p>The proof is the work itself, clearly separated from results that are still being measured.</p></div>
-      <ol class="boundary-ledger" id="boundaries" aria-label="The working rules every engagement follows">
-        <li><p><strong>Minimum access.</strong> Only the access the agreed workflow requires, nothing more.</p></li>
-        <li><p><strong>Synthetic testing first.</strong> Every system proves itself on fictional records before it touches real work.</p></li>
-        <li><p><strong>Visible approval rules.</strong> Consequential actions wait for a person, and you can see where.</p></li>
-        <li><p><strong>No invented results.</strong> Client outcomes are published only after they are measured.</p></li>
-        <li><p><strong>Documented model and data choices.</strong> Which models run, where data lives, and how long it stays are written down per engagement.</p></li>
-      </ol>
-      <p class="boundary-links">The plain-language versions are public: <a href="ai-practices.html">AI &amp; Data Practices</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Website Terms</a></p>
-      <div class="beta-evidence" aria-labelledby="beta-evidence-title">
-        <div><span class="kicker">LIVE SUPPORTING EVIDENCE · EMAIL ORGANIZER BETA</span><h3 id="beta-evidence-title">A working system, honestly labeled.</h3></div>
-        <div>
-          <p>The Mote Ops Email Organizer is running today in an invite-only beta. It syncs a real Gmail mailbox live today, organizes what arrived, and prepares reply drafts a person reviews; Yahoo support is proven and currently reconnecting. It cannot send anything on its own; no send path exists in the code.</p>
-          <p class="beta-facts">351 automated tests passing as of July 19, 2026 · Approval-first by design · Beta results are still being measured</p>
-        </div>
-      </div>
-      <details class="technical-proof"><summary>See the technical proof behind these examples <span aria-hidden="true">+</span></summary><div><p>Mike’s current Mac installation includes Ollama qwen3-coder:30b and qwen3:14b, canonical operating context, tested project status routing, working phone access patterns, and human approval controls.</p><p>The public examples use prerecorded responses and fictional records. There is no live connection to Mike’s Mac, no visitor upload, and no production client data.</p><p>Integrations, permissions, retention, model choice, and hardware are configured per client. A local model is one possible tool, not the product.</p></div></details>
-    </section>
-
-    <section class="method-section section-pad" id="method" aria-labelledby="method-title" data-page-section data-chapter="METHOD">
-      <div class="section-heading split-heading"><div><p class="kicker">HOW THE WORK GETS DONE</p><h2 id="method-title">A reusable method, adapted to each business.</h2></div><p>Mote Ops is not a dashboard vendor or a generic agent shop. Each stage produces something you can hold, read, and question.</p></div>
-      <ol class="method-track">
-        <li><span>01</span><h3>Diagnose</h3><p>Sit with the real workflow and find where the day actually leaks.</p><b>Written diagnosis</b></li>
-        <li><span>02</span><h3>Map</h3><p>Draw how work, people, tools, and approvals connect today.</p><b>Workflow map</b></li>
-        <li><span>03</span><h3>Adapt</h3><p>Shape proven components around your tools, never the other way around.</p><b>Build plan</b></li>
-        <li><span>04</span><h3>Install</h3><p>Build the bounded system and test it with synthetic records first.</p><b>Working install</b></li>
-        <li><span>05</span><h3>Teach</h3><p>Train the people who run it, in plain language, on their own work.</p><b>Owner walkthrough</b></li>
-        <li><span>06</span><h3>Expand</h3><p>Grow the system only after the evidence says it earned it.</p><b>Evidence review</b></li>
-      </ol>
-      <p class="method-note">I am Mike Mote. I perform the diagnosis, the build, the teaching, and the review. You work with one accountable person from the first conversation through the finished system.</p>
-    </section>
-
-    <section class="capabilities section-pad" id="capabilities" aria-labelledby="capabilities-title" data-page-section>
-      <div class="section-heading split-heading"><div><p class="kicker">WHAT GETS BUILT</p><h2 id="capabilities-title">The solution depends on the problem.</h2></div><p>I am tool agnostic. I choose the simplest dependable approach that produces the result your business actually needs.</p></div>
-      <ol class="capability-ledger">
-        <li><span>01</span><div><h3>Automate repetitive office work</h3><p>Turn recurring updates, summaries, reminders, and data entry into a dependable flow.</p></div></li>
-        <li><span>02</span><div><h3>Connect the tools you already use</h3><p>Move useful information between email, forms, calendars, customer records, and internal software.</p></div></li>
-        <li><span>03</span><div><h3>Build a private assistant over company information</h3><p>Give your team cited answers from policies, project files, procedures, and approved business knowledge.</p></div></li>
-        <li><span>04</span><div><h3>Create supervised agents for customer and internal work</h3><p>Prepare responses and next actions while a person keeps control of consequential decisions.</p></div></li>
-        <li><span>05</span><div><h3>Build focused dashboards and client workspaces</h3><p>Put the status, approvals, and next steps for one workflow in one useful place.</p></div></li>
-        <li><span>06</span><div><h3>Train your team to use AI confidently</h3><p>Build practical habits, boundaries, and examples around the work your people already do.</p></div></li>
-      </ol>
-    </section>
-
-    <section class="services-section section-pad" id="start" aria-labelledby="services-title" data-page-section data-chapter="START">
-      <div class="section-heading split-heading"><div><p class="kicker">ONE COMMERCIAL NEXT STEP</p><h2 id="services-title">Bring the workflow that keeps following you home.</h2></div><p>The path is the same for every engagement. Each step is a separate decision, and the price is fixed in writing before any build begins.</p></div>
-      <ol class="service-path">
-        <li><span>01 · NO CHARGE</span><h3>Fit conversation</h3><strong>Thirty minutes, one workflow</strong><p>We decide whether I can help and whether the next step is worth your time. If I am not the right person, I say so.</p></li>
-        <li><span>02 · FIRST PAID STEP</span><h3>Diagnosis</h3><strong>A bounded paid look</strong><p>I map one workflow and recommend simplify, configure, automate, or leave it alone. You keep the written diagnosis either way.</p></li>
-        <li><span>03 · AGREED IN WRITING</span><h3>Fixed scope, then the build</h3><strong>One price, one described system</strong><p>The scope and price are agreed in writing before implementation starts. The system is built and tested on synthetic records first.</p></li>
-        <li><span>04 · YOURS TO RUN</span><h3>Teaching, then optional support</h3><strong>You own the result</strong><p>Your team learns to run the system as part of the install. Monitoring and improvements continue only if you choose them.</p></li>
-      </ol>
-      <p class="service-note">Diagnosis is one phase of the relationship, not the entire Mote Ops product. Continuing past any step is always a separate decision.</p>
-    </section>
-
-    <section class="studio-band section-pad" id="mote-ops-studio" aria-labelledby="studio-band-title" data-page-section data-chapter="STUDIO">
-      <div class="section-heading split-heading"><div><p class="kicker">MOTE OPS STUDIO · FICTIONAL DESIGN WORK</p><h2 id="studio-band-title">Systems can work well and still feel exceptional.</h2></div><p>The same design and engineering care behind every build, shown off on three fictional products.</p></div>
-      <div class="studio-band-row">
-        <a href="demo/onde-halo/index.html"><span>STUDY / 001</span><strong>ONDE HALO</strong><em>Interactive 3D product</em></a>
-        <a href="demo/vessel-zero/index.html"><span>STUDY / 002</span><strong>VESSEL ZERO</strong><em>Cinematic expedition</em></a>
-        <a href="demo/solaire-01/index.html"><span>STUDY / 003</span><strong>SOLAIRE / 01</strong><em>Editorial observatory</em></a>
-        <a class="studio-band-all" href="studio.html"><span>THE STUDIO</span><strong>All three studies</strong><em>Visit the design studio ↗</em></a>
-      </div>
-    </section>
-
-    <section class="questions-section section-pad" id="questions" aria-labelledby="questions-title" data-page-section>
-      <div class="section-heading split-heading"><div><p class="kicker">FIT AND FAIR QUESTIONS</p><h2 id="questions-title">Fair questions, answered before you ask.</h2></div><p>Mote Ops is built for small teams that want practical help and a human responsible for the result.</p></div>
-      <div class="questions-layout">
-        <div class="fit-note"><span>GOOD FIRST FIT</span><h3>A real workflow is wasting time, losing context, or depending on memory.</h3><p>You want someone to understand the work, simplify it, build the solution, and help your team use it.</p></div>
-        <div class="faq-list">
-          <details><summary>Does this replace the software we already use?<span>+</span></summary><p>Usually no. I first look for a better configuration or a simple connection between the tools you already have.</p></details>
-          <details><summary>Do we need to know which AI tool to buy?<span>+</span></summary><p>No. Bring the business problem. I select the appropriate software, model, automation, or conventional code after the workflow is understood.</p></details>
-          <details><summary>Will an agent contact customers on its own?<span>+</span></summary><p>Not by default. Customer messages and other consequential actions stay behind the human approval rules we agree on.</p></details>
-          <details><summary>What access do you need?<span>+</span></summary><p>Only the access required for the agreed workflow. Synthetic and safely scoped testing comes before production access.</p></details>
-          <details><summary>What if the right answer is not to automate?<span>+</span></summary><p>Then I will say so. Simplifying the process, configuring an existing tool, or leaving it alone can be the correct result.</p></details>
-        </div>
-      </div>
-      <div class="closing-panel"><p class="kicker">START WITH THE REAL BOTTLENECK</p><h2>Tell me what is slowing the business down.</h2><p>Bring one workflow to a thirty minute conversation. If I am not the right person to help, I will tell you.</p><div class="closing-actions"><a class="button button-light" href="https://calendly.com/mikedmote/30min" target="_blank" rel="noopener noreferrer">Book a fit conversation <span aria-hidden="true">↗</span></a><a class="email-link" href="email.html">Email Mike about a workflow <span aria-hidden="true">→</span></a></div></div>
-    </section>
-  </main>
-
-  <footer><a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>MOTE OPS</span></a><p>Practical AI integration for small businesses.<br>Built and run by Mike Mote in California.<br>Mote Ops is a service of West Coast Medical Legal Consult LLC, a California limited liability company.</p><div><nav aria-label="Legal pages"><a href="privacy.html">Privacy</a><a href="terms.html">Website Terms</a><a href="ai-practices.html">AI &amp; Data Practices</a><a href="rebuilds.html">Proof &amp; Ideas</a><a href="studio.html">Design studio</a></nav><a href="email.html">hello@moteops.tech</a><span>© 2026 West Coast Medical Legal Consult LLC, dba Mote Ops</span></div></footer>
-  <a class="sticky-cta button" data-sticky-cta aria-hidden="true" tabindex="-1" href="https://calendly.com/mikedmote/30min" target="_blank" rel="noopener noreferrer">Book a fit conversation <span>↗</span></a>
-  <script src="motion-system.js?v=screen-realism-20261005" defer></script>
-</body>
-</html>
+const videos=document.querySelectorAll('video');
+videos.forEach(v=>v.onplay=()=>videos.forEach(other=>{if(v!==other)other.pause()}));
+document.querySelector('#halo details').ontoggle=e=>{if(!e.target.open)videos[2].pause()};
+</script></html>

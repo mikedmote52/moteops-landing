@@ -1,0 +1,111 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="canonical" href="https://moteops.tech/projects/care-hub/"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'"><title>CC’s Care Hub | Mote Ops</title><link rel="stylesheet" href="care.css"><style>
+*{box-sizing:border-box}body{margin:0;background:#faf7ef;color:#123e34;font:16px/1.45 -apple-system,BlinkMacSystemFont,Arial,sans-serif}main{max-width:1230px;margin:auto;width:94%;padding:18px 0 56px}button{background:none;border:none;cursor:pointer}h1,h2,h3,h4,p{margin:0}a{color:inherit;text-underline-offset:4px}.back{display:inline-block;padding:12px 0;font-weight:600}.lead{font-size:17px;max-width:720px;margin:8px 0 26px}#heading{font:normal clamp(32px,4vw,49px)/1.05 Georgia,serif;letter-spacing:-.04em;margin:16px 0 12px}button:focus-visible,a:focus-visible{outline:3px solid #ce6a32;outline-offset:2px}[hidden]{display:none!important}.care-showcase{--care-muted:#53615b;--care-coral:#ae442b}.care-showcase button{font-family:inherit}.care-showcase h3,.care-showcase h4{line-height:1.12}.care-queue button{text-align:left}.care-queue button small,.care-queue button strong{display:block}.care-workspace-head h3{letter-spacing:-.04em}.care-workspace{min-width:0}.care-sidebar nav,.care-family-tabs{flex-wrap:wrap}.care-guide{max-height:90vh;overflow:auto}.care-demo-banner{gap:6px}.care-shell{min-width:0}
+@media(max-width:600px){main{padding-top:4px;width:92%}.lead{font-size:16px}#heading{margin-top:8px}.care-workspace{padding:14px}.care-sidebar nav{display:flex;gap:4px;flex-wrap:wrap}.care-sidebar nav button{font-size:14px}.care-workspace-head h3{font-size:25px}.care-card{min-width:0}.care-week{max-width:100%}.care-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.care-metrics button{min-width:0;overflow-wrap:anywhere}.care-family-tabs button{white-space:normal}}
+.care-showcase .care-workspace-head p:last-child,.care-showcase .care-demo-banner span,.care-showcase .care-metrics small,.care-showcase .care-queue button small,.care-showcase .care-forms small{color:#4e6058;font-size:13px}
+.care-showcase .care-family-tabs button,.care-showcase .care-metrics span,.care-showcase .care-queue button strong,.care-showcase .care-forms strong,.care-showcase .care-guide p,.care-showcase .care-workspace-head>button{font-size:14px}
+.care-showcase .care-family-tabs button{min-height:44px}.care-showcase .care-demo-banner strong{font-size:11px}
+@media(max-width:600px){.care-showcase .care-workspace{padding:16px}.care-workspace-head{flex-direction:column}.care-showcase .care-workspace-head>button{max-width:none;min-height:44px}.care-showcase .care-family-tabs button{padding:7px 9px}.care-showcase .care-queue button em{font-size:12px;white-space:normal}.care-showcase .care-card{padding:12px}.care-showcase .care-metrics button{padding:9px}.care-showcase .care-workspace-head h3{font-size:27px}}
+.care-showcase .care-form-summary p:last-child,.care-showcase .care-guide li,.care-showcase .care-guide>p:not(.care-eyebrow),.care-showcase .care-status,.care-showcase .care-profile dd,.care-showcase .care-profile-list button,.care-showcase .care-queue button em,.care-showcase .care-tour-list button,.care-showcase .care-tour-list small,.care-showcase .care-tour-list strong,.care-showcase .care-focus button,.care-showcase .care-focus p:not(.care-eyebrow),.care-showcase .care-family-overview button,.care-showcase .care-next-tour button,.care-showcase .care-rooms button,.care-showcase .care-integration-grid p,.care-showcase .care-discovery p{font-size:14px}
+.care-showcase .care-status{color:#445a50}.care-showcase .care-workspace-head button{padding:10px}.care-showcase .care-tour-list button{white-space:normal;max-width:100%}.care-showcase .care-metrics strong{overflow-wrap:normal}.care-showcase .care-metrics button{overflow-wrap:normal}
+@media(max-width:600px){.care-showcase .care-tour-list article{display:flex;flex-wrap:wrap}.care-showcase .care-tour-list button{margin-left:0}.care-showcase .care-metrics strong{font-size:18px}}
+</style><main><a href="/#portfolio" class="back">← All projects</a><h1 id="heading">CC’s Care Hub</h1><p class="lead">Try the daycare director’s view. Open Required forms and mark one complete to see the count change. All family records are fictional.</p><section class="care-showcase" id="care-hub-showcase" aria-labelledby="heading" data-care-root>
+        <div class="care-shell">
+          <aside class="care-sidebar">
+            <div class="care-brand"><span>cc</span><div><strong>CC's</strong><small>Care Hub</small></div></div>
+            <p class="care-demo-pill"><i></i> Interactive demonstration</p>
+            <nav aria-label="Care Hub primary navigation">
+              <button class="is-active" type="button" aria-pressed="true" data-care-view="today"><span>⌂</span>Today</button>
+              <button type="button" aria-pressed="false" data-care-view="families"><span>♧</span>Families</button>
+              <button type="button" aria-pressed="false" data-care-view="modules"><span>▦</span>Modules</button>
+              <button type="button" aria-pressed="false" data-care-view="integrations"><span>⌘</span>Integrations</button>
+              <button type="button" aria-pressed="false" data-care-view="discovery"><span>?</span>Discovery</button>
+            </nav>
+            <div class="care-side-note"><b>Built around the director's day</b><p>Important actions stay visible. Messages and consequential changes remain behind approval.</p></div>
+          </aside>
+
+          <div class="care-workspace">
+            <header class="care-workspace-head">
+              <div><p class="care-eyebrow">CC'S CARE HUB · DEMO WORKSPACE</p><h3 data-care-title>Good morning, CC's</h3><p data-care-subtitle>A calm, clear view of what needs attention today.</p></div>
+              <button type="button" data-care-guide>How this demo works</button>
+            </header>
+            <div class="care-demo-banner"><strong>DEMO INFORMATION ONLY</strong><span>No real family records. No external systems connected.</span></div>
+
+            <section data-care-panel="today">
+              <div class="care-metrics">
+                <button type="button" data-care-metric="pipeline"><i class="is-sage">♧</i><span>Enrollment pipeline</span><strong>6 families</strong><small>View the path</small></button>
+                <button type="button" data-care-metric="tours"><i class="is-peach">□</i><span>Tour requests</span><strong class="is-coral">2 requests</strong><small>One needs times today</small></button>
+                <button type="button" data-care-metric="required-forms"><i class="is-blue">✓</i><span>Required forms</span><strong class="is-blue-text" data-care-form-count>3 / 5</strong><small>For Taylor's family</small></button>
+                <button type="button" data-care-metric="classroom-placement"><i class="is-yellow">⌂</i><span>Classroom placement</span><strong class="is-gold">1 review</strong><small>Capacity needs a decision</small></button>
+              </div>
+              <div class="care-today-grid">
+                <section class="care-card care-queue">
+                  <div class="care-card-head"><div><p class="care-eyebrow">FOLLOW-UP QUEUE</p><h4>Keep every family moving</h4></div><span><b data-care-open-count>3</b> open</span></div>
+                  <button type="button" aria-pressed="false" data-care-task data-open-label="Mark done" data-complete-label="Complete"><i class="is-high"></i><span><strong>Send Avery three tour options</strong><small>Due today · Director review</small></span><em>Mark done</em></button>
+                  <button type="button" aria-pressed="false" data-care-task data-open-label="Mark done" data-complete-label="Complete"><i class="is-medium"></i><span><strong>Prepare Jordan's tour notes</strong><small>Friday tour · Demo</small></span><em>Mark done</em></button>
+                  <button type="button" aria-pressed="false" data-care-task data-open-label="Mark done" data-complete-label="Complete"><i class="is-low"></i><span><strong>Review Taylor's form checklist</strong><small>Application · Demo</small></span><em>Mark done</em></button>
+                </section>
+                <section class="care-card care-focus"><p class="care-eyebrow">DIRECTOR FOCUS</p><h4>A personal path to enrollment</h4><p>See each family's next step, prepare follow-up, and protect classroom capacity with a director reviewing each decision.</p><button type="button" data-care-open-family="overview">Open Families &amp; Enrollment →</button></section>
+              </div>
+              <section class="care-card care-next-tour"><span class="care-date">12</span><div><p class="care-eyebrow">NEXT SCHEDULED DEMO TOUR</p><h4>Jordan Rivera · Sofia</h4><p>Friday at 10:00 AM · Preschool interest · Referred by a current family</p></div><button type="button" data-care-open-family="tours">View tour plan →</button></section>
+            </section>
+
+            <section data-care-panel="families" hidden>
+              <nav class="care-family-tabs" aria-label="Families and enrollment views">
+                <button class="is-active" type="button" aria-pressed="true" data-care-family-tab="overview">Overview</button>
+                <button type="button" aria-pressed="false" data-care-family-tab="pipeline">Pipeline</button>
+                <button type="button" aria-pressed="false" data-care-family-tab="tours">Tours</button>
+                <button type="button" aria-pressed="false" data-care-family-tab="family-profiles">Family profiles</button>
+                <button type="button" aria-pressed="false" data-care-family-tab="required-forms">Required forms</button>
+                <button type="button" aria-pressed="false" data-care-family-tab="classroom-placement">Classroom placement</button>
+              </nav>
+              <section class="care-family-overview" data-care-family-panel="overview">
+                <div><p class="care-eyebrow">ENROLLMENT AT A GLANCE</p><h4>One warm, organized journey from hello to first day.</h4><p>Each family has a visible stage, next action, and human owner.</p><button type="button" data-care-open-family="pipeline">View enrollment pipeline →</button></div>
+                <div class="care-orbit"><strong>6</strong><span>demo families</span><b>2 tours</b></div>
+              </section>
+              <section data-care-family-panel="pipeline" hidden>
+                <div class="care-view-heading"><div><p class="care-eyebrow">ENROLLMENT PIPELINE</p><h4>Every family has a visible next step.</h4></div><span>6 fictional families</span></div>
+                <div class="care-pipeline">
+                  <article><header>NEW LEAD <span>1</span></header><button type="button" data-care-profile="morgan"><i class="is-coral"></i><strong>Leela</strong><small>Morgan Patel</small><b>First response</b></button></article>
+                  <article><header>TOUR REQUESTED <span>1</span></header><button type="button" data-care-profile="avery"><i class="is-coral"></i><strong>Milo</strong><small>Avery Chen</small><b>Offer tour times</b></button></article>
+                  <article><header>TOUR SCHEDULED <span>1</span></header><button type="button" data-care-profile="jordan"><i class="is-blue"></i><strong>Sofia</strong><small>Jordan Rivera</small><b>Fri · 10:00 AM</b></button></article>
+                  <article><header>APPLICATION <span>1</span></header><button type="button" data-care-profile="taylor"><i class="is-gold"></i><strong>Noah</strong><small>Taylor Brooks</small><b>2 forms remaining</b></button></article>
+                  <article><header>ENROLLED <span>1</span></header><button type="button" data-care-profile="casey"><i class="is-sage"></i><strong>Eli</strong><small>Casey Nguyen</small><b>Placement confirmed</b></button></article>
+                  <article><header>WAITLIST <span>1</span></header><button type="button" data-care-profile="riley"><i class="is-gold"></i><strong>Emma</strong><small>Riley Thompson</small><b>Capacity check</b></button></article>
+                </div>
+              </section>
+              <section data-care-family-panel="tours" hidden>
+                <div class="care-view-heading"><div><p class="care-eyebrow">TOUR REQUESTS</p><h4>Turn interest into a clear appointment.</h4></div><span>2 active</span></div>
+                <div class="care-two-column"><div class="care-card care-calendar"><div class="care-week"><span>MON<br>8</span><span>TUE<br>9</span><span>WED<br>10</span><span>THU<br>11</span><span class="has-tour">FRI<br>12<b>10:00<br>Sofia</b></span></div></div><div class="care-card care-tour-list"><article><i class="is-blue">JR</i><span><strong>Jordan &amp; Sofia</strong><small>Friday · 10:00 AM · Confirmed</small></span><button type="button" data-care-task data-open-label="Mark prepared" data-complete-label="Prepared ✓" aria-pressed="false">Mark prepared</button></article><article><i class="is-coral">AC</i><span><strong>Avery &amp; Milo</strong><small>Weekday morning · Needs options</small></span><button type="button" data-care-task data-open-label="Mark times ready" data-complete-label="Times ready ✓" aria-pressed="false">Mark times ready</button></article></div></div>
+              </section>
+              <section data-care-family-panel="family-profiles" hidden>
+                <div class="care-view-heading"><div><p class="care-eyebrow">FAMILY PROFILES</p><h4>Context follows the family.</h4></div><span>Fictional record</span></div>
+                <div class="care-profile"><div class="care-profile-list"><button class="is-active" type="button" data-care-profile="avery">Avery Chen <small>Milo · Toddler</small></button><button type="button" data-care-profile="jordan">Jordan Rivera <small>Sofia · Preschool</small></button><button type="button" data-care-profile="taylor">Taylor Brooks <small>Noah · Infant</small></button></div><article class="care-card"><p class="care-eyebrow">SELECTED FAMILY</p><h4 data-care-profile-name>Avery Chen · Milo</h4><p data-care-profile-detail>Tour requested · Toddler program · Website inquiry</p><dl><div><dt>Next action</dt><dd data-care-profile-next>Offer three weekday tour times</dd></div><div><dt>Owner</dt><dd>Director review</dd></div><div><dt>Privacy</dt><dd>Demo information only</dd></div></dl></article></div>
+              </section>
+              <section data-care-family-panel="required-forms" hidden>
+                <div class="care-two-column"><div class="care-card care-form-summary"><p class="care-eyebrow">TAYLOR · NOAH</p><h4>Required forms</h4><strong data-care-form-count>3 / 5</strong><p>Toggle the checklist to see how a director can track follow-up without searching email.</p></div><div class="care-card care-forms">
+                  <button type="button" aria-pressed="true" data-care-form><i>✓</i><span><strong>Enrollment application</strong><small>Complete</small></span></button>
+                  <button type="button" aria-pressed="true" data-care-form><i>✓</i><span><strong>Emergency contacts</strong><small>Complete</small></span></button>
+                  <button type="button" aria-pressed="true" data-care-form><i>✓</i><span><strong>Authorized pickup</strong><small>Complete</small></span></button>
+                  <button type="button" aria-pressed="false" data-care-form><i></i><span><strong>Health statement</strong><small>Needs follow-up</small></span></button>
+                  <button type="button" aria-pressed="false" data-care-form><i></i><span><strong>Photo permission</strong><small>Needs follow-up</small></span></button>
+                </div></div>
+              </section>
+              <section data-care-family-panel="classroom-placement" hidden>
+                <div class="care-view-heading"><div><p class="care-eyebrow">CLASSROOM PLACEMENT</p><h4>Capacity and judgment stay together.</h4></div><span>1 review due</span></div>
+                <div class="care-rooms"><article class="care-card"><span class="is-peach">⌂</span><h4>Infant Nest</h4><strong>7 / 8</strong><div><i style="width:87.5%"></i></div><button type="button" data-care-task data-open-label="Mark reviewed" data-complete-label="Reviewed ✓" aria-pressed="false">Mark reviewed</button></article><article class="care-card"><span class="is-sage">♧</span><h4>Little Explorers</h4><strong>10 / 10</strong><div><i style="width:100%"></i></div><button type="button" disabled>Waitlist active</button></article><article class="care-card"><span class="is-yellow">✦</span><h4>Sunshine Preschool</h4><strong>13 / 16</strong><div><i style="width:81%"></i></div><button type="button" data-care-task data-open-label="Mark reviewed" data-complete-label="Reviewed ✓" aria-pressed="false">Mark reviewed</button></article></div>
+              </section>
+            </section>
+
+            <section data-care-panel="modules" hidden><div class="care-view-heading"><div><p class="care-eyebrow">CARE HUB MODULES</p><h4>One environment, built in useful pieces.</h4></div><span>Discovery-led</span></div><div class="care-module-grid"><button type="button" data-care-open-family="overview"><i class="is-sage">♧</i><span><strong>Families &amp; Enrollment</strong><small>Live demo module</small></span></button><article><i class="is-peach">♙</i><span><strong>Team &amp; Classrooms</strong><small>Discovery needed</small></span></article><article><i class="is-blue">✉</i><span><strong>Communications</strong><small>Discovery needed</small></span></article><article><i class="is-yellow">$</i><span><strong>Revenue &amp; Finance</strong><small>Discovery needed</small></span></article></div></section>
+            <section data-care-panel="integrations" hidden><div class="care-view-heading"><div><p class="care-eyebrow">INTEGRATION REGISTRY</p><h4>Connect only what the directors approve.</h4></div><span>Inactive in demo</span></div><div class="care-integration-grid"><article><i>✉</i><h4>Business email</h4><p>Inbox summaries, issue detection, and reviewed response drafts.</p><b>Awaiting approved access</b></article><article><i>□</i><h4>Calendar</h4><p>Tour availability, bookings, reminders, and school events.</p><b>Awaiting approved access</b></article><article><i>$</i><h4>Accounting</h4><p>Income, expenses, reconciliation, and accountant exports.</p><b>Awaiting discovery</b></article></div></section>
+            <section data-care-panel="discovery" hidden><div class="care-view-heading"><div><p class="care-eyebrow">DIRECTOR DISCOVERY</p><h4>Replace assumptions with the real workflow.</h4></div><span>Interview guide</span></div><div class="care-discovery"><article><b>01</b><div><h4>Business systems</h4><p>Which email, calendar, childcare, payment, and accounting systems are actually used?</p></div></article><article><b>02</b><div><h4>People and ownership</h4><p>Who owns each workflow and who approves consequential actions?</p></div></article><article><b>03</b><div><h4>Exceptions</h4><p>Which problems consume the most director time or fall through the cracks?</p></div></article><article><b>04</b><div><h4>Success measures</h4><p>Which numbers define a healthy week for this business?</p></div></article></div></section>
+            <p class="care-status" aria-live="polite" data-care-status>Care Hub demonstration ready. Explore the workspace using fictional records.</p>
+          </div>
+        </div>
+
+        <div class="care-guide-backdrop" data-care-guide-dialog aria-hidden="true" hidden>
+          <section class="care-guide" role="dialog" aria-modal="true" aria-labelledby="care-guide-title"><button type="button" aria-label="Close guide" data-care-modal-close>×</button><p class="care-eyebrow">HOW TO EXPLORE</p><h3 id="care-guide-title">This is a working product demonstration.</h3><p>Use the navigation, open the family workflow, mark follow-ups complete, and update the forms checklist. Every name and number is fictional, and nothing connects to a client system.</p><ol><li><span>1</span>Explore the director's day.</li><li><span>2</span>Follow a family through enrollment.</li><li><span>3</span>See where approval and discovery protect the work.</li></ol><button type="button" data-care-modal-close>Start exploring</button></section>
+        </div>
+      </section>
+
+      <a class="back" href="/#portfolio">← All projects</a></main><script src="care.js"></script></html>
