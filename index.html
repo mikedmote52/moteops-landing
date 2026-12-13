@@ -228,8 +228,6 @@ footer a,.portrait a{display:inline-flex;align-items:center;min-height:44px}
 <details><summary>Read the film</summary><p id="film-story">Mike juggles a call and paperwork. On his laptop, he can review a reply, spot a calendar conflict and see which calls need attention.</p><p>Mike shuts the laptop, then sees that he’s caught up as he walks down the beach. The last card reads “Get your Tuesday back.”</p></details></figcaption></figure>
 <div class="studies">
 <article id="vessel" tabindex="-1"><video controls playsinline preload="none" aria-label="Vessel Zero launch, silent" src="/assets/moteops/vessel.mp4" poster="/assets/moteops/vessel.jpg"></video><h3>Vessel Zero</h3><p>A fictional vessel emerges from the deep. Watch how a wide view sets up the reveal, a way to sequence images in a gallery.</p><small>8 seconds · Silent · AI design study</small><p><a href="https://moteops.tech/demo/vessel-zero/index.html" target="_blank" rel="noopener noreferrer">Explore Vessel Zero online ↗</a></p></article>
-<article id="halo" tabindex="-1"><img loading="lazy" src="/assets/moteops/halo.jpg" alt="Separated components of the fictional Onde Halo speaker in the interactive study"><h3>Onde Halo</h3><p>I made an interactive page that takes an imaginary speaker apart. This still shows the pieces. The clip shows the moving backdrop.</p>
-<details><summary>View the backdrop film · 12 seconds</summary><video controls playsinline preload="none" aria-label="Onde Halo particle backdrop, silent" src="/assets/moteops/atmosphere.mp4" poster="/assets/moteops/atmosphere.jpg"></video></details><p><a href="https://moteops.tech/demo/onde-halo/index.html" target="_blank" rel="noopener noreferrer">Explore Onde Halo online ↗</a></p></article>
 </div></div></section>
 <section class="wrap contact" aria-labelledby="contact-title" id="consult">
 <h2 id="contact-title">Have a task in mind?</h2>
@@ -521,5 +519,4 @@ show('home',true);
 
 const videos=document.querySelectorAll('video');
 videos.forEach(v=>v.onplay=()=>videos.forEach(other=>{if(v!==other)other.pause()}));
-document.querySelector('#halo details').ontoggle=e=>{if(!e.target.open)videos[2].pause()};
 </script></html>
