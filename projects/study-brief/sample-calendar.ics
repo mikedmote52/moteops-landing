@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Mote Ops//Fictional study calendar//EN
+BEGIN:VEVENT
+UID:sample-anatomy-lecture@moteops.invalid
+DTSTART;TZID=America/Los_Angeles:20261013T090000
+DTEND;TZID=America/Los_Angeles:20261013T101500
+SUMMARY:BIO 201 lecture
+END:VEVENT
+BEGIN:VEVENT
+UID:sample-lab@moteops.invalid
+DTSTART;TZID=America/Los_Angeles:20261013T163000
+DTEND;TZID=America/Los_Angeles:20261013T174500
+SUMMARY:BIO 201 lab
+END:VEVENT
+BEGIN:VEVENT
+UID:sample-stats@moteops.invalid
+DTSTART;TZID=America/Los_Angeles:20261014T113000
+DTEND;TZID=America/Los_Angeles:20261014T124500
+SUMMARY:Statistics discussion section
+END:VEVENT
+END:VCALENDAR

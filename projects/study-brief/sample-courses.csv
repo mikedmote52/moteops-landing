@@ -1,0 +1,19 @@
+type,course,title,date,end,mode,group,weight,points,earned,minutes,status
+course,BIO 201,Anatomy & Physiology,2026-08-24,2026-12-11,points,,,,,,
+course,STAT 101,Intro Statistics,2026-08-24,2026-12-11,weighted,,,,,,
+course,PSY 110,Intro Psychology,2026-08-31,2026-12-04,unknown,,,,,,
+group,STAT 101,,,,,Exams,60,,,,
+group,STAT 101,,,,,Coursework,40,,,,
+exam,BIO 201,Midterm 1,2026-09-21,,,,,200,178,,graded
+assignment,BIO 201,Submitted and graded coursework,2026-10-09,,,,,200,174,,graded
+quiz,BIO 201,Muscle basics quiz,2026-10-14,,,,,20,,15,open
+assignment,BIO 201,Joint models lab prep,2026-10-15,,,,,20,,10,open
+assignment,BIO 201,Lab practical and remaining coursework,,,,,,40,,,open
+exam,BIO 201,Anatomy final exam,2026-12-09,,,,,120,,45,open
+exam,STAT 101,Statistics midterm,2026-09-22,,,Exams,,100,83,,graded
+assignment,STAT 101,Submitted and graded coursework,2026-10-09,,,Coursework,,50,46,,graded
+assignment,STAT 101,Sampling worksheet,2026-10-14,,,Coursework,,20,,15,open
+assignment,STAT 101,Statistics project,2026-11-20,,,Coursework,,30,,60,open
+exam,STAT 101,Statistics final exam,2026-12-10,,,Exams,,100,,45,open
+reading,PSY 110,Read Chapter 4: Memory,2026-10-16,,,,,,,20,open
+assignment,PSY 110,Post a discussion reply,2026-10-12,,,,,,,10,open

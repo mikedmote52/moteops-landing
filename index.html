@@ -208,6 +208,16 @@ footer a,.portrait a{display:inline-flex;align-items:center;min-height:44px}
 #guide .practice~.other,#guide .inline-project{display:inline-block;padding:13px 0}
 #guide .practice~.next{margin-top:12px}
 @media(max-width:650px){.proof{display:block;padding-bottom:24px;margin-bottom:28px}.proof a+a{margin-top:34px}.intro .consult{font-size:16px;margin:0 0 17px}.intro p{margin:14px 0 10px}.practice{padding:16px}.practice label{font-size:16px}.versions button{width:100%}.proof h3{margin-top:14px}#guide .lesson{font-size:16px}}
+
+#learn-by-doing{margin:46px 0 0;padding:38px 0 0;border-top:1px solid #557369}
+#learn-by-doing>h3{margin:0 0 10px;font-size:clamp(30px,3vw,44px)}
+#learn-by-doing>p{max-width:62ch;margin:0 0 20px}
+#learn-by-doing .proof{border-bottom:0;padding-bottom:0;margin-bottom:0;gap:4%}
+#learn-by-doing .proof img{aspect-ratio:1.68;object-fit:cover}
+#learn-by-doing h4{font-size:clamp(24px,2.6vw,34px);line-height:1.15;margin:14px 0 4px}
+#learn-by-doing a:hover h4{text-decoration:underline;text-underline-offset:5px}
+#learn-by-doing .demo-tag{margin:13px 0 0;font-size:15px;font-weight:700;color:#bfe0c0}
+@media(max-width:650px){#learn-by-doing{margin-top:32px;padding-top:28px}#learn-by-doing .proof a+a{margin-top:26px}}
 </style>
 <a class="skip" href="#portfolio">Skip to projects</a>
 <header class="wrap"><span class="logo"><svg viewBox="0 0 36 36" aria-hidden="true"><path fill="currentColor" stroke="none" d="M1 29V8h5l12 14L30 8h5v21h-6V18L18 31 7 18v11Z"/><circle cx="18" cy="9" r="4" fill="#ae542b" stroke="none"/></svg>Mote Ops</span><button id="returning" hidden class="plain">Returning client? →</button></header>
@@ -226,6 +236,11 @@ footer a,.portrait a{display:inline-flex;align-items:center;min-height:44px}
 <figure id="film" tabindex="-1"><video controls playsinline preload="none" aria-label="Mike’s original MoteOps opening film, silent" aria-describedby="film-story" src="/assets/moteops/mote-ops-original-1080p.mp4" poster="/assets/moteops/poster.jpg"></video>
 <figcaption><h3>My opening film</h3><p>I made this for Mote Ops. We can work through the same process with your story and material you own.</p><small>33 seconds · Silent · AI-generated footage · Fictional story</small><p class="film-note">The first 30-minute consult is free. Hands-on training is separate.</p>
 <details><summary>Read the film</summary><p id="film-story">Mike juggles a call and paperwork. On his laptop, he can review a reply, spot a calendar conflict and see which calls need attention.</p><p>Mike shuts the laptop, then sees that he’s caught up as he walks down the beach. The last card reads “Get your Tuesday back.”</p></details></figcaption></figure>
+<section id="learn-by-doing" aria-labelledby="learn-by-doing-title"><h3 id="learn-by-doing-title">Try a tool you could learn to build</h3><p>These run with fictional examples. We can teach you how to start with one task, test the rules, and keep the result working yourself.</p>
+<div class="proof">
+<a href="/projects/study-brief/"><img src="/assets/moteops/study-brief-card.svg" alt="" loading="lazy" width="1120" height="680"><p class="demo-tag">Organize information</p><h4>Study Brief</h4><p>Import a sample semester, work out what score you need on an exam, and put a study block into your day. Learn to build a planner that explains its math.</p></a>
+<a href="/projects/vision-board/"><img src="/assets/moteops/vision-board-card.svg" alt="" loading="lazy" width="680" height="450"><p class="demo-tag">Turn an idea into action</p><h4>Vision Board</h4><p>Pin an idea, break a goal into small steps, and pick when to check in. Learn to make a tool that shows what to do next.</p></a>
+</div></section>
 <div class="studies">
 <article id="vessel" tabindex="-1"><video controls playsinline preload="none" aria-label="Vessel Zero launch, silent" src="/assets/moteops/vessel.mp4" poster="/assets/moteops/vessel.jpg"></video><h3>Vessel Zero</h3><p>A fictional vessel emerges from the deep. Watch how a wide view sets up the reveal, a way to sequence images in a gallery.</p><small>8 seconds · Silent · AI design study</small><p><a href="https://moteops.tech/demo/vessel-zero/index.html" target="_blank" rel="noopener noreferrer">Explore Vessel Zero online ↗</a></p></article>
 </div></div></section>
