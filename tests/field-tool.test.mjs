@@ -20,6 +20,9 @@ test('uses the tactile field palette and drops the cream serif shell', () => {
   assert.match(css, /prefers-reduced-motion:\s*reduce/);
   assert.doesNotMatch(html + css, /Georgia|font-family:\s*serif|#faf7ef|#123e34|#10392f/i);
   assert.doesNotMatch(css, /linear-gradient|radial-gradient/);
+  assert.match(css, /\.acts button\.act-approve:not\(:disabled\)\{[^}]*background:#15803D[^}]*color:#fff/);
+  assert.match(css, /\.acts button:disabled[^{]*\{[^}]*color:var\(--slate\)/);
+  assert.doesNotMatch(css, /\.act-approve\{[^}]*color:#fff/);
 });
 
 test('keeps booking, trades, about, and share tags', () => {
