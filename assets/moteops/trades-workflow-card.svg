@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="400" viewBox="0 0 720 400" role="img" aria-label="Fictional text draft waiting for approval">
+  <rect width="720" height="400" fill="#10392f"/>
+  <rect x="36" y="32" width="648" height="336" rx="16" fill="#fffdf8"/>
+  <text x="60" y="72" fill="#984925" font-family="Georgia, serif" font-size="18" font-weight="700">DRAFT · WAITING FOR YOUR OK</text>
+  <rect x="60" y="96" width="600" height="132" rx="12" fill="#faf7ef" stroke="#c6cec1"/>
+  <text x="84" y="136" fill="#123e34" font-family="Georgia, serif" font-size="22">Sorry we missed your call.</text>
+  <text x="84" y="172" fill="#344f45" font-family="Arial, sans-serif" font-size="18">What’s going on, and what’s a good time to call back?</text>
+  <text x="84" y="202" fill="#496254" font-family="Arial, sans-serif" font-size="15">Fictional customer · sample draft</text>
+  <rect x="60" y="252" width="150" height="48" rx="24" fill="#123e34"/>
+  <text x="135" y="282" text-anchor="middle" fill="#fffdf8" font-family="Arial, sans-serif" font-size="16" font-weight="700">Approve</text>
+  <rect x="224" y="252" width="140" height="48" rx="24" fill="none" stroke="#627d70" stroke-width="2"/>
+  <text x="294" y="282" text-anchor="middle" fill="#123e34" font-family="Arial, sans-serif" font-size="16" font-weight="700">Edit first</text>
+  <rect x="378" y="252" width="110" height="48" rx="24" fill="none" stroke="#627d70" stroke-width="2"/>
+  <text x="433" y="282" text-anchor="middle" fill="#123e34" font-family="Arial, sans-serif" font-size="16" font-weight="700">Skip it</text>
+  <text x="60" y="340" fill="#496254" font-family="Arial, sans-serif" font-size="15">You decide. The draft does not text anyone.</text>
+</svg>
