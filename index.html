@@ -296,7 +296,72 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 @media(prefers-reduced-motion:reduce){.book-bar{transition:none}}
 @media(min-width:701px){.book-bar{display:none!important}body{padding-bottom:0}}
 @media print{.book-bar{display:none!important}body{padding-bottom:0}}
+
+body{background:linear-gradient(#fffdf8,#faf7ef 240px) no-repeat,var(--paper)}
+.cta,.head-book,.book-bar a{box-shadow:0 1px 0 rgba(18,62,52,.16)}
+.cta:active,.head-book:active,.book-bar a:active{transform:translateY(1px);box-shadow:none}
+.bench{padding:72px 0 8px}
+.bench h2{margin:0 0 12px}
+.bench .lede{max-width:38rem;margin:0 0 28px;color:#344f45}
+.instrument{max-width:680px}
+.mark{width:28px;height:28px;color:var(--rust);display:block;margin:0 0 14px}
+.mark .dot{fill:var(--rust);stroke:none}
+.scenes,.ache-tabs,.acts{display:flex;flex-wrap:wrap;gap:8px}
+.scenes button,.ache-tab,.acts button,.switch{
+  text-align:center;border:1px solid #c6cec1;background:#fffdf8;border-radius:999px;
+  min-height:44px;padding:0 16px;font-weight:600;font-size:15px;line-height:1.2;
+  box-shadow:0 1px 0 rgba(18,62,52,.1);transition:transform .12s ease,background .12s ease,box-shadow .12s ease,color .12s ease
+}
+.scenes button,.ache-tab{flex:0 1 auto;white-space:nowrap}
+.scenes button[aria-pressed="true"],.ache-tab[aria-selected="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.scenes button:active,.ache-tab:active,.acts button:active:not(:disabled),.switch:active{transform:translateY(1px);box-shadow:none}
+.slate,.ache-card{
+  margin-top:18px;background:#fffdf8;border:1px solid #e4e0d4;border-radius:16px;
+  box-shadow:0 16px 40px rgba(18,62,52,.06);padding:22px 22px 18px
+}
+.slate-kicker,.ache-kicker{margin:0;font:600 12px/1.3 -apple-system,BlinkMacSystemFont,Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--rust)}
+.slate-body{margin:10px 0 0;font:22px/1.35 Georgia,serif;letter-spacing:-.02em;color:var(--ink);min-height:2.7em}
+.slate-meter{height:2px;margin:16px 0 0;background:#e7e1d4;border-radius:2px;overflow:hidden}
+.slate-meter span{display:block;height:100%;width:0;background:var(--ink)}
+.slate.is-drafting .slate-meter span{width:100%;transition:width 1s linear}
+.slate textarea{min-height:96px;margin-top:12px}
+.acts{margin-top:16px}
+.acts button:disabled{opacity:.38;cursor:default;box-shadow:none}
+#act-approve:not(:disabled){background:var(--ink);color:#fff;border-color:var(--ink)}
+.slate.is-approved{box-shadow:inset 3px 0 0 var(--ink),0 16px 40px rgba(18,62,52,.06)}
+.slate.is-skipped{box-shadow:inset 3px 0 0 #c6cec1,0 16px 40px rgba(18,62,52,.06)}
+.slate-rule{margin:12px 0 0;color:#496254;font-size:15px;max-width:42rem}
+.ache{padding-top:48px;padding-bottom:64px}
+.ache-tab{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.ache-tab svg{width:18px;height:18px}
+.ache-preview{margin:8px 0 18px;font:22px/1.35 Georgia,serif;letter-spacing:-.02em}
+.ache-outcome{margin:8px 0 0;color:#344f45;max-width:40rem}
+.guard{display:flex;align-items:center;justify-content:space-between;gap:24px;max-width:680px;margin-top:28px;padding-top:22px;border-top:1px solid var(--rule)}
+.guard p{margin:0;max-width:36rem;color:#344f45}
+.switch{display:inline-flex;align-items:center;gap:12px;padding:6px 16px 6px 6px;flex:none;background:#efeae0}
+.switch-track{width:62px;height:34px;border-radius:999px;background:var(--ink);position:relative;box-shadow:inset 0 1px 2px rgba(0,0,0,.28)}
+.switch-knob{position:absolute;top:3px;left:31px;width:28px;height:28px;border-radius:50%;background:#fffdf8;box-shadow:0 1px 2px rgba(18,62,52,.35);transition:left .18s ease}
+.switch.is-paused{background:#f3f0e8}
+.switch.is-paused .switch-track{background:#c6cec1;box-shadow:inset 0 1px 2px rgba(18,62,52,.18)}
+.switch.is-paused .switch-knob{left:3px}
+@media(max-width:640px){
+.bench{padding-top:48px}
+.scenes button,.ache-tab{white-space:normal}
+.slate-body,.ache-preview{font-size:20px}
+.guard{align-items:flex-start;flex-direction:column;gap:14px}
+}
+@media(prefers-reduced-motion:no-preference){
+.js .reveal{opacity:0;transform:translateY(8px);transition:opacity .45s ease,transform .45s ease}
+.js .reveal.is-in{opacity:1;transform:none}
+.proof a{transition:transform .2s ease}
+.proof a:hover{transform:translateY(-2px)}
+}
+@media(prefers-reduced-motion:reduce){
+.cta:active,.head-book:active,.book-bar a:active,.scenes button:active,.ache-tab:active,.acts button:active,.switch:active,.switch-knob,.slate.is-drafting .slate-meter span{transition:none;transform:none}
+.proof a:hover{transform:none}
+}
 </style>
+<script>document.documentElement.classList.add('js')</script>
 <a class="skip" href="#examples">Skip to examples</a>
 <header class="wrap"><span class="logo"><svg viewBox="0 0 36 36" aria-hidden="true"><path fill="currentColor" stroke="none" d="M1 29V8h5l12 14L30 8h5v21h-6V18L18 31 7 18v11Z"/><circle cx="18" cy="9" r="4" fill="#ae542b" stroke="none"/></svg>Mote Ops</span><div class="head-actions"><button id="returning" hidden class="plain" type="button">Returning client?</button><a class="head-book" href="https://calendly.com/mikedmote/30min" target="_blank" rel="noopener noreferrer">Book free consult<span class="sr"> (opens Calendly in a new tab)</span></a></div></header>
 <main><div class="sr" role="status" aria-atomic="true" id="status"></div><div class="wrap hero" id="top" tabindex="-1">
@@ -306,6 +371,59 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 <div class="hero-actions"><a class="cta" href="https://calendly.com/mikedmote/30min" target="_blank" rel="noopener noreferrer">Book a free 30-minute consult<span class="sr"> (opens Calendly in a new tab)</span></a><a class="see-examples" href="#examples">See examples ↓</a></div>
 <p class="consult">Free consult. <strong>No payment up front.</strong> If we both decide to work together, we’ll agree on scope, fee and billing before paid work starts.</p></div>
 <span id="start"></span><span id="your-business"></span><span id="tuesday"></span><section id="guide" aria-label="Find a task to learn"><noscript>The task guide needs JavaScript. You can still explore the projects below or <a href="https://calendly.com/mikedmote/30min" rel="noopener noreferrer">book a free 30-minute consult</a>.</noscript></section>
+</div>
+<div id="instruments">
+<section class="wrap bench reveal" id="try" aria-labelledby="try-title">
+<svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><circle class="dot" cx="16" cy="16" r="2.5"/><path d="M9 16a7 7 0 0 1 14 0"/><path d="M5 16a11 11 0 0 1 22 0"/></svg>
+<h2 id="try-title">You decide.</h2>
+<p class="lede">Pick a situation. A draft appears in about a second. Nothing reaches a customer until you approve it.</p>
+<div class="instrument">
+<div class="scenes" role="group" aria-label="Choose a situation">
+<button type="button" data-scene="call" aria-pressed="false">Simulate Missed Call</button>
+<button type="button" data-scene="quote" aria-pressed="false">48-Hr Quote Follow-Up</button>
+<button type="button" data-scene="review" aria-pressed="false">Google Review Reply</button>
+</div>
+<div class="slate" id="slate">
+<p class="slate-kicker" id="slate-kicker">Waiting</p>
+<p class="slate-body" id="slate-body">Pick a situation. You decide what happens next.</p>
+<div class="slate-meter" id="slate-meter" hidden><span></span></div>
+<label class="sr" for="slate-edit">Edit the draft</label>
+<textarea id="slate-edit" hidden></textarea>
+<div class="acts">
+<button type="button" id="act-approve" disabled>Approve</button>
+<button type="button" id="act-edit" disabled>Edit</button>
+<button type="button" id="act-skip" disabled>Skip</button>
+<button type="button" id="act-reset">Try another</button>
+</div>
+<p class="slate-rule" id="slate-rule">Fictional example. Nothing here sends a real message.</p>
+</div>
+<div class="sr" id="slate-live" role="status" aria-live="polite"></div>
+<div class="guard">
+<p id="guard-copy">Automation is on. Drafts can be prepared. Nothing is sent until you approve it.</p>
+<button type="button" class="switch" id="kill" role="switch" aria-checked="true">
+<span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span>
+<span id="kill-name">Automation on</span>
+</button>
+</div>
+</div>
+</section>
+<section class="wrap bench ache reveal" id="headache" aria-labelledby="ache-title">
+<h2 id="ache-title">Pick your biggest headache.</h2>
+<p class="lede">One place it shows up, and what is different two weeks later. Still your accounts. Still your OK.</p>
+<div class="instrument">
+<div class="ache-tabs" role="tablist" aria-label="Pick your biggest headache">
+<button type="button" class="ache-tab" role="tab" id="ache-tab-calls" aria-selected="true" aria-controls="ache-panel" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 18v.01M8.5 15a5 5 0 0 1 7 0M5 12a9 9 0 0 1 14 0"/></svg>Missed Calls</button>
+<button type="button" class="ache-tab" role="tab" id="ache-tab-inbox" aria-selected="false" aria-controls="ache-panel" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4zM4 6l8 7 8-7"/></svg>Messy Inbox &amp; Calendar</button>
+<button type="button" class="ache-tab" role="tab" id="ache-tab-site" aria-selected="false" aria-controls="ache-panel" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l2.2 5h5.3l-4.3 3.2 1.6 5.3L12 16.2 7.2 17.5 8.8 12.2 4.5 9h5.3z"/></svg>Local Site &amp; Reviews</button>
+</div>
+<div class="ache-card" id="ache-panel" role="tabpanel" aria-labelledby="ache-tab-calls">
+<p class="ache-kicker">What you see</p>
+<p class="ache-preview" id="ache-preview"></p>
+<p class="ache-kicker">What changes in 14 days</p>
+<p class="ache-outcome" id="ache-outcome"></p>
+</div>
+</div>
+</section>
 </div>
 <section class="wrap band" id="local" aria-labelledby="local-title">
 <h2 id="local-title">For contractors &amp; local businesses</h2>
@@ -661,4 +779,141 @@ if(bookBar&&'IntersectionObserver' in window){
  document.querySelectorAll('a.cta').forEach(watch);
  new MutationObserver(()=>document.querySelectorAll('a.cta').forEach(watch)).observe(document.body,{childList:true,subtree:true});
 }
+
+const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!reduceMotion&&'IntersectionObserver' in window){
+ const reveal=new IntersectionObserver(entries=>{
+  for(const entry of entries) if(entry.isIntersecting){entry.target.classList.add('is-in');reveal.unobserve(entry.target)}
+ },{threshold:.2});
+ document.querySelectorAll('.reveal').forEach(el=>reveal.observe(el));
+}else document.querySelectorAll('.reveal').forEach(el=>el.classList.add('is-in'));
+
+const scenes={
+ call:{
+  kicker:'Missed call',
+  draft:'Hi, this is the shop. Sorry we missed your call. What’s going on, and when’s a good time to call back?',
+  rule:'This text is pre-approved once. Approving sends that saved line. Edit it, and the new wording still needs your OK.'
+ },
+ quote:{
+  kicker:'Quote follow-up',
+  draft:'Checking in on the estimate from Tuesday. Any questions before you decide?',
+  rule:'Estimate follow-ups are not pre-approved. Nothing sends until you approve this draft.'
+ },
+ review:{
+  kicker:'Review reply',
+  draft:'Thank you for taking the time to write. Glad the work held up. Call the shop if anything else comes up.',
+  rule:'Review replies are not pre-approved. Nothing posts until you approve this draft.'
+ }
+};
+const aches=[
+ {id:'ache-tab-calls',preview:'Sorry we missed you. What’s going on, and when’s a good time to call back?',outcome:'Calls you miss get that one saved text. A quote that goes quiet gets a follow-up you approve before it sends.'},
+ {id:'ache-tab-inbox',preview:'Three things need you before noon. One calendar conflict is flagged. Nothing is sent.',outcome:'Gmail and Calendar stay on your accounts. Mornings start with a short list. You still write and send every message.'},
+ {id:'ache-tab-site',preview:'A new review is in. A reply is drafted. It waits.',outcome:'The page says what you do and where you work. Each new review gets a reply you approve before it posts.'}
+];
+const slate=$('#slate'),kicker=$('#slate-kicker'),body=$('#slate-body'),meter=$('#slate-meter'),editor=$('#slate-edit');
+const approve=$('#act-approve'),edit=$('#act-edit'),skip=$('#act-skip'),reset=$('#act-reset'),rule=$('#slate-rule'),live=$('#slate-live');
+const kill=$('#kill'),killName=$('#kill-name'),guardCopy=$('#guard-copy');
+let paused=false,timer=0,current=null,draft='',edited=false,phase='idle';
+const say=t=>{if(live)live.textContent=t};
+function setActs(on){[approve,edit,skip].forEach(b=>{b.disabled=!on})}
+function paint(state){
+ phase=state;
+ slate.classList.toggle('is-drafting',state==='drafting');
+ slate.classList.toggle('is-approved',state==='approved');
+ slate.classList.toggle('is-skipped',state==='skipped');
+ meter.hidden=state!=='drafting';
+ editor.hidden=state!=='editing';
+ body.hidden=state==='editing';
+ edit.textContent=state==='editing'?'Done':'Edit';
+}
+function idle(){
+ clearTimeout(timer);current=null;draft='';edited=false;
+ document.querySelectorAll('[data-scene]').forEach(b=>b.setAttribute('aria-pressed','false'));
+ kicker.textContent='Waiting';
+ body.textContent='Pick a situation. You decide what happens next.';
+ rule.textContent='Fictional example. Nothing here sends a real message.';
+ setActs(false);paint('idle');
+}
+function begin(id){
+ if(paused){
+  kicker.textContent='Paused';
+  body.textContent='Automation is paused, so no draft is prepared.';
+  rule.textContent='Turn it back on when you want a draft. Nothing has been sent.';
+  say('Automation is paused. No draft was prepared.');
+  setActs(false);paint('idle');return
+ }
+ clearTimeout(timer);
+ const scene=scenes[id];
+ current=id;draft=scene.draft;edited=false;
+ document.querySelectorAll('[data-scene]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.scene===id?'true':'false'));
+ editor.value=scene.draft;
+ kicker.textContent=scene.kicker;
+ rule.textContent=scene.rule;
+ setActs(false);
+ if(reduceMotion){
+  body.textContent=scene.draft;paint('ready');setActs(true);
+  say(scene.kicker+' draft ready. '+scene.rule);return
+ }
+ body.textContent='Preparing the draft.';
+ paint('drafting');
+ const bar=meter.querySelector('span');bar.style.width='0';void bar.offsetWidth;bar.style.width='';
+ say('Preparing the '+scene.kicker.toLowerCase()+' draft.');
+ timer=setTimeout(()=>{
+  body.textContent=scene.draft;paint('ready');setActs(true);
+  say(scene.kicker+' draft ready. Nothing sends until you choose.');
+ },1000);
+}
+document.querySelectorAll('[data-scene]').forEach(b=>b.onclick=()=>begin(b.dataset.scene));
+approve.onclick=()=>{
+ if(approve.disabled||!current)return;
+ const line=edited?'Approved. This wording can send. It did not send itself.':'Approved. '+(current==='call'?'The saved text can send. Nothing else went out.':'This draft can send. It did not send itself.');
+ kicker.textContent='Approved';body.textContent=line;setActs(false);paint('approved');say(line);
+};
+edit.onclick=()=>{
+ if(!current)return;
+ if(phase==='editing'){
+  const next=editor.value.trim();
+  if(!next){editor.focus();return}
+  edited=next!==scenes[current].draft;draft=next;body.textContent=next;
+  rule.textContent=edited?'You changed the wording. It still needs your OK before anything sends.':scenes[current].rule;
+  paint('ready');setActs(true);say('Draft updated. Nothing has been sent.');return
+ }
+ if(edit.disabled)return;
+ editor.value=draft;paint('editing');approve.disabled=true;skip.disabled=true;editor.focus();
+};
+skip.onclick=()=>{
+ if(skip.disabled)return;
+ clearTimeout(timer);
+ kicker.textContent='Skipped';body.textContent='Skipped. Nothing was sent.';
+ rule.textContent='You can try another situation whenever you want.';
+ setActs(false);paint('skipped');say('Skipped. Nothing was sent.');
+};
+reset.onclick=()=>{idle();say('Reset. Pick another situation.')};
+function setPaused(next){
+ paused=next;kill.classList.toggle('is-paused',next);
+ kill.setAttribute('aria-checked',next?'false':'true');
+ killName.textContent=next?'Automation paused':'Automation on';
+ guardCopy.textContent=next?'Paused. No new drafts. Anything waiting stays unsent until you turn it back on.':'Automation is on. Drafts can be prepared. Nothing is sent until you approve it.';
+ if(next){clearTimeout(timer);if(phase==='drafting'||phase==='ready'||phase==='editing'){kicker.textContent='Paused';body.textContent='Paused. This draft stays unsent.';setActs(false);paint('idle');say('Automation paused. Nothing was sent.')}}
+}
+kill.onclick=()=>setPaused(!paused);
+
+const acheTabs=[...document.querySelectorAll('.ache-tab')];
+const achePreview=$('#ache-preview'),acheOutcome=$('#ache-outcome'),achePanel=$('#ache-panel');
+function showAche(i){
+ const tab=acheTabs[i],item=aches[i];
+ acheTabs.forEach((t,n)=>{const on=n===i;t.setAttribute('aria-selected',on?'true':'false');t.tabIndex=on?0:-1});
+ achePanel.setAttribute('aria-labelledby',tab.id);
+ achePreview.textContent=item.preview;acheOutcome.textContent=item.outcome;
+}
+acheTabs.forEach((tab,i)=>{
+ tab.onclick=()=>showAche(i);
+ tab.onkeydown=e=>{
+  if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;
+  e.preventDefault();
+  const n=e.key==='ArrowRight'?(i+1)%acheTabs.length:(i-1+acheTabs.length)%acheTabs.length;
+  showAche(n);acheTabs[n].focus();
+ };
+});
+showAche(0);
 </script></html>
