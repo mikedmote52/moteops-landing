@@ -34,7 +34,7 @@ const appShell = (active, body) => `<section class="app-shell">${nav(active)}<di
 
 const renderMail = (plate) => appShell('Inbox', `
   <p class="eyebrow">${escapeHtml(plate.eyebrow)}</p>
-  <p class="mail-meta">Mote Ops &lt;hello@moteops.tech&gt; · Today</p>
+  <p class="mail-meta">Mote Ops &lt;hellomoteops@gmail.com&gt; · Today</p>
   <h1>${escapeHtml(plate.title)}</h1>
   <p class="lede">${escapeHtml(plate.body)}</p>
   <button class="action" data-state="${escapeHtml(plate.state)}">${escapeHtml(plate.action)}</button>

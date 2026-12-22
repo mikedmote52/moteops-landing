@@ -367,12 +367,12 @@ test('uses one booking destination and a functional workflow email', () => {
   assert.ok(calendly.length >= 3);
   assert.match(html, /href="email\.html"/i);
   assert.match(html, /Email Mike about a workflow/i);
-  assert.doesNotMatch(html, /href="mailto:hello@moteops\.tech/i);
+  assert.doesNotMatch(html, /href="mailto:hellomoteops@gmail\.com/i);
 
   const emailPagePath = resolve(root, 'email.html');
   assert.ok(existsSync(emailPagePath), 'missing email choice page');
   const emailPage = readFileSync(emailPagePath, 'utf8');
-  assert.match(emailPage, /hello@moteops\.tech/i);
+  assert.match(emailPage, /hellomoteops@gmail\.com/i);
   assert.match(emailPage, /mail\.google\.com\/mail\/\?view=cm/i);
   assert.match(emailPage, /outlook\.office\.com\/mail\/deeplink\/compose/i);
   assert.match(emailPage, /compose\.mail\.yahoo\.com/i);
