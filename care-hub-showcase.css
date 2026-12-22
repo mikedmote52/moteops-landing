@@ -42,7 +42,7 @@
 
 .care-showcase .care-workspace { display: block; grid-template-columns: none; min-width: 0; padding: 31px; }
 .care-workspace-head { align-items: center; display: flex; justify-content: space-between; margin-bottom: 16px; }
-.care-eyebrow { color: #70827a; font-size: 8px; font-weight: 900; letter-spacing: .15em; margin: 0 0 7px; }
+.care-eyebrow { color: #566760; font-size: 8px; font-weight: 900; letter-spacing: .15em; margin: 0 0 7px; }
 .care-workspace-head h3 { font: 700 clamp(30px, 4vw, 44px)/1 Georgia, serif; letter-spacing: -.045em; margin: 0; }
 .care-workspace-head p:last-child { color: #88928d; font-size: 11px; margin: 8px 0 0; }
 .care-workspace-head > button { background: var(--care-paper); border: 1px solid var(--care-line); border-radius: 99px; cursor: pointer; font-size: 9px; font-weight: 800; min-height: 40px; padding: 10px 14px; }
@@ -63,13 +63,13 @@
 .is-yellow { background: var(--care-yellow); color: #926810; }
 .is-coral { color: var(--care-coral)!important; }
 .is-blue-text { color: #287f99!important; }
-.is-gold { color: #a8730d!important; }
+.is-gold { color: #865a06!important; }
 
 .care-today-grid { display: grid; gap: 14px; grid-template-columns: 1.45fr .85fr; margin-bottom: 14px; }
 .care-card { background: var(--care-paper); border: 1px solid var(--care-line); border-radius: 15px; box-shadow: 0 8px 25px #17362c0a; padding: 19px; }
 .care-card-head { align-items: center; display: flex; justify-content: space-between; }
 .care-card h4,.care-view-heading h4,.care-family-overview h4 { font: 700 21px/1.1 Georgia, serif; letter-spacing: -.035em; margin: 0; }
-.care-card-head > span,.care-view-heading > span { background: #f3eee5; border-radius: 99px; color: #817a70; font-size: 8px; padding: 6px 9px; }
+.care-card-head > span,.care-view-heading > span { background: #f3eee5; border-radius: 99px; color: #69635a; font-size: 8px; padding: 6px 9px; }
 .care-queue > button { align-items: center; background: none; border: 0; border-top: 1px solid #eee7dd; cursor: pointer; display: grid; gap: 10px; grid-template-columns: 8px 1fr auto; min-height: 58px; padding: 10px 2px; text-align: left; width: 100%; }
 .care-queue > button > i { border-radius: 50%; height: 7px; width: 7px; }
 .care-queue .is-high { background: var(--care-coral); }
@@ -268,3 +268,6 @@
 @media (prefers-reduced-motion: reduce) {
   .care-showcase * { scroll-behavior: auto!important; transition-duration: .01ms!important; }
 }
+
+.care-brand > span { color: #123c2f; }
+.care-date { color: #94361f; }
