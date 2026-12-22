@@ -34,6 +34,14 @@ test('keeps booking, trades, about, and share tags', () => {
   assert.match(html, /your OK before anything goes out\.\s*<a href="\/ai-practices\.html">/);
   assert.match(html, /hello@moteops\.tech/);
   assert.match(html, /Quarterly AI Upgrade Check-In/);
+  assert.match(html, /Missed-Call Text-Back &amp; 48-Hr Quote Follow-Up/);
+  assert.match(html, /Owner AI Assistant Starter Kit \(Gmail, Calendar &amp; Drive\)/);
+  assert.match(html, /Local Service Website &amp; Google Review Reply Workflow/);
+  assert.match(html, /Hands-on AI workshop/);
+  assert.match(html, /50% deposit to book, 50% once it's live and working/);
+  assert.doesNotMatch(html, /No payment up front/i);
+  assert.doesNotMatch(html, /Missed-Call &amp; Estimate Follow-Up Pack|Personal AI Assistant Setup|Local Website \+ Google Review Boost|90-Minute Team AI Workshop/);
+  assert.equal((html.match(/<li class="card">/g) || []).length, 5);
   assert.match(html, /og:image" content="https:\/\/moteops\.tech\/og-image\.png/);
   assert.match(html, /twitter:card" content="summary_large_image"/);
   assert.match(html, /href="\/favicon\.ico"/);
@@ -44,7 +52,10 @@ test('keeps booking, trades, about, and share tags', () => {
 
 test('does not claim a phone receptionist or a support desk that never sleeps', () => {
   const home = [html, css, readFileSync(resolve(root, 'field-tool.js'), 'utf8')].join('\n');
-  assert.doesNotMatch(home, /24\/7|after-hours answering|phone that answers itself/i);
+  const withoutDenials = home.replace(/\b(?:no|not) 24\/7\b/gi, '');
+  assert.doesNotMatch(withoutDenials, /24\/7|after-hours answering|phone that answers itself/i);
+  assert.match(html, /nothing goes to a customer without your OK/i);
+  assert.match(html, /not an AI voice bot/i);
 });
 
 test('console reducer pauses, approves, edits, and keeps the missed-call rule', () => {
