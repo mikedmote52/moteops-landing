@@ -37,3 +37,18 @@ test('demos do not claim live AI on the public site', () => {
 test('homepage scripts parse', () => {
   for (const file of readdirSync(resolve(root, 'clay')).filter((f) => f.endsWith('.js'))) assert.equal(spawnSync('node', ['--check', resolve(root, 'clay', file)]).status, 0, file);
 });
+
+test('the town never jokes with sensitive work and never mistakes one trade for another', () => {
+  const trades = read('clay/trades.js').split('const sculpt')[0];
+  const { tradeOf, persona } = new Function('window', `${read('clay/clients.js')}${trades};return{tradeOf,persona}`)({ name: '' });
+  for (const q of ['a funeral home called Rest Easy', 'hospice nurse', 'domestic violence shelter', 'cancer support group', 'church']) assert.equal(tradeOf(q), 'gentle', q);
+  for (const [q, k] of Object.entries({ daycare: 'daycare', student: 'school', plumber: 'plumb', 'nursing home': 'health', 'transport company': 'star', 'town planner': 'star', 'insurance broker': 'office', 'I teach piano': 'music', 'animal shelter': 'pets' })) assert.equal(tradeOf(q), k, q);
+  assert.equal(persona('domestic violence shelter').name, 'Domestic violence shelter');
+  assert.equal(persona('retired').hello, 'That’s allowed.');
+});
+
+test('working notes and backups stay out of the published copy', () => {
+  const flow = read('.github/workflows/pages.yml');
+  for (const path of ['docs', 'production', 'engagement', '.superpowers', 'data', '*.bak*']) assert.ok(flow.includes(path), path);
+  assert.match(flow, /runner\.temp \}\}\/site'/);
+});

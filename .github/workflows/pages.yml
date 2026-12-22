@@ -15,8 +15,17 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v4
+      # Publish the site only. Working notes, plans, backups and tests stay out of the public copy.
+      - name: Collect public files
+        run: |
+          OUT="$RUNNER_TEMP/site" && rm -rf "$OUT" && mkdir -p "$OUT" && cp -a . "$OUT"/
+          cd "$OUT"
+          rm -rf .git .github .gitignore .gitattributes .claude .superpowers .vercelignore docs production engagement tests data _next _not-found
+          rm -rf PR.md package.json vercel.json index.txt _not-found.* __next* index.v04-* demo/*/media/source
+          find . -name '.DS_Store' -delete -o -name '*.bak*' -delete -o -name '*.pre-*' -delete -o -name '*.codex-*' -delete
+          test -f index.html && test -f CNAME && test -f 404.html && test -f clay/world.js && test -f .nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: '.'
+          path: '${{ runner.temp }}/site'
       - id: deployment
         uses: actions/deploy-pages@v4
