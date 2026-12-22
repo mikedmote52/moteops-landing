@@ -10,3 +10,5 @@ const FOOT=(t,eb)=>{document.body.insertAdjacentHTML('beforeend',`<section class
 
 // The page that opened this one can hand over what the visitor already said.
 if(parent!==window){addEventListener('message',e=>{if(e.source===parent&&e.data?.seed)dispatchEvent(new CustomEvent('seed',{detail:e.data.seed}))});addEventListener('load',()=>parent.postMessage({want:'seed'},'*'))}
+// Some viewers block form submits without a word. Buttons and Enter call the form's own handler directly instead.
+{const run=(f,e)=>{e.preventDefault();e.stopPropagation();f.onsubmit(new Event('submit',{cancelable:true}))};addEventListener('click',e=>{const b=e.target.closest?.('button');if(b&&b.form?.onsubmit&&b.type==='submit'&&!b.disabled)run(b.form,e)},true);addEventListener('keydown',e=>{const i=e.target;if(e.key==='Enter'&&!e.isComposing&&i.tagName==='INPUT'&&i.form?.onsubmit&&!i.form.querySelector('button:disabled'))run(i.form,e)},true);HTMLFormElement.prototype.requestSubmit=function(){this.onsubmit?.(new Event('submit',{cancelable:true}))}}
