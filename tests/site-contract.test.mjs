@@ -4,7 +4,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 const root = resolve(import.meta.dirname, '..');
-const html = readFileSync(resolve(root, 'index.html'), 'utf8');
+const html = readFileSync(resolve(root, 'services.html'), 'utf8');
 const css = readFileSync(resolve(root, 'site.css'), 'utf8');
 const careCss = existsSync(resolve(root, 'care-hub-showcase.css'))
   ? readFileSync(resolve(root, 'care-hub-showcase.css'), 'utf8')

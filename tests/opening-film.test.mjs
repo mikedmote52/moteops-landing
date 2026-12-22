@@ -239,7 +239,7 @@ test('centers a constrained opening film on desktop without shrinking phone layo
 });
 
 test('opens the homepage with one play-once email-to-beach story', () => {
-  const html = read('index.html');
+  const html = read('services.html');
   const opening = html.indexOf('data-opening-story');
   const tuesday = html.indexOf('id="tuesday"');
   const careHub = html.indexOf('id="care-hub-showcase"');
@@ -265,7 +265,7 @@ test('opens the homepage with one play-once email-to-beach story', () => {
 });
 
 test('makes the final opening-film consultation action a real accessible link', () => {
-  const html = read('index.html');
+  const html = read('services.html');
   const css = read('opening-film.css');
   const opening = html.indexOf('data-opening-story');
   const openingFigure = html.slice(opening, html.indexOf('</figure>', opening));

@@ -4,7 +4,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 const root = resolve(import.meta.dirname, '..');
-const html = readFileSync(resolve(root, 'index.html'), 'utf8');
+const html = readFileSync(resolve(root, 'services.html'), 'utf8');
 
 const sectionStart = html.indexOf('<section class="biz-section');
 const sectionEnd = html.indexOf('</section>', html.indexOf('biz-footnote'));

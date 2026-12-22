@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; font-src 'self'; media-src 'self'; form-action 'none'; base-uri 'none'">
+<link rel="canonical" href="https://moteops.tech/services.html">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="A field tool for Long Beach trades. One missed-call text is approved once. Estimate follow-ups and Google review replies stay drafts until you tap Approve.">
+<meta property="og:title" content="Mote Ops | Nothing goes out without your OK">
+<meta property="og:description" content="A field tool for Long Beach trades. One missed-call text is approved once. Estimate follow-ups and Google review replies stay drafts until you tap Approve.">
+<meta property="og:image" content="https://moteops.tech/og-image.png?v=20261221">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mote Ops approval console. Nothing goes out without your OK.">
+<meta property="og:url" content="https://moteops.tech/services.html">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mote Ops | Nothing goes out without your OK">
+<meta name="twitter:description" content="A field tool for Long Beach trades. One missed-call text is approved once. Estimate follow-ups and review replies stay drafts until you tap Approve.">
+<meta name="twitter:image" content="https://moteops.tech/og-image.png?v=20261221">
+<meta name="twitter:image:alt" content="Mote Ops approval console. Nothing goes out without your OK.">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#F6F6F3">
+<title>Mote Ops | Nothing goes out without your OK</title>
+<link rel="stylesheet" href="/field-tool.css?v=field-20261222">
+</head>
+<body>
+<a class="skip" href="#try">Skip to the approval console</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Mote Ops</a>
+    <nav class="site-nav" aria-label="On this page">
+      <a href="#headache">Headache</a>
+      <a href="#packages">Offers</a>
+      <a href="#your-business">Trades</a>
+      <a href="#about">About</a>
+    </nav>
+    <div class="head-actions">
+      <a class="returning" href="#consult">Returning client?</a>
+      <a class="btn btn-small" href="https://calendly.com/mikedmote/30min" target="_blank" rel="noopener noreferrer">Book 30 minutes<span class="sr"> (opens Calendly in a new tab)</span></a>
+    </div>
+  </div>
+</header>
+<main id="top">
+  <section class="hero wrap" aria-labelledby="hero-title">
+    <div class="hero-grid">
+      <div class="hero-copy" id="start">
+        <p class="kicker">Long Beach field tool</p>
+        <h1 id="hero-title">Nothing goes out without your OK.</h1>
+        <p class="lede">Stop losing jobs to missed calls and forgotten estimates. One missed-call text is approved once. Estimate follow-ups and Google review replies stay drafts until you tap Approve.</p>
+        <div class="hero-actions">
+          <a class="btn" href="https://calendly.com/mikedmote/30min" target="_blank" rel="noopener noreferrer">Book a free 30-minute consult<span class="sr"> (opens Calendly in a new tab)</span></a>
+        </div>
+      </div>
+      <div class="hero-device">
+        <span id="tuesday"></span>
+        <section id="try" aria-labelledby="try-title">
+          <h2 class="sr" id="try-title">Approval console</h2>
+          <div class="device" id="demo-gallery" data-console data-phase="idle">
+            <div class="bezel-top">
+              <p class="bezel-label"><span class="led" aria-hidden="true"></span>MOTE OPS // APPROVAL CONSOLE</p>
+              <button type="button" class="kill" data-kill role="switch" aria-checked="true" aria-label="Automation on">
+                <span class="kill-kicker">AUTOMATION</span>
+                <span class="kill-track" aria-hidden="true">
+                  <span class="kill-opt kill-on">ON</span>
+                  <span class="kill-opt kill-off">PAUSED</span>
+                  <span class="kill-thumb"></span>
+                </span>
+              </button>
+            </div>
+            <div class="screen">
+              <div class="mode-tabs" role="tablist" aria-label="Sample scenes">
+                <button type="button" role="tab" data-mode="call" aria-selected="true" aria-controls="console-stage">Missed Call</button>
+                <button type="button" role="tab" data-mode="quote" aria-selected="false" tabindex="-1" aria-controls="console-stage">48h Quote</button>
+                <button type="button" role="tab" data-mode="review" aria-selected="false" tabindex="-1" aria-controls="console-stage">Google Review</button>
+              </div>
+              <div class="stage" id="console-stage" data-stage role="tabpanel">
+                <div class="standby"><strong>STANDBY</strong> Press the trigger. One missed-call text is already approved. Follow-ups and review replies will wait here.</div>
+              </div>
+              <p class="pause-plate" data-plate hidden></p>
+              <button type="button" class="btn trigger" data-trigger>Simulate Missed Call</button>
+              <div class="draft-card" data-draft hidden>
+                <p class="draft-label" data-draft-label>DRAFT</p>
+                <p class="draft-body" data-draft-body></p>
+                <p class="pill pill-wait" data-pill>WAITING FOR YOUR OK</p>
+              </div>
+              <div class="acts">
+                <button type="button" class="act-approve" data-approve disabled>Approve</button>
+                <button type="button" data-edit disabled aria-pressed="false">Edit</button>
+                <button type="button" data-skip disabled>Skip</button>
+              </div>
+              <button type="button" class="text-btn" data-reset>Reset / Try Another</button>
+              <p class="rule-line">Missed-call text is pre-approved once. Estimate follow-ups and review replies stay drafts until you tap Approve.</p>
+            </div>
+          </div>
+          <p class="device-note">Sample scene on this page. Not a live phone. Nothing here sends a real message.</p>
+          <noscript><p>The console needs JavaScript to run the sample. The rule is the same either way: one missed-call text is approved once. Everything else waits for your OK. <a href="https://calendly.com/mikedmote/30min">Book a free 30-minute consult</a>.</p></noscript>
+        </section>
+      </div>
+      <p class="hero-note">Free consultation · 50% deposit to book, 50% once it's live and working. The 14-day timeline starts once accounts and carrier approvals are ready, and includes a 14-day defect-only fix window. No 24/7 retainers. You own every account.</p>
+      <ul class="hero-spec">
+        <li><span>01</span> Missed-call text, approved once</li>
+        <li><span>02</span> Estimate follow-ups stay drafts</li>
+        <li><span>03</span> Review replies stay drafts</li>
+      </ul>
+    </div>
+    <div class="sr" id="console-live" role="status" aria-live="polite"></div>
+  </section>
+
+  <div class="sheet">
+    <section class="section wrap" id="headache" aria-labelledby="ache-title">
+      <p class="kicker">One problem</p>
+      <h2 id="ache-title">Pick your biggest headache.</h2>
+      <p class="lede">One place it shows up, and what is different two weeks later. The 14-day timeline starts once accounts and carrier approvals are ready. Still your accounts. Still your OK.</p>
+      <div class="ache-tabs" role="tablist" aria-label="Pick your biggest headache">
+        <button type="button" class="ache-tab" role="tab" id="ache-tab-calls" data-ache="calls" aria-selected="true" aria-controls="ache-calls">Missed Calls</button>
+        <button type="button" class="ache-tab" role="tab" id="ache-tab-inbox" data-ache="inbox" aria-selected="false" tabindex="-1" aria-controls="ache-inbox">Messy Inbox &amp; Calendar</button>
+        <button type="button" class="ache-tab" role="tab" id="ache-tab-site" data-ache="site" aria-selected="false" tabindex="-1" aria-controls="ache-site">Local Site &amp; Reviews</button>
+      </div>
+      <div class="spec-grid" id="ache-calls" role="tabpanel" aria-labelledby="ache-tab-calls">
+        <article class="card">
+          <p class="kicker">Spec</p>
+          <ul>
+            <li>One saved text, written with you and approved once.</li>
+            <li>It sends only when a call is missed.</li>
+            <li>A quiet estimate becomes a check-in draft.</li>
+            <li>That draft waits for your OK.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <p class="kicker">What changes in 14 days.</p>
+          <p>Calls you miss get that one saved text. A quote that goes quiet gets a follow-up you approve before it sends.</p>
+        </article>
+      </div>
+      <div class="spec-grid" id="ache-inbox" role="tabpanel" aria-labelledby="ache-tab-inbox" hidden>
+        <article class="card">
+          <p class="kicker">Spec</p>
+          <ul>
+            <li>Customer mail pulled into a short morning list.</li>
+            <li>Calendar clashes marked before you double-book.</li>
+            <li>Reply drafts wait on the console.</li>
+            <li>Gmail and Calendar stay on your accounts.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <p class="kicker">What changes in 14 days.</p>
+          <p>Gmail and Calendar stay on your accounts. Mornings start with a short list. You still write and send every message.</p>
+        </article>
+      </div>
+      <div class="spec-grid" id="ache-site" role="tabpanel" aria-labelledby="ache-tab-site" hidden>
+        <article class="card">
+          <p class="kicker">Spec</p>
+          <ul>
+            <li>A new Google review becomes a plain-English reply draft.</li>
+            <li>You approve, edit, or skip.</li>
+            <li>Nothing posts on its own.</li>
+            <li>The page says what you do and where you work.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <p class="kicker">What changes in 14 days.</p>
+          <p>The page says what you do and where you work. Each new review gets a reply you approve before it posts.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section wrap" id="packages" aria-labelledby="offers-title">
+      <p class="kicker">Fixed scope</p>
+      <h2 id="offers-title">How we work</h2>
+      <p class="lede">Three fixed-scope installs, one standalone workshop, and an optional quarterly check-in after install. Free consultation · 50% deposit to book, 50% once it's live and working. You own every account. Nothing goes to a customer without your OK.</p>
+      <ol class="offer-list">
+        <li class="card"><p class="kicker">Install 01 · fixed scope</p><h3>Missed-Call Text-Back &amp; 48-Hr Quote Follow-Up</h3><p>A text-back when a call rings out, and a follow-up when a quote sits quiet for 48 hours, on the phone and tools you already use. Nothing goes to a customer without your OK: you approve the missed-call text once, and every quote follow-up stays a draft until you tap Approve. This is not an AI voice bot, and it is not 24/7 emergency support.</p></li>
+        <li class="card"><p class="kicker">Install 02 · fixed scope</p><h3>Owner AI Assistant Starter Kit (Gmail, Calendar &amp; Drive)</h3><p>Gmail, Calendar, and Drive, plus a few daily routines, on the owner’s own accounts. You keep the logins. Reply drafts wait for your OK. I show you how to run it.</p></li>
+        <li class="card"><p class="kicker">Install 03 · fixed scope</p><h3>Local Service Website &amp; Google Review Reply Workflow</h3><p>A clear page for a Long Beach or Southern California business, and a Google review reply that stays a draft until you approve it. Nothing posts on its own.</p></li>
+        <li class="card"><p class="kicker">Standalone workshop</p><h3>Hands-on AI workshop</h3><p>For owners and teams who want plain-English practical training. One sitting with the people who do the work. We pick a real task and leave with a checked process.</p></li>
+        <li class="card"><p class="kicker">Optional after install · zero lock-in</p><h3>Quarterly AI Upgrade Check-In</h3><p>After an install, if you want it. The one new capability that actually saves hours. A scheduled review on the accounts you own, and no stack of tools you didn’t ask for. No lock-in, and no 24/7 retainer.</p></li>
+      </ol>
+    </section>
+
+    <section class="section wrap" id="your-business" aria-labelledby="local-title">
+      <p class="kicker">Trades</p>
+      <h2 id="local-title">For contractors &amp; local businesses</h2>
+      <p class="lede">Pages for the work you already do. The figures on them come from vendors and surveys, not from Mote Ops clients.</p>
+      <nav aria-label="Local business pages">
+        <ul class="trade-list">
+          <li><a href="/for/plumbers.html"><span><strong>Plumbers, HVAC &amp; electrical</strong><small>Missed calls and quiet estimates</small></span><span class="trade-go">Open</span></a></li>
+          <li><a href="/for/landscapers.html"><span><strong>Landscapers &amp; lawn care</strong><small>Estimates that go quiet</small></span><span class="trade-go">Open</span></a></li>
+          <li><a href="/for/salons.html"><span><strong>Salons &amp; barbers</strong><small>Open chairs</small></span><span class="trade-go">Open</span></a></li>
+          <li><a href="/for/restaurants.html"><span><strong>Restaurants &amp; cafés</strong><small>The phone at rush</small></span><span class="trade-go">Open</span></a></li>
+          <li><a href="/for/retail.html"><span><strong>Shops &amp; independent retail</strong><small>Counter questions</small></span><span class="trade-go">Open</span></a></li>
+          <li><a href="/for/tutors.html"><span><strong>Tutors &amp; small learning centers</strong><small>Parent inquiries</small></span><span class="trade-go">Open</span></a></li>
+        </ul>
+      </nav>
+    </section>
+
+    <section class="section wrap about" id="about" aria-labelledby="about-title">
+      <p class="kicker">About Mike</p>
+      <div class="about-grid">
+        <img class="portrait" src="/assets/moteops/mike.jpg" alt="Mike Mote at the beach" width="96" height="112">
+        <div>
+          <h2 id="about-title">About Mike</h2>
+          <p>I’m Mike Mote, a Long Beach ER PA and hands-on builder. I’ve spent 12 years as an ER physician assistant and clinical preceptor. I work with contractors and small businesses in Long Beach and across Southern California.</p>
+          <p>The rule is the same one I used on a shift: plain English, a careful check, and your OK before anything goes out. <a href="/ai-practices.html">Read our AI &amp; data practices</a></p>
+          <p><a href="mailto:hellomoteops@gmail.com">hellomoteops@gmail.com</a></p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="work wrap" id="portfolio" aria-labelledby="examples">
+    <p class="kicker">Working proof</p>
+    <h2 id="examples">What I’ve made</h2>
+    <p class="lede">Operations examples first. Every screen uses fictional customers. These are working prototypes, not client results.</p>
+    <div class="work-grid">
+      <a class="work-card" href="/for/plumbers.html"><img src="/assets/moteops/trades-workflow-card.svg" alt="Fictional text draft waiting for a person’s approval" width="720" height="400"><div><p class="tag">Trades</p><h3>Missed calls &amp; estimates</h3><p>A drafted text waits for a person’s OK. The same pattern is on the plumber and landscaper pages.</p></div></a>
+      <a class="work-card" id="care-hub-showcase" href="/projects/care-hub/"><img src="/assets/moteops/care.jpg" alt="" width="720" height="400"><div><p class="tag">Operations</p><h3>CC’s Care Hub</h3><p>Try the daycare director’s view. Follow a tour request or see which forms are missing. All families are fictional.</p></div></a>
+      <a class="work-card" href="/projects/veterinary-coverage/"><img src="/assets/moteops/coverage.jpg" alt="" width="720" height="400"><div><p class="tag">Staffing</p><h3>Veterinary relief coverage</h3><p>Find the shifts that still need a vet. This fictional example illustrates a staffing prototype.</p></div></a>
+    </div>
+    <section id="learn-by-doing" aria-labelledby="learn-title">
+      <h3 id="learn-title">Practice projects</h3>
+      <p class="lede">Personal and teaching builds. The same habits apply to a business task. Design studies, including Vessel Zero, live in the studio.</p>
+      <div class="work-grid">
+        <a class="work-card" href="/projects/vision-board/"><img src="/assets/moteops/vision-board-card.svg" alt="" width="680" height="450"><div><p class="tag">Practice</p><h3>Vision Board</h3><p>Pin an idea, break a goal into small steps, and pick when to check in.</p></div></a>
+        <a class="work-card" href="/projects/study-brief/"><img src="/assets/moteops/study-brief-card.svg" alt="" width="1120" height="680"><div><p class="tag">Practice</p><h3>Study Brief</h3><p>Import a sample semester, work out what score you need on an exam, and put a study block on the calendar.</p></div></a>
+      </div>
+    </section>
+    <figure class="film-card" id="film">
+      <video controls playsinline preload="none" aria-label="Mike’s original MoteOps opening film, silent" aria-describedby="film-story" src="/assets/moteops/mote-ops-original-1080p.mp4" poster="/assets/moteops/poster.jpg"></video>
+      <figcaption>
+        <p class="tag">Film</p>
+        <h3>My opening film</h3>
+        <p id="film-story">A short film I made for Mote Ops. Fictional story, not a client project. 33 seconds, silent, AI-generated footage.</p>
+      </figcaption>
+    </figure>
+    <p class="studio-jump"><a href="/studio.html">Design studies, including Vessel Zero</a></p>
+  </section>
+
+  <section class="consult wrap" id="consult" aria-labelledby="contact-title">
+    <div class="card">
+      <p class="kicker">Next</p>
+      <h2 id="contact-title">What happens after the free consult?</h2>
+      <span id="method"></span>
+      <p>Bring your ugliest inbox, quote sheet, or workflow. Free consultation · 50% deposit to book, 50% once it's live and working. The 14-day timeline starts once accounts and carrier approvals are ready, and includes a 14-day defect-only fix window. No 24/7 retainers. Returning clients: tell me where you got stuck. We’ll agree on the scope before troubleshooting starts.</p>
+      <a class="btn" href="https://calendly.com/mikedmote/30min" target="_blank" rel="noopener noreferrer">Book a free 30-minute consult<span class="sr"> (opens Calendly in a new tab)</span></a>
+    </div>
+  </section>
+</main>
+<footer class="footer" id="boundaries">
+  <div class="wrap">
+    <a href="#top">Back to top</a>
+    <nav aria-label="Mote Ops policies">
+      <a href="/privacy.html">Privacy</a>
+      <a href="/terms.html">Website terms</a>
+      <a href="/ai-practices.html">AI &amp; data practices</a>
+      <a href="mailto:hellomoteops@gmail.com">hellomoteops@gmail.com</a>
+    </nav>
+    <p class="fine">Mote Ops is a service of West Coast Medical Legal Consult LLC.</p>
+  </div>
+</footer>
+<div class="book-bar"><a class="btn" href="https://calendly.com/mikedmote/30min" target="_blank" rel="noopener noreferrer">Book a free 30-minute consult<span class="sr"> (opens Calendly in a new tab)</span></a></div>
+<script src="/field-tool.js?v=field-20261221"></script>
+</body>
+</html>

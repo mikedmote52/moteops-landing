@@ -5,7 +5,7 @@ import { createRequire } from 'node:module';
 import { resolve } from 'node:path';
 
 const root = resolve(import.meta.dirname, '..');
-const html = readFileSync(resolve(root, 'index.html'), 'utf8');
+const html = readFileSync(resolve(root, 'services.html'), 'utf8');
 const css = readFileSync(resolve(root, 'field-tool.css'), 'utf8');
 const require = createRequire(import.meta.url);
 const tool = require('../field-tool.js');

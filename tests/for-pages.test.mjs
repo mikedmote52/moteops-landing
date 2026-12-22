@@ -33,7 +33,7 @@ for (const { name, html } of pages) {
     for (const control of ['data-try-frame', 'data-try-act="approve"', 'data-try-act="edit"', 'data-try-act="skip"', 'data-try-status']) {
       assert.ok(html.includes(control), `demo control missing: ${control}`);
     }
-    assert.ok(html.includes('href="../index.html#your-business"'), 'path back to the picker');
+    assert.ok(html.includes('href="../services.html#your-business"'), 'path back to the picker');
     assert.ok(html.includes('href="../email.html"'), 'low-commitment email path');
     assert.match(html, /for-trade\.css\?v=[\w-]+/);
     assert.match(html, /for-trade\.js\?v=[\w-]+/);
