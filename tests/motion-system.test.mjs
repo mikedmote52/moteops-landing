@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import vm from 'node:vm';
 
-const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+const html = readFileSync(new URL('../services.html', import.meta.url), 'utf8');
 const js = readFileSync(new URL('../motion-system.js', import.meta.url), 'utf8');
 
 function createHarness({

@@ -70,7 +70,7 @@ test('does not ship third-party resource requests from HTML or CSS', () => {
 });
 
 test('keeps the approved operating line consistent in document and share metadata', () => {
-  const html = readFileSync(resolve(root, 'index.html'), 'utf8');
+  const html = readFileSync(resolve(root, 'services.html'), 'utf8');
   const line = 'Your people and tools already do the work. Mote Ops helps them work as one.';
   assert.match(html, new RegExp(`<title>Mote Ops \\| ${line.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}</title>`));
   assert.match(html, new RegExp(`<meta property="og:title" content="${line.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}">`));
@@ -82,7 +82,7 @@ test('visibly labels the cinematic portfolio studies as AI-generated fictional w
   for (const path of ['demo/vessel-zero/index.html', 'demo/solaire-01/index.html']) {
     assert.match(readFileSync(resolve(root, path), 'utf8'), /AI-generated film\s*[·&middot;]\s*fictional (?:business )?scenario(?:\/study)?/i, path);
   }
-  assert.doesNotMatch(readFileSync(resolve(root, 'index.html'), 'utf8'), /AI-generated film\s*[·&middot;]\s*fictional business scenario/i);
+  assert.doesNotMatch(readFileSync(resolve(root, 'services.html'), 'utf8'), /AI-generated film\s*[·&middot;]\s*fictional business scenario/i);
 });
 
 test('records audit-grade checked metadata for every optimized study media pair', () => {
