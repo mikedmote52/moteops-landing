@@ -32,7 +32,7 @@ test('keeps booking, trades, about, and share tags', () => {
   assert.match(html, /href="\/ai-practices\.html"/);
   assert.match(html, /I[’']ve spent 12 years as an ER physician assistant/);
   assert.match(html, /your OK before anything goes out\.\s*<a href="\/ai-practices\.html">/);
-  assert.match(html, /hello@moteops\.tech/);
+  assert.match(html, /hellomoteops@gmail\.com/);
   assert.match(html, /Quarterly AI Upgrade Check-In/);
   assert.match(html, /Missed-Call Text-Back &amp; 48-Hr Quote Follow-Up/);
   assert.match(html, /Owner AI Assistant Starter Kit \(Gmail, Calendar &amp; Drive\)/);
