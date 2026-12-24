@@ -50,4 +50,4 @@ let seq=0;async function make(q,ch){const n=++seq;beat(0);st='idle';$('#cab').sc
 $('#f').onsubmit=e=>{e.preventDefault();const q=$('#q').value.trim()||$('#q').placeholder;$('#q').value=q;$('#q').blur();make(q)};$('#f2').onsubmit=e=>{e.preventDefault();const q='shuffle';make(G.q||'my business',q)};
 (async()=>{const f=hand('taco');G={...f,q:'I run a taco truck'};for(const k of KEYS)IM[k]=await load(wash(f[k].svg));$('#mq').textContent=f.title;reset();tag($('#lv'),LIVE.ok?'ready':'script')})();addEventListener('ai',()=>LIVE.ok&&!seq&&tag($('#lv'),'ready'));
 if(SEED){$('#q').value=SEED.q;$('#h1me')?.remove();let on=false;const go=()=>{if(!on){on=true;make(SEED.q)}};addEventListener('ai',go,{once:true});setTimeout(go,2500)}
-FOOT(['If it can be a game, it can be anything.','You just watched one get made. The same way of working makes your website, your ad and the tool you keep wishing you had.'])}
+FOOT(['If it can be a game, it can be anything.','Try a prebuilt game, or customize the example. The same way of working makes your website, your ad and the tool you keep wishing you had.'])}
