@@ -18,7 +18,7 @@ function fixture(touch=false){
   const vv={offsetTop:0,addEventListener(type,fn){listeners['vv'+type]=[fn]}};
   const dispatch=(type,e)=>{for(const fn of listeners[type]||[])fn(e)};
   const ctx={cp,mp,vw,document,window:{visualViewport:vv},navigator:{maxTouchPoints:touch?1:0},MutationObserver:class{observe(){}},persona:()=>({hello:'Welcome'}),kindOf:'star',q0:'',pack:null,turn:0,N:3,STOP:[{h:'Start',p:''},{h:'What do you do?',p:'Type',form:true},{h:'Next',p:''}],last:{h:'End',p:''},calm:false,scrollTo:(...a)=>scrolls.push(a),size(){},mine:t=>sent.push(t),openD(){},el:(t,c,s)=>Object.assign(node(t),{textContent:s}),$$:()=>mp.children,$:()=>cp.children.find(c=>c.tagName==='FORM')?.children[0],addEventListener:(type,fn)=>(listeners[type]??=[]).push(fn),HTMLFormElement:class{},Event:class{preventDefault(){}}};
-  runInNewContext(section+'\nlet H=800,A=.5,over=true;const step=()=>H*1.2;lv=1;cap();globalThis.setLv=v=>{lv=v;cap()};globalThis.pinned=()=>typing;',ctx);
+  runInNewContext(section+'\nlet H=800,A=.5,over=true;const step=()=>H*1.2;lv=1;cap();globalThis.setLv=v=>{lv=v;cap()};globalThis.pinned=()=>typing;globalThis.showResult=()=>{pack={};shown=-1;cap()};',ctx);
   runInNewContext(lab.slice(lab.indexOf('// Some viewers block form submits')),ctx);
   const form=()=>cp.children.find(c=>c.tagName==='FORM'),input=()=>form().children[0],button=()=>form().children[1];
   const enter=()=>dispatch('keydown',{key:'Enter',target:input(),preventDefault(){},stopPropagation(){}});
@@ -30,7 +30,7 @@ test('desktop focus pins discovery through an off-center animation and blur befo
   const f=fixture();const i=f.input(),b=f.button();i.focus();i.value='fictional bakery';i.oninput();
   f.ctx.setLv(1.4);assert.equal(f.input(),i);assert.equal(f.cp.classList.contains('off'),false);
   i.blur();b.focus();f.ctx.setLv(2);assert.equal(f.button(),b);
-  f.click();f.click();assert.deepEqual(f.sent,['fictional bakery']);assert.equal(f.ctx.pinned(),false);
+  f.click();f.click();assert.deepEqual(f.sent,['fictional bakery']);assert.equal(f.ctx.pinned(),true);f.dispatch('wheel',{});assert.equal(f.ctx.pinned(),false);
 });
 test('touch keyboard lift is retained through pointerdown; CTA dispatches once',()=>{
   const f=fixture(true);const i=f.input();i.focus();i.value='fictional plumber';i.oninput();f.vv.offsetTop=140;f.dispatch('vvresize',{});
@@ -50,4 +50,12 @@ test('scroll or outside pointer releases the room, but preserves the unfinished 
 test('Escape releases the editor without submitting; empty button still uses sample',()=>{
   const f=fixture(true);f.input().focus();f.dispatch('keydown',{key:'Escape',target:f.input(),preventDefault(){}});
   assert.equal(f.ctx.pinned(),false);assert.equal(f.sent.length,0);f.button().onpointerdown({preventDefault(){}});f.click();assert.deepEqual(f.sent,['I run a taco truck']);
+});
+
+test('result and reset stay in the discovery room until the visitor navigates',()=>{
+  const f=fixture();f.input().focus();f.input().value='fictional clinic';f.click();f.ctx.showResult();
+  f.ctx.setLv(1.5);assert.equal(f.cp.classList.contains('off'),false);
+  const reset=f.cp.children.find(c=>c.children.some(b=>b.textContent==='I do something else')).children[0];
+  reset.onpointerdown();reset.onclick();assert.equal(f.input().value,'');assert.equal(f.ctx.pinned(),true);
+  f.ctx.setLv(2);assert.ok(f.form());f.dispatch('wheel',{});f.ctx.setLv(2);assert.equal(f.form(),undefined);
 });
