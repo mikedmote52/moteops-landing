@@ -42,3 +42,48 @@ h1{font-size:clamp(40px,12vw,78px);width:auto;white-space:nowrap}.line{margin:10
 body:before,header,.info,video,.poster{display:none}
 main{display:block;padding:0;min-height:0}.screen{width:432px;box-shadow:none}#flyer{display:block}
 }
+
+.the-lighthouse{--art:url(media/the-lighthouse.jpg)}
+.the-little-boat{--art:url(media/the-little-boat.jpg)}
+.it-got-out{--art:url(media/it-got-out.jpg)}
+.game-seven{--art:url(media/game-seven.jpg)}
+.movie:before{background:linear-gradient(105deg,#081a22a6,#081a22f5 75%),var(--art) center 38%/cover}
+.movie .poster{background-image:var(--art)}
+.movie #flyer{background:linear-gradient(transparent 20%,#06151bf5 43%,#06151b 100%),var(--art) center 23%/cover}
+.movie .message{bottom:4cqw}
+.movie .message h2{font-size:10cqw}
+.movie .message p{margin:3cqw 0 4cqw}
+.movie h1{font-size:clamp(38px,6.6vw,94px);width:100%;line-height:.94;white-space:normal;text-wrap:balance}
+.movie .info{width:min(43vw,620px)}
+.follow{display:flex;flex-wrap:wrap;align-items:center;gap:0 20px;color:#d0e5eb;font-size:17px;margin-top:24px}
+.follow b{color:white;flex-basis:100%}
+.follow a,.more{display:inline-flex;align-items:center;min-height:44px}
+.message .follow{display:grid;grid-template-columns:1fr 1fr;gap:0;font-size:5cqw;margin:0}
+.message .follow b,.message .follow a:last-child{grid-column:span 2}
+.message .follow a,.more{min-height:12cqw;border-bottom:1px solid #ffffff30}
+.more{font-size:5cqw;color:var(--gold);border:0}
+.info .pdf+.follow{margin-top:6px}
+.collection:before{background:radial-gradient(ellipse at 40% 0,#225361,#081a22 70%)}
+.collection main{display:block;min-height:auto;max-width:1280px;margin:auto;padding:4vh 5vw}
+.collection h1{font-size:clamp(32px,6vw,82px);width:auto;white-space:normal;line-height:.96;text-wrap:balance}
+.stills{display:grid;grid-template-columns:repeat(4,1fr);gap:28px 2vw;margin:5vh 0}
+.stills img{display:block;width:100%;height:auto;border-radius:8px;box-shadow:0 10px 24px #0004;margin-bottom:12px}
+.stills strong{display:block;font-size:clamp(17px,2vw,26px)}
+.stills span{display:block;color:var(--gold);font-size:15px;margin-top:6px}
+.stills a:hover img{outline:2px solid var(--gold)}
+@media (max-width:740px){
+  .stills{grid-template-columns:repeat(2,1fr);gap:24px 4vw;margin:28px 0}
+  .collection main{padding-top:18px}
+}
+@media(max-width:740px) and (orientation:portrait), (max-width:550px){
+  .movie .info{width:100%}
+  .movie h1{font-size:clamp(32px,9vw,58px)}
+  .movie .info .follow{justify-content:center}
+  .movie .screen{width:min(92vw,38svh,460px)}
+}
+@media(max-height:530px) and (min-width:551px){
+  .movie main{gap:5vw}
+  .movie .info{width:52vw}
+  .movie h1{font-size:5vw}
+  .info .follow{margin-top:10px}
+}

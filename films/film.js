@@ -32,7 +32,7 @@ watch.hidden=false
 watch.onclick=()=>video.paused || document.body.classList.contains('finished') ? play() : video.pause()
 poster.querySelector('button').onclick=play
 video.onplay=()=>{poster.hidden=true;watch.textContent='Pause'}
-video.onpause=()=>{watch.textContent='Resume'}
+video.onpause=()=>{if(!document.body.classList.contains('finished')) watch.textContent='Resume'}
 video.onended=endCard
 show.addEventListener("click",()=>video.pause())
 window.addEventListener('hashchange',sync)
