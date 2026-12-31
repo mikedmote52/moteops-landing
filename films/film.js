@@ -15,7 +15,7 @@ function play(){
   document.body.classList.remove('finished')
   show.hidden=false
   poster.hidden=true
-  if(video.ended || video.currentTime>=video.duration-6) video.currentTime=0
+  if(video.ended) video.currentTime=0
   video.play().catch(()=>{watch.textContent='Play film'})
 }
 function sync(){
@@ -37,12 +37,3 @@ video.onended=endCard
 show.addEventListener("click",()=>video.pause())
 window.addEventListener('hashchange',sync)
 sync()
-// Match the six-second closing frame with a live, tappable version inline.
-video.ontimeupdate=()=>{
-  if(!video.paused && Number.isFinite(video.duration)){
-    const closing=video.currentTime>=video.duration-6
-    document.body.classList.toggle('finished',closing)
-    show.hidden=closing
-    watch.textContent=closing?'Replay film':'Pause'
-  }
-}
