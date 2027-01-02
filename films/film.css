@@ -87,3 +87,6 @@ main{display:block;padding:0;min-height:0}.screen{width:432px;box-shadow:none}#f
   .movie h1{font-size:5vw}
   .info .follow{margin-top:10px}
 }
+.collection .series{font-size:clamp(28px,4.4vw,56px);line-height:1;letter-spacing:0;margin-top:7vh}
+.collection .series~.stills{margin:28px 0}
+.collection .line a{color:var(--gold)}
